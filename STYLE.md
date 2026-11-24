@@ -1,0 +1,37 @@
+# Style: Oil Pastel
+
+- Oil pastel illustration. Thick vivid pastel strokes, finger-smudged blending, warm toned paper texture.
+- Characters and backgrounds are both fully rendered in this style. Not flat. No flat color fills.
+- Backgrounds are real, detailed locations. A new location per Short. Never reuse a background across Shorts unless the story stays in the same place.
+
+## Model sheets
+
+- `characters/noir_turnaround.png`, `characters/waffle_turnaround.png`, `characters/pose_sheet.png`, `characters/noir_expressions.png`.
+- Attach all four as reference to EVERY Flow generation. No generation runs without them.
+- The sheets are generated when production starts. They do not exist yet.
+
+## Locked character descriptions
+
+Copy these word for word into every prompt. Do not paraphrase them.
+
+- Noir: black cat standing upright like a human, medium build (slim but not skinny), half-closed lazy yellow-green eyes, small smug smile, small white patch on his chest, long curly tail.
+- Waffle: chubby fawn pug on four legs, short legs, curly tail, black face mask, big round shiny eyes, tongue sticking out, bright red collar.
+- Noir is about twice as tall as Waffle.
+
+## Frames
+
+- Each frame is generated as one full scene, characters and location together. Never paste characters onto a background.
+- Make one location reference image per Short first. Attach it to every frame of that Short.
+- Storyboard frames are generated as images in Google Flow, vertical 9:16. Generate as many frames as needed.
+
+## Motion from stills
+
+- Change pose or expression every 1-2 seconds.
+- Add a camera move on every frame: slow push-in, pan, or a small shake on impacts.
+- Short transitions between frames.
+- Never hold a static still longer than 2 seconds.
+
+## Drift
+
+- If a frame drifts, regenerate it. Drift means: wrong eye color, missing chest patch, missing red collar, wrong body proportions, or the wrong size ratio between Noir and Waffle.
+- Never ship a drifted frame.
