@@ -6,9 +6,9 @@
 
 ## Model sheets
 
-- `characters/noir_turnaround.png`, `characters/waffle_turnaround.png`, `characters/pose_sheet.png`, `characters/noir_expressions.png`.
+- `characters/noir_turnaround.jpg`, `characters/waffle_turnaround.jpg`, `characters/pose_sheet.jpg`, `characters/noir_expressions.jpg`.
 - Attach all four as reference to EVERY Flow generation. No generation runs without them.
-- The sheets are generated when production starts. They do not exist yet.
+- The sheets exist (uploaded by Bil, 2026-11-24). They are JPEG files, hence the .jpg names.
 - The pose sheet includes the camera-tap pose only as an optional gag. It is not the opening and never appears in a shot template.
 
 ## Locked character descriptions
