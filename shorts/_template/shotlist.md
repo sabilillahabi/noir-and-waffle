@@ -4,7 +4,7 @@ One row per shot. Change pose or expression every 1-2 s. Camera move on every fr
 
 | # | Time | Shot | Characters + action | Camera | Location ref |
 |---|------|------|---------------------|--------|--------------|
-| 1 | 0-2 s | Noir taps the lens, Waffle mid-action behind him. | | Slow push-in | |
+| 1 | 0-2 s | Waffle mid-action doing the risky thing, Noir looks at the camera and hits the hook. | | Slow push-in | |
 | 2 | | | | | |
 
 ## Location reference

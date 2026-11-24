@@ -10,15 +10,15 @@ Write Noir's lines for the ear: short sentences, one idea each. Mark the style p
 
 | # | Line | Style | Tags |
 |---|------|-------|------|
-| 1 | Do you hear me? Let's talk about it. | deadpan | none |
-| 2 | [Hook: Waffle is already doing the thing.] | | |
+| 1 | [Hook: Noir's first line hits the hook immediately. No greeting, no tagline.] | deadpan | none |
+| 2 | [Waffle is already doing the thing.] | | |
 | 3 | [Answer, lands by 20 s.] | | |
 | 4 | [One extra fact.] | | |
 | 5 | [Rescue payoff: Noir saves Waffle.] | | |
 
 ## Timing
 
-- Tagline: first 2 s, said once.
+- Opening: first 2 s, Waffle mid-action, question on screen, Noir's first line hits the hook. No greeting, no tagline.
 - Answer lands by 20 s.
 - Total: 45-60 s.
 - Loop: last line/shot leads back into line 1.

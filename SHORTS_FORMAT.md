@@ -5,8 +5,8 @@
 
 ## Opening (first 2 seconds)
 
-- Noir taps on the camera lens and says "Do you hear me? Let's talk about it." Waffle is already mid-action behind him. The question is on screen.
-- The tagline is said ONCE per Short, only here. Never repeat it later in the same Short.
+- Waffle is already mid-action doing the risky thing. The question is on screen. Noir looks at the camera and his first line hits the hook immediately. No greeting, no tagline.
+- Noir talks directly to the viewer, looking at the camera.
 
 ## Structure
 
