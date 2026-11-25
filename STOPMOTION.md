@@ -52,3 +52,28 @@ still-motion guidance in `STYLE.md` wherever they differ.
   new pose, a reset position, an invented gesture), redo that drawing
   from the keyframe before moving on.
 - Log the redo count per drawing in the test or episode report.
+
+## Standard method
+
+Hub-and-spoke editing, absolute pose prompts, pose list first, and
+verify-and-redo after every drawing are the standard method for every
+Short, not just for tests. Every Short is produced this way.
+
+## Drawing budget
+
+- Target 30-36 unique drawings per Short.
+- A drawing's base hold is 10 frames (1/3 s). Use holds (the same
+  drawing across several slots) and cycles for the rest of the runtime.
+- While Noir talks, use a 2-3 drawing mouth/expression cycle instead of
+  new drawings.
+- Reuse a shot's keyframe for other shots in the same location.
+- A reused drawing is still one drawing in the budget; a reused keyframe
+  counts once.
+
+## On-image text
+
+- Small comic sound-effect words (BEEP, BOING, POP, ZAP) are allowed
+  when they match an SFX in the Short.
+- Any other text in a generated image is a defect. Redo the drawing.
+  This covers labels, signs, button text, and comic words that do not
+  match an SFX.
