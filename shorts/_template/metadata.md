@@ -2,27 +2,28 @@
 
 ## Title
 
-[The question, under 60 characters.]
+[Exact search wording, under 60 characters.]
 
 ## Description
 
-[2-3 sentences. The question, the short answer, and the rescue. No hashtags in the first line.]
+[One-line answer.] Part of the Is It Actually Safe to...? series.
+Sources: [official sources with URLs].
 
 ## Sources
 
-- [Claim: source name + URL. Official sources only for food/health claims: USDA, FDA, CDC, NHS, FSA.]
+- [Claim: source name + URL. Official sources only.]
 
 ## Audio log
 
-| File | Source URL | License |
-|------|------------|---------|
-| [music track] | | |
-| [SFX] | | |
+| File | Source | License |
+|------|--------|---------|
+| [music from audio/music/] | | |
+| [SFX] | synthesized in code | synthesized, original |
 
 ## Pinned comment
 
-[Ask viewers for the next topic.]
+[Ask viewers what Waffle should test next.]
 
 ## Threads post
 
-[Separate Threads post for this Short. Same question, one line, link to the Short.]
+[Placeholder: Claude writes this.]

@@ -8,10 +8,22 @@ House rules for working in this repo.
 - Never print API keys, tokens, or secrets anywhere, including in logs, file contents, and chat.
 - One heavy render at a time. Never run two video renders or two large builds in parallel.
 - Free tools only. No paid billing, no paid API tiers, no subscriptions.
-- This repo is the foundation only. No production media, no episode builds, no uploads from here until Bil says so.
 - Do not copy code from any old repo. Write fresh, for this channel.
-- Follow `BRIEF.md` for the channel, `SHORTS_FORMAT.md` for the format, `VOICE.md` for narration, `STYLE.md` for the look, `AUDIO.md` for sound, and `QA.md` before any upload.
-- A Short is not done until `QA.md` passes in full.
+- Follow `BRIEF.md` for the channel, `SHORTS_FORMAT.md` for the Short format, `STOPMOTION.md` for how drawings are made, `STYLE.md` for the look, `VOICE.md` for narration, `AUDIO.md` for sound, `LONG_FORMAT.md` for long videos, and `QA.md` before any upload.
+- A video is not done until `QA.md` passes in full.
+
+## Who edits what
+
+- Rule files are owned by Claude (Bil's director chat): `CLAUDE.md`, `BRIEF.md`, `SHORTS_FORMAT.md`, `LONG_FORMAT.md`, `STOPMOTION.md`, `STYLE.md`, `VOICE.md`, `AUDIO.md`, `QA.md`, `topics.md`, `README.md`, and the templates in `shorts/_template/`.
+- Muse (Aboy) executes production and does NOT edit rule files. If a rule looks wrong or blocks production, report it to Bil instead of changing it.
+- Muse may append to `lessons.md` (one line per lesson) and owns everything inside production folders (`shorts/NN-*`, `longs/NN-*`), `pipeline/`, and `audio/sfx/` synthesized files.
+- Music in `audio/music/` and licensed SFX are committed by Bil only.
+
+## Production folders
+
+- Each Short lives in `shorts/NN-slug/` (e.g. `shorts/01-microwave-plastic-containers/`), each long in `longs/NN-slug/`.
+- Commit the text files there: `script.md`, `shotlist.md` (with the pose list), `metadata.md`, and the production report.
+- Do not commit heavy media (MP4, generated frames, contact sheets). Those go to the video's Drive folder.
 
 ## Flow organization (Google Flow)
 

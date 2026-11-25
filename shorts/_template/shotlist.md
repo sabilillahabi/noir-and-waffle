@@ -1,16 +1,24 @@
 # Shotlist: [Topic question]
 
-One row per shot. Change pose or expression every 1-2 s. Camera move on every frame. Never hold a static still longer than 2 s. Last shot leads back into the first shot (loop).
+Follow `STOPMOTION.md`. Plan framing changes at least every 5 s, with at least 3 close-up keyframes (Noir's face, Waffle's reaction, the hazard).
 
-| # | Time | Shot | Characters + action | Camera | Location ref |
-|---|------|------|---------------------|--------|--------------|
-| 1 | 0-2 s | Waffle mid-action doing the risky thing, Noir looks at the camera and hits the hook. | | Slow push-in | |
-| 2 | | | | | |
+## Keyframes
 
-## Location reference
+| Key | Framing | Description | Flow asset |
+|-----|---------|-------------|------------|
+| K1 | Wide | [Location reference + both characters] | |
+| K2 | Close-up Noir | | |
+| K3 | Close-up Waffle | | |
+| K4 | Close-up hazard | | |
 
-- [File: one location reference image for this Short, attached to every frame.]
+## Pose list
 
-## Frames
+One line per drawing, strict cause-and-effect order. Full scene state per line. Holds and cycles noted.
 
-- [List every Flow frame: file, prompt notes, drift check pass/fail.]
+| # | Key | Time | Full pose description | Hold/cycle | Attempts | Pass |
+|---|-----|------|----------------------|------------|----------|------|
+| 01 | K1 | 0.0 s | | | | |
+
+## Loop
+
+- [How the last drawing leads back into drawing 01.]

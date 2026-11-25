@@ -1,18 +1,41 @@
 # QA: Checklist Before Any Upload
 
 All items must pass. If anything fails, fix it before upload. No exceptions.
+Long videos use the same checklist, except duration and the Short-only items marked (Shorts).
 
-- [ ] Duration 35-50 seconds.
-- [ ] File under 50 MB.
-- [ ] 30 fps, 1080x1920, H.264.
+## Technical
+
+- [ ] Duration 35-50 seconds (Shorts) / 8-10 minutes (long).
+- [ ] File under 50 MB (Shorts).
+- [ ] 30 fps, 1080x1920 (Shorts) or 1920x1080 (long), H.264.
 - [ ] Loudness -14 LUFS.
-- [ ] Beat order: Hook, Foreshadow, Short answer, Why, Solution, Bonus fact, Rescue, Loop.
-- [ ] Foreshadow present at 2-4 s, and its promised payoff actually appears later in the video.
+
+## Story and format
+
+- [ ] Beat order: Hook, Foreshadow, Short answer, Why, Solution, Bonus fact, Rescue showing the solution, Loop (Shorts).
+- [ ] Foreshadow present at 2-4 s, and its promised payoff actually appears later.
+- [ ] Waffle's peril reads as harmless slapstick: no pain, injury, crying, or distress.
+- [ ] Noir never claims a profession; every claim is attributed to an official source.
 - [ ] No CTA in the video: no on-screen CTA text, and Noir never asks viewers to like, follow, subscribe, or comment.
-- [ ] Title is the exact search wording (number / contrast patterns only in the on-screen hook text, never in the title).
-- [ ] Captions inside the safe zone (clear of bottom UI and right-side buttons).
+- [ ] Framing changes at least every 5 s; at least 3 close-up keyframes (Shorts).
+- [ ] Loop works: the last shot leads back into the first shot (Shorts).
+
+## Text
+
+- [ ] Title is the exact search wording, under 60 characters.
+- [ ] Captions: 2-4 words, cap height about 7-8% of frame height, bold white with thick black outline, inside the safe zone, off the faces.
+- [ ] No on-image text except comic SFX words that match an SFX.
 - [ ] Spelling checked, every word.
-- [ ] Every claim has a source, listed in metadata.md.
-- [ ] Every audio file logged in metadata.md with source URL and license.
-- [ ] Loop works: the last shot leads back into the first shot.
-- [ ] No drifted frames (eye color, chest patch, red collar, proportions, size ratio, visible thick oil pastel strokes and smudged texture, not a smooth digital painting).
+- [ ] Copy passes the anti-slop rules.
+
+## Sources and audio
+
+- [ ] Every claim has an official source, listed in metadata.md.
+- [ ] Music only from `audio/music/` (committed by Bil); nothing downloaded from youtube.com watch URLs.
+- [ ] Every audio file logged in metadata.md with source and license.
+
+## Drawings
+
+- [ ] Pose list in shotlist.md, and every drawing matched its line (redo count logged).
+- [ ] No drifted drawings: eye color, chest patch, red collar, proportions, Noir about 1.6x Waffle, visible oil pastel strokes (not a smooth digital painting).
+- [ ] Noir reads clearly against the background (no dark scenes).

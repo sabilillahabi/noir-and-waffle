@@ -2,27 +2,27 @@
 
 ## Title
 
-[The question, under 60 characters.]
+[The exact search wording, under 60 characters.]
 
 ## Lines
 
 Write Noir's lines for the ear: short sentences, one idea each. Mark the style per line (deadpan / smug / mock-concerned / sudden alarm). Put pauses and vocal tags inline in angle brackets. Strip tags before captions.
 
-| # | Line | Style | Tags |
-|---|------|-------|------|
-| 1 | [Hook: Noir's first line hits the hook immediately. No greeting, no tagline.] | deadpan | none |
-| 2 | [Waffle is already doing the thing.] | | |
-| 3 | [Answer, lands by 20 s.] | | |
-| 4 | [One extra fact.] | | |
-| 5 | [Rescue payoff: Noir saves Waffle.] | | |
+| # | Beat | Line | Style | Tags |
+|---|------|------|-------|------|
+| 1 | Hook (0-2 s) | [Noir's first line hits the hook. Waffle already mid-action. No greeting, no tagline.] | deadpan | |
+| 2 | Foreshadow (2-4 s) | [Promise a payoff that really comes later.] | | |
+| 3 | Short answer (by ~10 s) | [Safe or not, one sentence.] | | |
+| 4 | Why | [The reason, Waffle meets the slapstick consequence.] | | |
+| 5 | Solution | [1-3 concrete "do this instead" steps.] | | |
+| 6 | Bonus fact | [One little-known extra.] | | |
+| 7 | Rescue | [Noir does the solution on screen and saves Waffle.] | | |
+| 8 | Loop | [Waffle starts the mistake again, leading into line 1.] | | |
 
 ## Timing
 
-- Opening: first 2 s, Waffle mid-action, question on screen, Noir's first line hits the hook. No greeting, no tagline.
-- Answer lands by 20 s.
-- Total: 45-60 s.
-- Loop: last line/shot leads back into line 1.
+- Total 35-50 s.
 
 ## Sources
 
-- [Official source per claim: USDA / FDA / CDC / NHS / FSA, with URL.]
+- [Official source per claim, with URL.]

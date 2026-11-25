@@ -2,29 +2,27 @@
 
 - 9:16 vertical, 1080x1920, 30 fps, 35-50 seconds.
 - Max file size 50 MB. H.264, preset veryfast, so renders stay quick.
-
-## Opening (first 2 seconds)
-
-- Waffle is already mid-action doing the risky thing. The question is on screen. Noir looks at the camera and his first line hits the hook immediately. No greeting, no tagline.
-- Noir talks directly to the viewer, looking at the camera.
-
-## Foreshadow (2-4 seconds)
-
-- Right after the hook, one Noir line that promises a payoff later in the video (e.g. "Stick around. One container in your kitchen should go in the trash today."). The payoff must actually come later in the video. Never promise what the video does not deliver.
+- Drawings are made with the stop-motion method in `STOPMOTION.md`.
 
 ## Structure
 
 Beat order, in this order:
-1. Hook — Waffle mid-action, question on screen, Noir's first line.
-2. Foreshadow — one Noir line promising a payoff later.
-3. Short answer — the answer, by 20 seconds.
-4. Why — why the answer is what it is.
-5. Solution — what to do instead.
-6. Bonus fact — one extra fact after the answer.
-7. Rescue — Noir saves Waffle, showing the solution.
-8. Loop — the last shot leads back into the first shot.
+1. Hook (0-2 s): Waffle is already mid-action doing the risky thing. The question is on screen. Noir looks at the camera and his first line hits the hook immediately. No greeting, no tagline.
+2. Foreshadow (2-4 s): one Noir line promising a payoff later (e.g. "Stick around. One container in your kitchen should go in the trash today."). The payoff must actually come later. Never promise what the video does not deliver.
+3. Short answer (by about 10 s): safe or not, one sentence.
+4. Why (10-25 s): the reason, while Waffle meets the (slapstick) consequence on screen.
+5. Solution (25-40 s): "do this instead", 1-3 concrete steps the viewer can apply right away.
+6. Bonus fact: one little-known extra.
+7. Rescue: Noir saves Waffle by DOING the solution from beat 5 on screen.
+8. Loop: Waffle starts repeating the mistake, leading straight back into shot 1.
 
+- Noir talks directly to the viewer, looking at the camera.
 - No title cards. No end cards.
+
+## Framing
+
+- Change framing at least every 5 seconds. Never more than 2 consecutive shots in the same wide framing.
+- Every Short plans at least 3 close-up keyframes besides the wide shot: Noir's face for punchlines, Waffle's reaction, and the object/hazard itself (e.g. the tub warping inside the microwave).
 
 ## No CTA in the video
 
@@ -37,13 +35,17 @@ Beat order, in this order:
 
 ## Title
 
-- The title is the question, under 60 characters.
-- The title stays as the exact search wording. Number / contrast patterns (e.g. "3 things", "X vs Y") are allowed only for the on-screen hook text, never in the title.
+- The title is the exact search wording (see `BRIEF.md`), under 60 characters.
+- Number / contrast patterns (e.g. "3 things", "X vs Y") are allowed only for the on-screen hook text, never in the title.
 
 ## Captions
 
-- Burned-in captions, inside the Shorts safe zone: clear of the bottom UI (title, buttons, description) and clear of the right-side buttons. Check the safe zone in `QA.md`.
+- Burned-in, 2-4 words at a time.
+- Cap height about 7-8% of the frame height. Bold, white, thick black outline.
+- Inside the Shorts safe zone: clear of the bottom UI (title, buttons, description) and the right-side buttons. Keep them off the characters' faces.
+- Captions show the spoken words only (strip every TTS tag).
 
-## Pinned comment
+## Pinned comment and Threads
 
-- Every Short gets a pinned comment asking viewers for the next topic. Draft it in `metadata.md`.
+- Every Short gets a pinned comment asking viewers what Waffle should test next. Draft it in `metadata.md`.
+- The Threads post is written by Claude (Bil's director chat) and pasted into `metadata.md`. Leave a placeholder if it isn't there yet; never write it yourself.
