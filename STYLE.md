@@ -1,6 +1,7 @@
 # Style: Oil Pastel
 
 - Oil pastel illustration. Thick vivid pastel strokes, finger-smudged blending, warm toned paper texture.
+- Push every frame toward the model sheets: visible thick oil pastel strokes and finger-smudged texture. Never a smooth digital painting look.
 - Characters and backgrounds are both fully rendered in this style. Not flat. No flat color fills.
 - Backgrounds are real, detailed locations. A new location per Short. Never reuse a background across Shorts unless the story stays in the same place.
 
@@ -17,7 +18,7 @@ Copy these word for word into every prompt. Do not paraphrase them.
 
 - Noir: black cat standing upright like a human, medium build (slim but not skinny), half-closed lazy yellow-green eyes, small smug smile, small white patch on his chest, long curly tail.
 - Waffle: chubby fawn pug on four legs, short legs, curly tail, black face mask, big round shiny eyes, tongue sticking out, bright red collar.
-- Noir is about twice as tall as Waffle.
+- Noir is about 1.6x Waffle's height.
 
 ## Frames
 
@@ -31,6 +32,10 @@ Copy these word for word into every prompt. Do not paraphrase them.
 - Add a camera move on every frame: slow push-in, pan, or a small shake on impacts.
 - Short transitions between frames.
 - Never hold a static still longer than 2 seconds.
+
+## Stop-motion
+
+- For stop-motion (3 drawings per second), follow `STOPMOTION.md`.
 
 ## Drift
 

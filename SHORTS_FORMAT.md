@@ -1,6 +1,6 @@
 # Shorts Format
 
-- 9:16 vertical, 1080x1920, 30 fps, 45-60 seconds.
+- 9:16 vertical, 1080x1920, 30 fps, 35-50 seconds.
 - Max file size 50 MB. H.264, preset veryfast, so renders stay quick.
 
 ## Opening (first 2 seconds)
@@ -8,12 +8,28 @@
 - Waffle is already mid-action doing the risky thing. The question is on screen. Noir looks at the camera and his first line hits the hook immediately. No greeting, no tagline.
 - Noir talks directly to the viewer, looking at the camera.
 
+## Foreshadow (2-4 seconds)
+
+- Right after the hook, one Noir line that promises a payoff later in the video (e.g. "Stick around. One container in your kitchen should go in the trash today."). The payoff must actually come later in the video. Never promise what the video does not deliver.
+
 ## Structure
 
-- Answer lands by 20 seconds.
-- One extra fact after the answer.
-- Rescue payoff at the end: Noir saves Waffle.
+Beat order, in this order:
+1. Hook — Waffle mid-action, question on screen, Noir's first line.
+2. Foreshadow — one Noir line promising a payoff later.
+3. Short answer — the answer, by 20 seconds.
+4. Why — why the answer is what it is.
+5. Solution — what to do instead.
+6. Bonus fact — one extra fact after the answer.
+7. Rescue — Noir saves Waffle, showing the solution.
+8. Loop — the last shot leads back into the first shot.
+
 - No title cards. No end cards.
+
+## No CTA in the video
+
+- No on-screen CTA text anywhere in the video.
+- Noir never asks viewers to like, follow, subscribe, or comment. The ask lives only in the pinned comment.
 
 ## Loop
 
@@ -22,6 +38,7 @@
 ## Title
 
 - The title is the question, under 60 characters.
+- The title stays as the exact search wording. Number / contrast patterns (e.g. "3 things", "X vs Y") are allowed only for the on-screen hook text, never in the title.
 
 ## Captions
 

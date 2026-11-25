@@ -21,7 +21,7 @@
 
 - Noir: black cat. Smart, lazy, deadpan. Walks upright like a human. The only speaking voice. Annoyed meows only, no other cat sounds as dialogue.
 - Waffle: pug. Dumb, hyperactive. Cannot walk upright, stays on four legs. Only barks and pants, never speaks.
-- Noir is about twice as tall as Waffle. See `STYLE.md` for the locked descriptions.
+- Noir is about 1.6x Waffle's height. See `STYLE.md` for the locked descriptions.
 
 ## Topics to avoid
 
