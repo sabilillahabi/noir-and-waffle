@@ -1,0 +1,62 @@
+{
+ "method": "trim leading/trailing silence (per-10ms RMS > -40 dB, 0.05 s margin) + atempo 1.15x; internal pauses kept. EXCEPTIONS: lineH 1.0x (sudden-alarm delivery already fast); line03 0.85x (1.15x ran 253 wpm, too fast); line08 gap-compressed (0.48 s inter-word gaps) + 1.15x (was 83 wpm); line09 reused from Short 01 v4 (identical line, same voice/style).",
+ "gap_s": 0.4,
+ "lead_in_s": 0.5,
+ "tail_s": 2.58,
+ "lines": [
+  {
+   "id": "lineH",
+   "start": 0.5,
+   "dur": 2.44
+  },
+  {
+   "id": "lineF",
+   "start": 3.34,
+   "dur": 4.13
+  },
+  {
+   "id": "line02",
+   "start": 7.87,
+   "dur": 4.06
+  },
+  {
+   "id": "line03",
+   "start": 12.33,
+   "dur": 5.11
+  },
+  {
+   "id": "line04",
+   "start": 17.84,
+   "dur": 3.25
+  },
+  {
+   "id": "line05",
+   "start": 21.49,
+   "dur": 4.42
+  },
+  {
+   "id": "line06",
+   "start": 26.31,
+   "dur": 3.09
+  },
+  {
+   "id": "line07",
+   "start": 29.8,
+   "dur": 3.65
+  },
+  {
+   "id": "line08",
+   "start": 33.85,
+   "dur": 2.36
+  },
+  {
+   "id": "line09",
+   "start": 36.61,
+   "dur": 1.81
+  }
+ ],
+ "speech_total_s": 34.32,
+ "video_total_s": 41.0,
+ "pace_wpm": 170,
+ "words": 97
+}
