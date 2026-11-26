@@ -1,0 +1,64 @@
+{
+ "method": "lead_in 0.5s, gap 0.3s between lines, tail 1.66s. Per-line atempo: lineH 1.0x (sudden alarm, 184 wpm, no lift), lineF 1.15x, line02 1.0x (169 wpm, clear short answer), line03 1.0x (170 wpm), line04 0.85x (179 wpm, was 243 wpm at 1.15x), line05 1.15x, line06 1.15x, line07 1.15x ESTIMATED, line08 gap-compressed to 0.15s gaps + 1.15x (118 wpm, was 92 wpm), line09 1.15x. LINE07 IS A PLACEHOLDER: its TTS hit a 429 at 09:00 WIB 2026-11-26 and was NOT recorded; re-record line07, trim + atempo 1.15x, Whisper it, and rebuild this timeline + word-times.json before assembly.",
+ "line07_estimated": false,
+ "gap_s": 0.3,
+ "lead_in_s": 0.5,
+ "tail_s": 1.66,
+ "lines": [
+  {
+   "id": "lineH",
+   "start": 0.5,
+   "dur": 2.28
+  },
+  {
+   "id": "lineF",
+   "start": 3.08,
+   "dur": 3.31
+  },
+  {
+   "id": "line02",
+   "start": 6.69,
+   "dur": 3.9
+  },
+  {
+   "id": "line03",
+   "start": 10.89,
+   "dur": 6.33
+  },
+  {
+   "id": "line04",
+   "start": 17.52,
+   "dur": 4.0
+  },
+  {
+   "id": "line05",
+   "start": 21.82,
+   "dur": 4.28
+  },
+  {
+   "id": "line06",
+   "start": 26.4,
+   "dur": 3.64
+  },
+  {
+   "id": "line07",
+   "start": 30.34,
+   "dur": 3.1
+  },
+  {
+   "id": "line08",
+   "start": 33.74,
+   "dur": 2.92
+  },
+  {
+   "id": "line09",
+   "start": 36.96,
+   "dur": 1.75
+  }
+ ],
+ "speech_total_s": 35.51,
+ "video_total_s": 41.0,
+ "pace_wpm": 167.3,
+ "words": 99,
+ "narration_ends_s": 38.71
+}
