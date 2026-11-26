@@ -1,0 +1,59 @@
+{
+  "words": 98,
+  "lines": [
+    {
+      "id": "lineH",
+      "start": 0.5,
+      "dur": 2.22
+    },
+    {
+      "id": "lineF",
+      "start": 3.02,
+      "dur": 4.45
+    },
+    {
+      "id": "line02",
+      "start": 7.77,
+      "dur": 3.31
+    },
+    {
+      "id": "line03",
+      "start": 11.38,
+      "dur": 5.82
+    },
+    {
+      "id": "line04",
+      "start": 17.5,
+      "dur": 4.7
+    },
+    {
+      "id": "line05",
+      "start": 22.5,
+      "dur": 3.63
+    },
+    {
+      "id": "line06",
+      "start": 26.43,
+      "dur": 4.04
+    },
+    {
+      "id": "line07",
+      "start": 30.77,
+      "dur": 2.55
+    },
+    {
+      "id": "line08",
+      "start": 33.62,
+      "dur": 2.83
+    },
+    {
+      "id": "line09",
+      "start": 36.75,
+      "dur": 1.81
+    }
+  ],
+  "speech_total_s": 35.36,
+  "pace_wpm": 166.3,
+  "narration_ends_s": 38.56,
+  "note": "FINAL: all 10 lines recorded and Whisper-verified. Line09 is Short 01's recording reused (identical line). Line06 recorded 2026-11-27 04:00 WIB (1.06x, 4.04 s, -20.7 dB)."
+}
