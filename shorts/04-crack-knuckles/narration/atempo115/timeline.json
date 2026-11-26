@@ -1,0 +1,58 @@
+{
+  "words": 97,
+  "lines": [
+    {
+      "id": "lineH",
+      "start": 0.5,
+      "dur": 1.91
+    },
+    {
+      "id": "lineF",
+      "start": 2.71,
+      "dur": 3.8
+    },
+    {
+      "id": "line02",
+      "start": 6.81,
+      "dur": 3.65
+    },
+    {
+      "id": "line03",
+      "start": 10.76,
+      "dur": 5.23
+    },
+    {
+      "id": "line04",
+      "start": 16.29,
+      "dur": 3.52
+    },
+    {
+      "id": "line05",
+      "start": 20.11,
+      "dur": 4.0
+    },
+    {
+      "id": "line06",
+      "start": 24.41,
+      "dur": 5.44
+    },
+    {
+      "id": "line07",
+      "start": 30.15,
+      "dur": 2.54
+    },
+    {
+      "id": "line08",
+      "start": 32.99,
+      "dur": 2.58
+    },
+    {
+      "id": "line09",
+      "start": 35.87,
+      "dur": 1.86
+    }
+  ],
+  "speech_total_s": 34.53,
+  "pace_wpm": 168.5,
+  "narration_ends_s": 37.73
+}
