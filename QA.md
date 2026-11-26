@@ -23,7 +23,7 @@ Long videos use the same checklist, except duration and the Short-only items mar
 ## Text
 
 - [ ] Title is the exact search wording, under 60 characters.
-- [ ] Captions: 2-4 words, cap height about 7-8% of frame height, bold white with thick black outline, inside the safe zone, off the faces.
+- [ ] Captions: 2-4 words, cap height about 4-5% of frame height, same size as the opening question, bold white with thick black outline, inside the safe zone, off the faces.
 - [ ] No on-image text except comic SFX words that match an SFX.
 - [ ] Spelling checked, every word.
 - [ ] Copy passes the anti-slop rules.

@@ -14,6 +14,6 @@ One line per lesson.
 - Audio: never rip SFX from YouTube or any site without a clear license; simple SFX are synthesized in code.
 - Audio: the YouTube-ripped beep and boing from the stop-motion test were deleted from the repo and must never be published.
 - Audio: music downloaded from a youtube.com watch URL is not a verified Audio Library track; music now comes only from audio/music/ committed by Bil.
-- Captions: the first stop-motion Short had captions at about 3% of frame height, unreadable on a phone; spec is now 7-8% cap height, bold, thick outline.
+- Captions: the first stop-motion Short had captions at about 3% of frame height, unreadable on a phone; spec was raised to 7-8%, then Bil found that too big; final spec is 4-5% cap height, same size as the opening question.
 - Framing: the first stop-motion Short used one wide framing for almost every shot; change framing at least every 5 s with at least 3 close-up keyframes.
 - Files: model sheets and brand images were committed as *.png.jpg; renamed to *.jpg to match STYLE.md.

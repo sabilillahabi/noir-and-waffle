@@ -41,7 +41,8 @@ Beat order, in this order:
 ## Captions
 
 - Burned-in, 2-4 words at a time.
-- Cap height about 7-8% of the frame height. Bold, white, thick black outline.
+- Cap height about 4-5% of the frame height (about 80-95 px on 1920). Bold, white, thick black outline.
+- The on-screen question at the opening uses the same size and style as the captions.
 - Inside the Shorts safe zone: clear of the bottom UI (title, buttons, description) and the right-side buttons. Keep them off the characters' faces.
 - Captions show the spoken words only (strip every TTS tag).
 
