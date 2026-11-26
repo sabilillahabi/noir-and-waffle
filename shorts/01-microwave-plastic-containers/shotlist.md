@@ -1,7 +1,8 @@
 # Shotlist: Is It Safe to Microwave Plastic Containers? (stop-motion rebuild)
 
 Stop-motion rebuild of Short #1 with the STOPMOTION.md method. Same
-script and sources as `script.md` (re-timed 2026-11-25, ~41 s, 10 lines).
+script and sources as `script.md` (re-timed 2026-11-26 for v4, ~41 s,
+10 lines: hook line H + foreshadow F + lines 2-9).
 Location: the same bright daytime kitchen as the stop-motion test. The
 location reference is the test keyframe
 (`tests/stop-motion/frames/F01.jpg`), attached to every generation along
@@ -14,16 +15,16 @@ tested it), line 6 (toss the warped container, the Foreshadow payoff).
 Waffle's peril stays cartoon slapstick only (startle, fur up, sheepish),
 never real pain or distress.
 
-Drawing budget: 30 unique drawings in the v2 cut (target 30-36). Holds and the 2-3
+Drawing budget: 30 unique drawings in the v4 cut (target 30-36). Holds and the 2-3
 drawing mouth/expression cycles cover the rest of the ~41 s. The Loop
-shot reuses shot 1's keyframe. v2 (2026-11-26, per the new SHORTS_FORMAT.md
-framing rule): 3 new close-up keyframes (K8 Noir's face, K9 Waffle's
-reaction, K10 the tub warping) plus hub-and-spoke edits; 7 old drawings
-superseded by the close-ups (K2c, K4b, K4c, K4d, K5d, K6c, K7c) — files
-kept locally, not in the v2 schedule. K8 and K9 are reused across shots
-(same drawing, counts once). Framing changes at least every 5 s: close-up
-or angle change at slots 3 (K1b), 16 (K8), 28 (K3c), 35 (K10), 41 (K9),
-58 (K8), 75 (K5f top-down), 90 (K9), 104 (K8c).
+shot reuses shot 1's keyframe. v4 (2026-11-26, per the new SHORTS_FORMAT.md
+hook rule at d5057d7): the hook opens on the most dramatic visual (the
+tub warping + Waffle's shocked face) with a warning line, then cuts back
+to the wide shot. No new drawings: the hook reuses the existing K10/K10b/K9
+close-ups. Framing changes at least every 5 s: close-up or angle change
+at slots 2 (K10b), 4 (K9), 6 (K1 wide), 16 (K2), 22 (K8), 28 (K3),
+34 (K3c), 41 (K10), 47 (K9), 64 (K8), 78 (K5f top-down), 92 (K9),
+106 (K8c).
 
 Tail positions: A = swaying left, B = swaying right, C = curled up.
 Noir must visibly act in every shot. On-image text: only small comic
@@ -31,25 +32,32 @@ SFX words that match an SFX (BEEP in shot 4, POP in shot 5). The
 microwave-safe symbol is a simple mark with wavy lines, never readable
 words or letters.
 
-## Shot 1 — Hook (line 1, 0.5-2.7 s)
+## Shot 1 — Hook (line H, 0.5-2.4 s)
 
-Wide, whole bright daytime kitchen, microwave on the counter. Waffle
-shoves a yogurt tub into the microwave. Noir looks at the camera.
-Question on screen.
+Open on the most dramatic visual: the tub warping and steaming inside
+the microwave, then Waffle's shocked close-up. Noir's first line is the
+warning "Stop. That tub is about to melt." (sudden alarm). The question
+is on screen. No greeting, no tagline. Reuses the existing K10/K10b/K9
+close-ups (no new drawings).
+
+| Drawing | Pose (one line) |
+|---|---|
+| K10 (reuse, close-up) | Close-up of the yogurt tub inside the microwave, starting to soften and sag, wavy heat lines, the microwave walls around it. |
+| K10b (reuse, close-up) | Close-up of the tub, clearly warped, wavy edges, steam lines rising. |
+| K9 (reuse, close-up) | Close-up of Waffle's face, big round eyes wide, startled, ears back, tongue out, as the tub warps. |
+
+## Shot 2 — Cut back + Foreshadow (line F, 3.4-7.2 s)
+
+Cut back to the wide shot: Waffle shoving the yogurt tub into the
+microwave. Noir looks at the camera and delivers the Foreshadow line.
+Medium, Noir facing the camera, deadpan. Waffle behind him at the
+microwave with the tub.
 
 | Drawing | Pose (one line) |
 |---|---|
 | K1 (keyframe) | Waffle on four legs shoving a yogurt tub into the microwave with his nose, tub half in. Noir standing upright nearby looking at the camera, tail A. |
 | K1b | Close-up: Waffle's paws on the microwave buttons, tub inside the microwave. |
 | K1c | Noir to camera, mouth open, first line landing. Waffle behind him at the microwave. |
-
-## Shot 2 — Foreshadow (line F, 3.0-7.4 s)
-
-Medium, Noir facing the camera, deadpan. Waffle behind him at the
-microwave with the tub.
-
-| Drawing | Pose (one line) |
-|---|---|
 | K2 (keyframe) | Noir facing the camera, mouth closed, deadpan, tail A. Waffle behind him at the microwave with the tub. |
 | K2b | Noir mouth open, talking to the camera. Waffle behind him at the microwave. |
 | K8 (reuse, close-up) | Close-up of Noir's face, half-closed lazy eyes, small smug smile, mouth closed, the promise landing. Waffle behind him at the microwave, out of focus. |
@@ -57,7 +65,7 @@ microwave with the tub.
 
 K2c superseded by the K8 close-up (file kept, not in the v2 schedule).
 
-## Shot 3 — Short answer (line 2, 7.7-10.2 s)
+## Shot 3 — Short answer (line 2, 7.5-10.4 s)
 
 Noir holds a plastic container up toward the camera. The label is a
 small symbol with wavy lines (microwave-safe mark), no words, no letters.
@@ -68,7 +76,7 @@ small symbol with wavy lines (microwave-safe mark), no words, no letters.
 | K3b | Noir mouth open, one paw pointing at the symbol label on the container bottom. |
 | K3c | Close-up of the container bottom, the symbol label only, Noir's paw at the edge. |
 
-## Shot 4 — Why (line 3, 10.5-16.7 s)
+## Shot 4 — Why (line 3, 10.7-15.2 s)
 
 The yogurt tub warps inside the microwave.
 
@@ -82,7 +90,7 @@ The yogurt tub warps inside the microwave.
 
 K4b, K4c, K4d superseded by the K10/K10b/K9 close-ups (files kept, not in the v2 schedule).
 
-## Shot 5 — Solution (lines 4-6, 17.0-30.7 s)
+## Shot 5 — Solution (lines 4-6, 15.5-27.7 s)
 
 | Drawing | Pose (one line) |
 |---|---|
@@ -95,9 +103,9 @@ K4b, K4c, K4d superseded by the K10/K10b/K9 close-ups (files kept, not in the v2
 | K5f | Top-down: the warped container drops into a bin, Noir's paw at the edge. Small word "POP" near the bin (matches the pop SFX). |
 | K5g | Noir dusting his paws, deadpan, small smug smile. Waffle sheepish beside him. |
 
-K5d superseded by the K8/K8b close-up mouth cycle (file kept, not in the v2 schedule). K8 and K8b alternate as a 2-drawing mouth cycle for line 5 (K8 slots 58-62, K8b slots 63-68).
+K5d superseded by the K8/K8b close-up mouth cycle (file kept, not in the v2 schedule). K8 and K8b alternate as a 2-drawing mouth cycle for line 5 (K8 slots 64-67, K8b slots 68-72).
 
-## Shot 6 — Bonus fact (line 7, 31.0-34.6 s)
+## Shot 6 — Bonus fact (line 7, 28.0-32.5 s)
 
 Takeout box, butter tub, water bottle on the counter.
 
@@ -110,7 +118,7 @@ Takeout box, butter tub, water bottle on the counter.
 
 K6c superseded by the K9 close-up (file kept, not in the v2 schedule).
 
-## Shot 7 — Rescue (line 8, 34.9-36.7 s)
+## Shot 7 — Rescue (line 8, 32.8-36.9 s)
 
 Noir saves Waffle by swapping the tub for glass.
 
@@ -123,7 +131,7 @@ Noir saves Waffle by swapping the tub for glass.
 
 K7c superseded by the K8c close-up (file kept, not in the v2 schedule).
 
-## Shot 8 — Loop (line 9, 37.0-38.8 s + tail)
+## Shot 8 — Loop (line 9, 37.2-39.0 s + tail)
 
 Reuses shot 1's keyframe K1.
 
@@ -185,30 +193,30 @@ Edits are hub-and-spoke: every edit is an EDIT of its shot keyframe.
 
 | Key | Framing | Used in | Description |
 |---|---|---|---|
-| K8 | Close-up Noir | Shot 2 (slots 16-18), Shot 5 (slots 58-62) | Noir's face, half-closed lazy yellow-green eyes, small smug smile, mouth closed, small white patch on his chest visible at the bottom edge. |
-| K8b | Close-up Noir (edit K8) | Shot 5 (slots 63-68) | Same close-up, mouth open, talking to the camera. |
-| K8c | Close-up Noir (edit K8) | Shot 7 (slots 104-107) | Same close-up, smug, mouth closed, rim of the glass bowl at the bottom edge. |
-| K9 | Close-up Waffle | Shot 4 (slots 41-43), Shot 6 (slots 90-93) | Waffle's face, big round shiny eyes wide, startled, ears back, tongue out, bright red collar. |
-| K10 | Close-up hazard | Shot 4 (slots 35-37) | The yogurt tub inside the microwave, starting to soften and sag, wavy heat lines. |
-| K10b | Close-up hazard (edit K10) | Shot 4 (slots 38-40) | Same close-up, tub clearly warped, wavy edges, steam lines rising. |
+| K8 | Close-up Noir | Shot 2 (slots 22-24), Shot 5 (slots 64-67) | Noir's face, half-closed lazy yellow-green eyes, small smug smile, mouth closed, small white patch on his chest visible at the bottom edge. |
+| K8b | Close-up Noir (edit K8) | Shot 5 (slots 68-72) | Same close-up, mouth open, talking to the camera. |
+| K8c | Close-up Noir (edit K8) | Shot 7 (slots 106-109) | Same close-up, smug, mouth closed, rim of the glass bowl at the bottom edge. |
+| K9 | Close-up Waffle | Shot 1 (slots 4-5), Shot 4 (slots 47-49), Shot 6 (slots 92-95) | Waffle's face, big round shiny eyes wide, startled, ears back, tongue out, bright red collar. |
+| K10 | Close-up hazard | Shot 1 (slots 0-1), Shot 4 (slots 41-43) | The yogurt tub inside the microwave, starting to soften and sag, wavy heat lines. |
+| K10b | Close-up hazard (edit K10) | Shot 1 (slots 2-3), Shot 4 (slots 44-46) | Same close-up, tub clearly warped, wavy edges, steam lines rising. |
 
-## v2 schedule (123 slots, 41.0 s)
+## v4 schedule (123 slots, 41.0 s)
 
 | Shot | Slots | Drawings |
 |---|---|---|
-| 1 Hook | 0-9 | K1 0-2, K1b 3-5, K1c 6-9 |
-| 2 Foreshadow | 10-21 | K2 10-12, K2b 13-15, K8 16-18, K2d 19-21 |
-| 3 Short answer | 22-31 | K3 22-24, K3b 25-27, K3c 28-31 |
-| 4 Why | 32-46 | K4 32-34, K10 35-37, K10b 38-40, K9 41-43, K4e 44-46 |
-| 5 Solution | 47-83 | K5 47-50, K5b 51-54, K5c 55-57, K8 58-62, K8b 63-68, K5e 69-74, K5f 75-77, K5g 78-83 |
-| 6 Bonus fact | 84-97 | K6 84-86, K6b 87-89, K9 90-93, K6d 94-97 |
-| 7 Rescue | 98-110 | K7 98-100, K7b 101-103, K8c 104-107, K7d 108-110 |
-| 8 Loop | 111-122 | K1 111-114, K1d 115-122 |
+| 1 Hook | 0-5 | K10 0-1, K10b 2-3, K9 4-5 |
+| 2 Cut back + Foreshadow | 6-27 | K1 6-8, K1b 9-11, K1c 12-15, K2 16-18, K2b 19-21, K8 22-24, K2d 25-27 |
+| 3 Short answer | 28-37 | K3 28-30, K3b 31-33, K3c 34-37 |
+| 4 Why | 38-52 | K4 38-40, K10 41-43, K10b 44-46, K9 47-49, K4e 50-52 |
+| 5 Solution | 53-85 | K5 53-56, K5b 57-60, K5c 61-63, K8 64-67, K8b 68-72, K5e 73-77, K5f 78-80, K5g 81-85 |
+| 6 Bonus fact | 86-99 | K6 86-88, K6b 89-91, K9 92-95, K6d 96-99 |
+| 7 Rescue | 100-112 | K7 100-102, K7b 103-105, K8c 106-109, K7d 110-112 |
+| 8 Loop | 113-122 | K1 113-116, K1d 117-122 |
 
-Framing changes (close-up or angle change) at slots 3, 16, 28, 35, 41,
-58, 75 (top-down), 90, 104. Longest single-framing stretch: slots 44-57
-(medium, 14 slots = 4.67 s). No drawing is held longer than 2.0 s
-(longest hold: K8b slots 63-68, exactly 2.0 s).
+Framing changes (close-up or angle change) at slots 2, 4, 6, 16, 22, 28,
+34, 41, 47, 64, 78 (top-down), 92, 106. Longest single-framing stretch:
+slots 50-63 (medium, 14 slots = 4.67 s). No drawing is held longer than
+2.0 s (longest hold: K1d slots 117-122, exactly 2.0 s).
 
 ## Redo log — Batch C (close-ups, 2026-11-26 11:07-11:26 WIB, 8 generations for 6 drawings)
 

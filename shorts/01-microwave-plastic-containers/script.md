@@ -10,7 +10,7 @@ Noir talks to camera. Waffle never speaks. Strip every tag before captions.
 
 | # | Line | Style | Tags |
 |---|------|-------|------|
-| 1 | He's microwaving a yogurt tub. <short pause> Again. | deadpan | <short pause> |
+| H | Stop. That tub is about to melt. | sudden alarm | none |
 | F | Stick around. One container in your kitchen should go in the trash today. | deadpan | none |
 | 2 | Short answer? Only if it says MICROWAVE-SAFE. | deadpan | none |
 | 3 | That tub was made for cold food. <short pause> Heat can warp it, and push chemicals into your lunch. | mock-concerned | <short pause> |
@@ -29,26 +29,26 @@ Beat order per SHORTS_FORMAT.md: Hook, Foreshadow, Short answer, Why, Solution, 
 
 | Beat | Line | Start | Dur | Words |
 |------|------|-------|-----|-------|
-| Hook | 1 | 0.5 s | 2.2 s | 6 |
-| Foreshadow | F | 3.0 s | 4.4 s | 12 |
-| Short answer | 2 | 7.7 s | 2.5 s | 7 |
-| Why | 3 | 10.5 s | 6.2 s | 17 |
-| Solution | 4 | 17.0 s | 4.4 s | 12 |
-| Solution | 5 | 21.7 s | 3.6 s | 10 |
-| Solution (payoff) | 6 | 25.6 s | 5.1 s | 14 |
-| Bonus fact | 7 | 31.0 s | 3.6 s | 10 |
-| Rescue | 8 | 34.9 s | 1.8 s | 5 |
-| Loop | 9 | 37.0 s | 1.8 s | 5 |
+| Hook | H | 0.5 s | 1.9 s | 7 |
+| Foreshadow | F | 3.4 s | 3.8 s | 12 |
+| Short answer | 2 | 7.5 s | 2.9 s | 7 |
+| Why | 3 | 10.7 s | 4.5 s | 17 |
+| Solution | 4 | 15.5 s | 3.4 s | 12 |
+| Solution | 5 | 19.2 s | 3.9 s | 10 |
+| Solution (payoff) | 6 | 23.4 s | 4.4 s | 14 |
+| Bonus fact | 7 | 28.0 s | 4.5 s | 10 |
+| Rescue | 8 | 32.8 s | 4.1 s | 5 |
+| Loop | 9 | 37.2 s | 1.8 s | 5 |
 
-- Opening: first 2 s, Waffle mid-action shoving the yogurt tub into the microwave, question on screen, Noir's first line hits the hook. No greeting, no tagline.
-- Foreshadow starts at 3.0 s, inside the 2-4 s window.
-- Answer lands at 7.7 s (line 2), well before the 20 s limit.
-- Total: ~41 s (0.5 s lead-in + 35.6 s speech + 2.7 s gaps + 2.0 s end tail). Shotlist timing follows this map when the cut is rebuilt.
+- Opening (v4): first 2 s open on the most dramatic visual, the tub warping and steaming inside the microwave (K10/K10b), then cut to Waffle's shocked close-up (K9). Noir's first line is the warning "Stop. That tub is about to melt." (sudden alarm). The question is on screen. Then cut back to the wide shot of Waffle putting the tub in, and continue the current script. No greeting, no tagline. Line 1 ("He's microwaving a yogurt tub. Again.") removed in v4.
+- Foreshadow starts at 3.4 s, inside the 2-4 s window.
+- Answer lands at 7.5 s (line 2), well before the 20 s limit.
+- Total: ~41 s (0.5 s lead-in + 35.0 s speech + gaps + 2.0 s end tail). Shotlist timing follows this map when the cut is rebuilt.
 - Loop: line 9 and the last shot lead back into shot 1 (Waffle shoving a tub into the microwave).
 
 ## Word count and pace
 
-- Narration: 98 words (86 + 12 for the Foreshadow line). At 160-170 wpm (VOICE.md target at 1.15x), speech runs ~36 s. The remaining ~5 s are the lead-in, gaps between lines, and the end tail.
+- Narration: 99 words (87 + 12 for the Foreshadow line). At 160-170 wpm (VOICE.md target), speech runs ~35 s. The remaining ~6 s are the lead-in, gaps between lines, and the end tail. The hook line runs fast (226 wpm, a sharp shout, deliberate); the episode pace is 170 wpm.
 
 ## Sources
 

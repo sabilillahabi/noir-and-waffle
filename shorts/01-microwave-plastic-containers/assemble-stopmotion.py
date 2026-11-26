@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
-"""Short #1 stop-motion assembly v2: 30 unique drawings -> 1080x1920 30fps, 41.0s.
+"""Short #1 stop-motion assembly v4: 30 unique drawings -> 1080x1920 30fps, 41.0s.
 
 Per STOPMOTION.md: 3 drawings per second (10 frames per slot), 1-2 px
 random shift per slot, 2 paper textures alternating per slot, holds and
 cycles cover the rest of the runtime.
-v2 changes (2026-11-26, new SHORTS_FORMAT.md / AUDIO.md): 3 close-up
-keyframes (K8 Noir's face, K9 Waffle's reaction, K10 the tub warping)
-plus hub-and-spoke edits, 7 old drawings superseded; captions at 4-5% cap height per SHORTS_FORMAT.md (f8f726b): DejaVu Sans
-Bold 130 px (cap height ~95 px = 4.9% of 1920), the largest size where
-every word fits (the old 7-8% spec at 190 px clipped "microwaving" at
-both frame edges). The opening question uses the same 130 px style,
-split over 4 lines so every line fits the frame. On close-ups the
-captions sit below the chin (MarginV 420), never over Noir's mouth or
-eyes. Loudness: two-pass linear loudnorm to -14 LUFS plus a volume
-correction on the WAV, so the muxed file lands on -14.00 (the plain
-two-pass landed at -14.46 in v2).
+v4 changes (2026-11-26, new SHORTS_FORMAT.md hook + captions at d5057d7):
+new hook opens on the most dramatic visual (K10/K10b tub warping, K9
+Waffle shocked) with the warning line "Stop. That tub is about to melt."
+(sudden alarm, Varo, 1.0x — no tempo lift, the delivery is already fast);
+line 1 removed; foreshadow F right after the hook. Captions at 3% cap
+height per SHORTS_FORMAT.md (d5057d7): DejaVu Sans Bold 80 px (cap height
+~58 px = 3.0% of 1920). The opening question uses the same 80 px style,
+max 2 lines, top of the safe zone. On close-ups the captions sit below
+the chin (MarginV 420), never over Noir's mouth or eyes. Loudness:
+two-pass linear loudnorm to -14 LUFS plus an iterating volume correction
+on the WAV, so the muxed file lands on -14.00.
 NO music bed (Playful Puppy Beats is blocklisted, audio/music/ has no
 Bil track) — narration + synthesized SFX only.
-Audio: narration (atempo115, Varo 1.15x) + synthesized SFX (beep 14.8s,
-pop 25.3s, boing 37.4s). Captions 2-4 words at a time from Whisper word
-timings. Loudness -14 LUFS (two-pass loudnorm, verified on the muxed file).
+Audio: narration (atempo115, Varo 1.15x except lineH at 1.0x) +
+synthesized SFX (beep 14.8s, pop 25.3s, boing 37.4s). Captions 2-4 words
+at a time from Whisper word timings. Loudness -14 LUFS (two-pass
+loudnorm, verified on the muxed file).
 """
 import json
 import random
@@ -36,7 +37,7 @@ NARR = ROOT / "narration" / "atempo115"
 AUDIO = ROOT / "audio"
 OUTDIR = ROOT / "output-sm"
 OUTDIR.mkdir(parents=True, exist_ok=True)
-FINAL = OUTDIR / "Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v3.mp4"
+FINAL = OUTDIR / "Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v4.mp4"
 VIDEO_ONLY = OUTDIR / "video-only.mp4"
 MIXED = OUTDIR / "mixed.wav"
 ASS = OUTDIR / "captions.ass"
@@ -46,21 +47,23 @@ FPS = 30
 HOLD = 10  # frames per slot -> 3 drawings per second
 TOTAL_SLOTS = 123  # 41.0 s
 
-# (drawing, first_slot, slot_count) — v2 schedule, 123 slots.
-# Close-ups: K8 (Noir face) slots 16-18, 58-62; K8b slots 63-68;
-# K8c slots 104-107; K9 (Waffle reaction) slots 41-43, 90-93;
-# K10/K10b (tub warp) slots 35-40. Superseded (files kept, not used):
+# (drawing, first_slot, slot_count) — v4 schedule, 123 slots.
+# Hook (new): K10/K10b (tub warp) slots 0-3, K9 (Waffle shocked) slots
+# 4-5, then cut back to the wide K1. Close-ups: K8 (Noir face) slots
+# 22-24, 64-67; K8b slots 68-72; K8c slots 106-109; K9 slots 4-5, 47-49,
+# 92-95; K10/K10b slots 0-3, 41-46. Superseded (files kept, not used):
 # K2c, K4b, K4c, K4d, K5d, K6c, K7c.
 SCHEDULE = [
-    ("K1", 0, 3), ("K1b", 3, 3), ("K1c", 6, 4),
-    ("K2", 10, 3), ("K2b", 13, 3), ("K8", 16, 3), ("K2d", 19, 3),
-    ("K3", 22, 3), ("K3b", 25, 3), ("K3c", 28, 4),
-    ("K4", 32, 3), ("K10", 35, 3), ("K10b", 38, 3), ("K9", 41, 3), ("K4e", 44, 3),
-    ("K5", 47, 4), ("K5b", 51, 4), ("K5c", 55, 3), ("K8", 58, 5), ("K8b", 63, 6),
-    ("K5e", 69, 6), ("K5f", 75, 3), ("K5g", 78, 6),
-    ("K6", 84, 3), ("K6b", 87, 3), ("K9", 90, 4), ("K6d", 94, 4),
-    ("K7", 98, 3), ("K7b", 101, 3), ("K8c", 104, 4), ("K7d", 108, 3),
-    ("K1", 111, 4), ("K1d", 115, 8),
+    ("K10", 0, 2), ("K10b", 2, 2), ("K9", 4, 2),
+    ("K1", 6, 3), ("K1b", 9, 3), ("K1c", 12, 4),
+    ("K2", 16, 3), ("K2b", 19, 3), ("K8", 22, 3), ("K2d", 25, 3),
+    ("K3", 28, 3), ("K3b", 31, 3), ("K3c", 34, 4),
+    ("K4", 38, 3), ("K10", 41, 3), ("K10b", 44, 3), ("K9", 47, 3), ("K4e", 50, 3),
+    ("K5", 53, 4), ("K5b", 57, 4), ("K5c", 61, 3), ("K8", 64, 4), ("K8b", 68, 5),
+    ("K5e", 73, 5), ("K5f", 78, 3), ("K5g", 81, 5),
+    ("K6", 86, 3), ("K6b", 89, 3), ("K9", 92, 4), ("K6d", 96, 4),
+    ("K7", 100, 3), ("K7b", 103, 3), ("K8c", 106, 4), ("K7d", 110, 3),
+    ("K1", 113, 4), ("K1d", 117, 6),
 ]
 # SFX: (file, time_s, gain_db). -12 dB, not -6: at -6 dB the beep lands on
 # top of L3's last word ("lunch.", peak -2.5 dB) and the sum clips at 0 dBFS.
@@ -118,10 +121,10 @@ def build_ass():
         f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n")
         f.write("[V4+ Styles]\n")
         f.write("Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
-        f.write("Style: Cap,DejaVu Sans,130,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,2,40,40,420,1\n")
-        f.write("Style: Q,DejaVu Sans,130,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,8,40,40,110,1\n")
+        f.write("Style: Cap,DejaVu Sans,80,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,2,40,40,420,1\n")
+        f.write("Style: Q,DejaVu Sans,80,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,8,10,10,110,1\n")
         f.write("[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
-        f.write("Dialogue: 0,0:00:00.00,0:00:04.00,Q,,0,0,0,,Is It Safe to\\NMicrowave\\NPlastic\\NContainers?\n")
+        f.write("Dialogue: 0,0:00:00.00,0:00:04.00,Q,,0,0,0,,Is It Safe to Microwave\\NPlastic Containers?\n")
         for s, e, text in events:
             f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{text}\n")
     print(f"wrote {ASS} ({len(events)} caption events)")

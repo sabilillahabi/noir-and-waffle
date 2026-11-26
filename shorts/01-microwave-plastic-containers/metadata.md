@@ -45,3 +45,10 @@ What's sitting in your microwave right now?
 - Final v3: loudness re-normalized to -14.08 LUFS / TP -1.03 dBTP (two-pass loudnorm + iterating volume correction with limiter).
 - K8/K8b/K8c redone (Batch D): cartoon close-ups matching noir_expressions.jpg, pure black fur with blue-black pastel highlights. Same expressions and timing as v2.
 - Captions: 130 px (cap height ~95 px = 4.9% of 1920, within the 4-5% spec in SHORTS_FORMAT.md at f8f726b). Opening question same 130 px style, 4 lines, inside the safe zone. On close-ups the captions sit below the chin.
+
+## v4 notes (2026-11-26)
+
+- Final v4: loudness -14.01 LUFS / TP -1.60 dBTP (two-pass loudnorm + iterating volume correction with limiter).
+- New hook (SHORTS_FORMAT.md at d5057d7): opens on the tub warping and steaming (K10/K10b), then Waffle's shocked close-up (K9), with Noir's warning line "Stop. That tub is about to melt." (sudden alarm). Then cuts back to the wide shot of Waffle putting the tub in. Line 1 removed. No new drawings; the hook reuses the existing K10/K10b/K9 close-ups.
+- Hook line: Varo, style "sudden alarm", 1.86 s, 226 wpm (a sharp shout, deliberate; no tempo lift). Episode pace 170 wpm, 99 words.
+- Captions: 80 px (cap height ~58 px = 3.0% of 1920, per the 3% spec at d5057d7). Opening question same 80 px style, max 2 lines, top of the safe zone. On close-ups the captions sit below the chin.
