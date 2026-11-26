@@ -12,6 +12,7 @@ Long videos use the same checklist, except duration and the Short-only items mar
 
 ## Story and format
 
+- [ ] Hook: the first drawing is the most dramatic visual (hazard at its peak or Waffle's shocked close-up), not a calm wide shot; Noir's first line is a warning that creates tension.
 - [ ] Beat order: Hook, Foreshadow, Short answer, Why, Solution, Bonus fact, Rescue showing the solution, Loop (Shorts).
 - [ ] Foreshadow present at 2-4 s, and its promised payoff actually appears later.
 - [ ] Waffle's peril reads as harmless slapstick: no pain, injury, crying, or distress.
@@ -23,7 +24,7 @@ Long videos use the same checklist, except duration and the Short-only items mar
 ## Text
 
 - [ ] Title is the exact search wording, under 60 characters.
-- [ ] Captions: 2-4 words, cap height about 4-5% of frame height, same size as the opening question, bold white with thick black outline, inside the safe zone, off the faces.
+- [ ] Captions: 2-4 words, cap height about 3% of frame height, same size as the opening question (max 2 lines), bold white with thick black outline, inside the safe zone, off the faces.
 - [ ] No on-image text except comic SFX words that match an SFX.
 - [ ] Spelling checked, every word.
 - [ ] Copy passes the anti-slop rules.

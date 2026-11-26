@@ -18,3 +18,5 @@ One line per lesson.
 - Framing: the first stop-motion Short used one wide framing for almost every shot; change framing at least every 5 s with at least 3 close-up keyframes.
 - Files: model sheets and brand images were committed as *.png.jpg; renamed to *.jpg to match STYLE.md.
 - Close-ups drift toward realism; always compare close-ups against noir_expressions.jpg before accepting.
+- Captions: 4-5% cap height was still too big for Bil; final spec 3% cap height (font ~80 px), opening question same size, max 2 lines.
+- Hook: Short #1 opened on a calm wide shot of Waffle sniffing, which reads as no hook; open on the hazard at its peak or Waffle's shocked close-up, with a warning line from Noir.

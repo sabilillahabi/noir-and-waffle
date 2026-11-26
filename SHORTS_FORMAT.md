@@ -7,7 +7,7 @@
 ## Structure
 
 Beat order, in this order:
-1. Hook (0-2 s): Waffle is already mid-action doing the risky thing. The question is on screen. Noir looks at the camera and his first line hits the hook immediately. No greeting, no tagline.
+1. Hook (0-2 s): open on the most dramatic visual of the Short, not a calm wide shot. Use a close-up of the hazard at its peak (tub warping, sparks, smoke) or Waffle's shocked face, with motion in every drawing. Noir's first line is a sharp stop or warning that creates tension (e.g. "Stop. That tub is about to melt."), not a description. The question is on screen. Then cut back to show how Waffle got there. No greeting, no tagline.
 2. Foreshadow (2-4 s): one Noir line promising a payoff later (e.g. "Stick around. One container in your kitchen should go in the trash today."). The payoff must actually come later. Never promise what the video does not deliver.
 3. Short answer (by about 10 s): safe or not, one sentence.
 4. Why (10-25 s): the reason, while Waffle meets the (slapstick) consequence on screen.
@@ -41,8 +41,8 @@ Beat order, in this order:
 ## Captions
 
 - Burned-in, 2-4 words at a time.
-- Cap height about 4-5% of the frame height (about 80-95 px on 1920). Bold, white, thick black outline.
-- The on-screen question at the opening uses the same size and style as the captions.
+- Cap height about 3% of the frame height (about 55-60 px on 1920; font size about 80 px). Bold, white, thick black outline.
+- The on-screen question at the opening uses the same size and style as the captions, max 2 lines, top of the safe zone.
 - Inside the Shorts safe zone: clear of the bottom UI (title, buttons, description) and the right-side buttons. Keep them off the characters' faces.
 - Captions show the spoken words only (strip every TTS tag).
 
