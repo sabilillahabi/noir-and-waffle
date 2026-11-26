@@ -47,7 +47,7 @@
 
 ## Sources
 
-- Food and health claims need an official source: USDA, FDA, CDC, NHS, or FSA. Money claims need an official source too (Federal Reserve, BLS, ECB, Eurostat, CFPB). List every source in the video's `metadata.md`. No claim ships without one.
+- Food and health claims need an official source: USDA, FDA, CDC, NIH (incl. MedlinePlus), NHS, or FSA. Electrical/fire safety: US CPSC, US Fire Administration, UK Electrical Safety First, or the phone maker's official support pages. Money claims need an official source too (Federal Reserve, BLS, ECB, Eurostat, CFPB). List every source in the video's `metadata.md`. No claim ships without one.
 
 ## Copy
 
