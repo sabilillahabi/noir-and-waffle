@@ -210,13 +210,15 @@ Framing changes (close-up or angle change) at slots 3, 16, 28, 35, 41,
 (medium, 14 slots = 4.67 s). No drawing is held longer than 2.0 s
 (longest hold: K8b slots 63-68, exactly 2.0 s).
 
-## Redo log — Batch C (close-ups, 2026-11-26, to fill during generation)
+## Redo log — Batch C (close-ups, 2026-11-26 11:07-11:26 WIB, 8 generations for 6 drawings)
 
 | Drawing | Attempts | Result |
 |---|---|---|
-| K8 | | |
-| K8b | | |
-| K8c | | |
-| K9 | | |
-| K10 | | |
-| K10b | | |
+| K8 | 3 | Attempt 1: Flow "high demand" error, no image. Attempt 2: failed my pose check (face did not fill the frame, unplanned pug face in the microwave window). Attempt 3: PASS. |
+| K8b | 1 | PASS first try. |
+| K8c | 1 | PASS first try. |
+| K9 | 1 | PASS first try (framing is a medium close-up, not a tight face close-up, but the face dominates and all pose elements are there; accepted). |
+| K10 | 1 | PASS first try. |
+| K10b | 1 | PASS first try. |
+
+All 6 verified by my own viewing against their pose lines before assembly.

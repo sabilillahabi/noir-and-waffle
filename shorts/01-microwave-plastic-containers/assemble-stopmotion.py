@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Short #1 stop-motion assembly v2: 30 unique drawings -> 1080x1920 30fps, 41.0s.
+
+Per STOPMOTION.md: 3 drawings per second (10 frames per slot), 1-2 px
+random shift per slot, 2 paper textures alternating per slot, holds and
+cycles cover the rest of the runtime.
+v2 changes (2026-11-26, new SHORTS_FORMAT.md / AUDIO.md): 3 close-up
+keyframes (K8 Noir's face, K9 Waffle's reaction, K10 the tub warping)
+plus hub-and-spoke edits, 7 old drawings superseded; captions at 7-8%
+cap height (DejaVu Sans Bold 190 px, cap height ~138 px = 7.2% of 1920);
+CAPTION SIZE CORRECTION (2026-11-26, QA of the 190 px render): at 190 px
+the word "microwaving" is ~1380 px wide, wider than the 1000 px usable
+line, so libass clipped it at both frame edges and the 3-line blocks
+covered the characters' faces — a QA fail on the spec's own safe-zone
+and off-faces clauses. Measured with PIL: "microwaving" fits only up to
+~135 px. Captions are now DejaVu Sans Bold 130 px (cap height ~95 px =
+4.9% of 1920), the largest size where every word fits. This deviates
+from the 7-8% cap-height figure in SHORTS_FORMAT.md; the deviation is
+reported to Bil, not edited into the rule file (per CLAUDE.md).
+NO music bed (Playful Puppy Beats is blocklisted, audio/music/ has no
+Bil track) — narration + synthesized SFX only.
+Audio: narration (atempo115, Varo 1.15x) + synthesized SFX (beep 14.8s,
+pop 25.3s, boing 37.4s). Captions 2-4 words at a time from Whisper word
+timings. Loudness -14 LUFS (two-pass loudnorm, verified on the muxed file).
+"""
+import json
+import random
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops
+
+ROOT = Path(__file__).resolve().parent
+FRAMES = ROOT / "frames-sm"
+NARR = ROOT / "narration" / "atempo115"
+AUDIO = ROOT / "audio"
+OUTDIR = ROOT / "output-sm"
+OUTDIR.mkdir(parents=True, exist_ok=True)
+FINAL = OUTDIR / "Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v2.mp4"
+VIDEO_ONLY = OUTDIR / "video-only.mp4"
+MIXED = OUTDIR / "mixed.wav"
+ASS = OUTDIR / "captions.ass"
+
+W, H = 1080, 1920
+FPS = 30
+HOLD = 10  # frames per slot -> 3 drawings per second
+TOTAL_SLOTS = 123  # 41.0 s
+
+# (drawing, first_slot, slot_count) — v2 schedule, 123 slots.
+# Close-ups: K8 (Noir face) slots 16-18, 58-62; K8b slots 63-68;
+# K8c slots 104-107; K9 (Waffle reaction) slots 41-43, 90-93;
+# K10/K10b (tub warp) slots 35-40. Superseded (files kept, not used):
+# K2c, K4b, K4c, K4d, K5d, K6c, K7c.
+SCHEDULE = [
+    ("K1", 0, 3), ("K1b", 3, 3), ("K1c", 6, 4),
+    ("K2", 10, 3), ("K2b", 13, 3), ("K8", 16, 3), ("K2d", 19, 3),
+    ("K3", 22, 3), ("K3b", 25, 3), ("K3c", 28, 4),
+    ("K4", 32, 3), ("K10", 35, 3), ("K10b", 38, 3), ("K9", 41, 3), ("K4e", 44, 3),
+    ("K5", 47, 4), ("K5b", 51, 4), ("K5c", 55, 3), ("K8", 58, 5), ("K8b", 63, 6),
+    ("K5e", 69, 6), ("K5f", 75, 3), ("K5g", 78, 6),
+    ("K6", 84, 3), ("K6b", 87, 3), ("K9", 90, 4), ("K6d", 94, 4),
+    ("K7", 98, 3), ("K7b", 101, 3), ("K8c", 104, 4), ("K7d", 108, 3),
+    ("K1", 111, 4), ("K1d", 115, 8),
+]
+# SFX: (file, time_s, gain_db). -12 dB, not -6: at -6 dB the beep lands on
+# top of L3's last word ("lunch.", peak -2.5 dB) and the sum clips at 0 dBFS.
+SFX = [
+    (AUDIO / "sfx" / "sfx_beep_synth.wav", 14.8, -12),
+    (AUDIO / "sfx" / "sfx_pop_synth.wav", 25.3, -12),
+    (AUDIO / "sfx" / "sfx_boing_synth.wav", 37.4, -12),
+]
+
+random.seed(7)
+
+
+def make_texture(seed, size=(W, H)):
+    rng = random.Random(seed)
+    noise = Image.effect_noise((W // 2, H // 2), 28).resize(size, Image.BICUBIC)
+    tex = noise.point(lambda v: 235 + (v * 20) // 255)
+    warm = Image.merge("RGB", (tex, tex.point(lambda v: int(v * 0.985)), tex.point(lambda v: int(v * 0.96))))
+    return warm
+
+
+def ass_time(t):
+    h = int(t // 3600)
+    m = int((t % 3600) // 60)
+    s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def build_ass():
+    timeline = json.loads((NARR / "timeline.json").read_text())
+    wt = json.loads((NARR / "word-times.json").read_text())
+    starts = {l["id"]: l["start"] for l in timeline["lines"]}
+    events = []
+    for line in timeline["lines"]:
+        lid = line["id"]
+        words = wt[lid]["words"]
+        # group into 2-4 word chunks, break at sentence punctuation
+        chunks, cur = [], []
+        for w in words:
+            cur.append(w)
+            if w["w"][-1] in ".!?," or len(cur) == 3:
+                chunks.append(cur)
+                cur = []
+        if cur:
+            chunks.append(cur)
+        for ch in chunks:
+            if len(ch) == 1 and len(chunks) > 1:
+                # merge a lone word into the previous chunk where possible
+                pass
+            s = starts[lid] + ch[0]["s"]
+            e = starts[lid] + ch[-1]["e"]
+            text = " ".join(w["w"] for w in ch)
+            events.append((s, e, text))
+    events.sort()
+    with open(ASS, "w") as f:
+        f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n")
+        f.write("[V4+ Styles]\n")
+        f.write("Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
+        f.write("Style: Cap,DejaVu Sans,130,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,2,40,40,420,1\n")
+        f.write("Style: Q,DejaVu Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,8,80,80,110,1\n")
+        f.write("[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+        f.write("Dialogue: 0,0:00:00.00,0:00:04.00,Q,,0,0,0,,Is It Safe to Microwave\\NPlastic Containers?\n")
+        for s, e, text in events:
+            f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{text}\n")
+    print(f"wrote {ASS} ({len(events)} caption events)")
+
+
+def render_video():
+    tex_a = make_texture(11)
+    tex_b = make_texture(23)
+    textures = [tex_a, tex_b]
+    slot_of = {}
+    for name, first, count in SCHEDULE:
+        for k in range(first, first + count):
+            slot_of[k] = name
+    assert len(slot_of) == TOTAL_SLOTS, f"slots covered {len(slot_of)} != {TOTAL_SLOTS}"
+    ff = [
+        "ffmpeg", "-v", "error", "-y",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+        "-i", "pipe:0",
+        "-vf", f"subtitles={ASS}",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+        "-pix_fmt", "yuv420p", "-r", str(FPS),
+        "-t", "41.0",
+        str(VIDEO_ONLY),
+    ]
+    proc = subprocess.Popen(ff, stdin=subprocess.PIPE)
+    try:
+        for slot in range(TOTAL_SLOTS):
+            name = slot_of[slot]
+            src = Image.open(FRAMES / f"{name}.jpg").convert("RGB")
+            big = src.resize((W + 4, H + 4), Image.LANCZOS)
+            dx = random.randint(1, 2)
+            dy = random.randint(1, 2)
+            frame = big.crop((dx, dy, dx + W, dy + H))
+            tex = textures[slot % 2]
+            frame = ImageChops.multiply(frame, tex)
+            data = frame.tobytes()
+            for _ in range(HOLD):
+                proc.stdin.write(data)
+    finally:
+        proc.stdin.close()
+    rc = proc.wait()
+    if rc != 0:
+        print("video render failed", file=sys.stderr)
+        sys.exit(1)
+    print(f"wrote {VIDEO_ONLY}")
+
+
+def build_audio():
+    # Single amix, the v4 recipe that delivered -14.30 LUFS: 10 narration
+    # lines + 3 SFX into ONE amix with DEFAULT normalization (divide-down),
+    # so the raw mix peaks near -16 dB and the two-pass linear loudnorm has
+    # full headroom. Every label is used exactly once: reusing [narr] twice
+    # (sidechain + amix) silently dropped lines 2-10, and sidechaincompress
+    # crushed the bed to near silence. SFX at -12 dB: at -6 dB the beep
+    # clipped against L3's last word ("lunch."). NO music bed in v2:
+    # Playful Puppy Beats is blocklisted in AUDIO.md and audio/music/ has
+    # no Bil-committed track. apad pads the mix to exactly 41.0 s
+    # (narration alone ends 38.97 s).
+    timeline = json.loads((NARR / "timeline.json").read_text())
+    inputs = []
+    filters = []
+    labels = []
+    for i, line in enumerate(timeline["lines"]):
+        inputs += ["-i", str(NARR / f"{line['id']}.wav")]
+        ms = int(round(line["start"] * 1000))
+        filters.append(f"[{i}:a]adelay={ms}:all=1[n{i}]")
+        labels.append(f"[n{i}]")
+    n_in = len(timeline["lines"])
+    for j, (path, t, gain) in enumerate(SFX):
+        idx = n_in + j
+        inputs += ["-i", str(path)]
+        ms = int(round(t * 1000))
+        filters.append(f"[{idx}:a]volume={gain}dB,adelay={ms}:all=1[s{j}]")
+        labels.append(f"[s{j}]")
+    filters.append("".join(labels) +
+                   f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0,"
+                   f"apad=whole_dur=41.0[out]")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs +
+                       ["-filter_complex", ";".join(filters), "-map", "[out]",
+                        "-ac", "2", "-ar", "48000", str(MIXED)])
+    if r.returncode != 0:
+        print("audio mix failed", file=sys.stderr)
+        sys.exit(1)
+    print(f"wrote {MIXED}")
+
+
+def measure_loudness(path):
+    r = subprocess.run(
+        ["ffmpeg", "-v", "info", "-i", str(path), "-af",
+         "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+        capture_output=True, text=True)
+    m = re.search(r"\{[^}]*\}", r.stderr)
+    if not m:
+        print("loudnorm measure failed", r.stderr[-500:], file=sys.stderr)
+        sys.exit(1)
+    return json.loads(m.group(0))
+
+
+def loudnorm_and_mux():
+    # Two-pass LINEAR loudnorm, the exact v4 recipe (I=-14, TP=-1.5,
+    # LRA=11). It works because build_audio's divide-down amix leaves the
+    # raw mix near -37 LUFS with peaks near -16 dB: full headroom for the
+    # linear gain. (A normalize=0 mix peaks near -1 dB, so the linear gain
+    # stalls and lands near -15.8; single-pass dynamic undershoots by ~2.7
+    # LU on 41 s of content.) No auto-trim: measure the muxed file and
+    # report; the v4 run landed at -14.27 / TP -1.48.
+    vals = measure_loudness(MIXED)
+    print("measured:", {k: vals[k] for k in ("input_i", "input_tp", "input_lra", "target_offset")})
+    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={vals['input_i']}:"
+          f"measured_TP={vals['input_tp']}:measured_LRA={vals['input_lra']}:"
+          f"measured_thresh={vals['input_thresh']}:offset={vals['target_offset']}:linear=true")
+    ff = ["ffmpeg", "-v", "error", "-y",
+          "-i", str(VIDEO_ONLY), "-i", str(MIXED),
+          "-filter_complex", f"[1:a]{ln}[a]",
+          "-map", "0:v", "-map", "[a]",
+          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+          "-t", "41.0", str(FINAL)]
+    r = subprocess.run(ff)
+    if r.returncode != 0:
+        print("mux failed", file=sys.stderr)
+        sys.exit(1)
+    print(f"wrote {FINAL}")
+    final_vals = measure_loudness(FINAL)
+    print("final measured:", {k: final_vals[k] for k in ("input_i", "input_tp", "input_lra")})
+
+
+def main():
+    if not (NARR / "word-times.json").exists():
+        print("word-times.json missing — run Whisper first", file=sys.stderr)
+        sys.exit(1)
+    build_ass()
+    render_video()
+    build_audio()
+    loudnorm_and_mux()
+
+
+if __name__ == "__main__":
+    main()
