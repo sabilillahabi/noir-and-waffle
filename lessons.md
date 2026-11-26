@@ -20,3 +20,4 @@ One line per lesson.
 - Close-ups drift toward realism; always compare close-ups against noir_expressions.jpg before accepting.
 - Captions: 4-5% cap height was still too big for Bil; final spec 3% cap height (font ~80 px), opening question same size, max 2 lines.
 - Hook: Short #1 opened on a calm wide shot of Waffle sniffing, which reads as no hook; open on the hazard at its peak or Waffle's shocked close-up, with a warning line from Noir.
+- Topics: rotate clusters, never two Shorts from the same cluster back to back.
