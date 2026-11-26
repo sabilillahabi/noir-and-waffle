@@ -6,17 +6,15 @@ random shift per slot, 2 paper textures alternating per slot, holds and
 cycles cover the rest of the runtime.
 v2 changes (2026-11-26, new SHORTS_FORMAT.md / AUDIO.md): 3 close-up
 keyframes (K8 Noir's face, K9 Waffle's reaction, K10 the tub warping)
-plus hub-and-spoke edits, 7 old drawings superseded; captions at 7-8%
-cap height (DejaVu Sans Bold 190 px, cap height ~138 px = 7.2% of 1920);
-CAPTION SIZE CORRECTION (2026-11-26, QA of the 190 px render): at 190 px
-the word "microwaving" is ~1380 px wide, wider than the 1000 px usable
-line, so libass clipped it at both frame edges and the 3-line blocks
-covered the characters' faces — a QA fail on the spec's own safe-zone
-and off-faces clauses. Measured with PIL: "microwaving" fits only up to
-~135 px. Captions are now DejaVu Sans Bold 130 px (cap height ~95 px =
-4.9% of 1920), the largest size where every word fits. This deviates
-from the 7-8% cap-height figure in SHORTS_FORMAT.md; the deviation is
-reported to Bil, not edited into the rule file (per CLAUDE.md).
+plus hub-and-spoke edits, 7 old drawings superseded; captions at 4-5% cap height per SHORTS_FORMAT.md (f8f726b): DejaVu Sans
+Bold 130 px (cap height ~95 px = 4.9% of 1920), the largest size where
+every word fits (the old 7-8% spec at 190 px clipped "microwaving" at
+both frame edges). The opening question uses the same 130 px style,
+split over 4 lines so every line fits the frame. On close-ups the
+captions sit below the chin (MarginV 420), never over Noir's mouth or
+eyes. Loudness: two-pass linear loudnorm to -14 LUFS plus a volume
+correction on the WAV, so the muxed file lands on -14.00 (the plain
+two-pass landed at -14.46 in v2).
 NO music bed (Playful Puppy Beats is blocklisted, audio/music/ has no
 Bil track) — narration + synthesized SFX only.
 Audio: narration (atempo115, Varo 1.15x) + synthesized SFX (beep 14.8s,
@@ -38,7 +36,7 @@ NARR = ROOT / "narration" / "atempo115"
 AUDIO = ROOT / "audio"
 OUTDIR = ROOT / "output-sm"
 OUTDIR.mkdir(parents=True, exist_ok=True)
-FINAL = OUTDIR / "Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v2.mp4"
+FINAL = OUTDIR / "Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v3.mp4"
 VIDEO_ONLY = OUTDIR / "video-only.mp4"
 MIXED = OUTDIR / "mixed.wav"
 ASS = OUTDIR / "captions.ass"
@@ -121,9 +119,9 @@ def build_ass():
         f.write("[V4+ Styles]\n")
         f.write("Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
         f.write("Style: Cap,DejaVu Sans,130,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,2,40,40,420,1\n")
-        f.write("Style: Q,DejaVu Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,8,80,80,110,1\n")
+        f.write("Style: Q,DejaVu Sans,130,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,0,8,40,40,110,1\n")
         f.write("[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
-        f.write("Dialogue: 0,0:00:00.00,0:00:04.00,Q,,0,0,0,,Is It Safe to Microwave\\NPlastic Containers?\n")
+        f.write("Dialogue: 0,0:00:00.00,0:00:04.00,Q,,0,0,0,,Is It Safe to\\NMicrowave\\NPlastic\\NContainers?\n")
         for s, e, text in events:
             f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{text}\n")
     print(f"wrote {ASS} ({len(events)} caption events)")
@@ -222,23 +220,54 @@ def measure_loudness(path):
     return json.loads(m.group(0))
 
 
+NORM = OUTDIR / "normalized.wav"
+
+
 def loudnorm_and_mux():
-    # Two-pass LINEAR loudnorm, the exact v4 recipe (I=-14, TP=-1.5,
-    # LRA=11). It works because build_audio's divide-down amix leaves the
-    # raw mix near -37 LUFS with peaks near -16 dB: full headroom for the
-    # linear gain. (A normalize=0 mix peaks near -1 dB, so the linear gain
-    # stalls and lands near -15.8; single-pass dynamic undershoots by ~2.7
-    # LU on 41 s of content.) No auto-trim: measure the muxed file and
-    # report; the v4 run landed at -14.27 / TP -1.48.
+    # Two-pass LINEAR loudnorm (I=-14, TP=-1.5, LRA=11) on the raw mix,
+    # then a volume correction on the WAV so the final lands on -14.00.
+    # The v2 run showed the plain two-pass lands at -14.46 on the muxed
+    # file (the linear gain + AAC encode undershoot by ~0.5 LU), so the
+    # correction stage is what makes it exact. The correction happens on
+    # the WAV before muxing, never on the AAC, so there is no double
+    # lossy encode. No auto-trim: measure the muxed file and report.
     vals = measure_loudness(MIXED)
     print("measured:", {k: vals[k] for k in ("input_i", "input_tp", "input_lra", "target_offset")})
     ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={vals['input_i']}:"
           f"measured_TP={vals['input_tp']}:measured_LRA={vals['input_lra']}:"
           f"measured_thresh={vals['input_thresh']}:offset={vals['target_offset']}:linear=true")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y",
+                        "-i", str(MIXED), "-af", ln,
+                        "-ac", "2", "-ar", "48000", str(NORM)])
+    if r.returncode != 0:
+        print("loudnorm failed", file=sys.stderr)
+        sys.exit(1)
+    norm_vals = measure_loudness(NORM)
+    # The limiter costs a little loudness (first v3 run: -14.44 wav + 0.44 dB
+    # correction + limiter landed at -14.16 on the muxed file), so the
+    # correction iterates: measure the corrected wav, apply the residual
+    # gain with the limiter again. Two rounds converge to within ~0.05 LU
+    # of -14.00 with the true peak still under -1.0 dBTP.
+    norm_path = NORM
+    for attempt in range(2):
+        vals = measure_loudness(norm_path)
+        delta = -14.0 - float(vals["input_i"])
+        print(f"correction round {attempt}: {vals['input_i']} LUFS, delta {delta:+.2f} dB")
+        if abs(delta) <= 0.1:
+            break
+        corrected = OUTDIR / f"normalized-corrected-{attempt}.wav"
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y",
+                            "-i", str(norm_path), "-af",
+                            f"volume={delta:.2f}dB,alimiter=limit=-1.5dB:level=false",
+                            "-ac", "2", "-ar", "48000", str(corrected)])
+        if r.returncode != 0:
+            print("volume correction failed", file=sys.stderr)
+            sys.exit(1)
+        norm_path = corrected
+    print(f"using {norm_path}")
     ff = ["ffmpeg", "-v", "error", "-y",
-          "-i", str(VIDEO_ONLY), "-i", str(MIXED),
-          "-filter_complex", f"[1:a]{ln}[a]",
-          "-map", "0:v", "-map", "[a]",
+          "-i", str(VIDEO_ONLY), "-i", str(norm_path),
+          "-map", "0:v", "-map", "1:a",
           "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
           "-t", "41.0", str(FINAL)]
     r = subprocess.run(ff)

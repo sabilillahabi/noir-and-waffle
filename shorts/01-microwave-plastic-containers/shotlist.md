@@ -222,3 +222,20 @@ Framing changes (close-up or angle change) at slots 3, 16, 28, 35, 41,
 | K10b | 1 | PASS first try. |
 
 All 6 verified by my own viewing against their pose lines before assembly.
+
+## Redo log — Batch D (close-up redo, 2026-11-26, to fill during generation)
+
+Reason: the v2 K8 trio drifted to a semi-realistic painted cat with
+brownish smooth fur. Redo as edits from the corrected close-up keyframe,
+matching noir_expressions.jpg: cartoon proportions, pure black fur with
+blue-black pastel highlights, visible thick oil pastel strokes. Same
+expressions and timing (same slots). Old v2 files kept in
+frames-sm/rejected/ as K8-v2-realistic-drift.jpg etc.
+
+| Drawing | Attempts | Result |
+|---|---|---|
+| K8 | 2 | Attempt 1 failed the side-by-side check (head tilted, eyes up-left, muzzle shading softer/more painterly). Attempt 2 PASS: front-facing, half-closed lazy eyes, smug smile, mouth closed, pure black fur with blue-black highlights, thick pastel strokes, white chest patch at the bottom edge. |
+| K8b | 1 | PASS first try: same face and framing as the new K8, mouth clearly open with teeth visible. |
+| K8c | 1 | PASS first try: same face and framing as the new K8, mouth closed and smug, glass bowl rim at the bottom edge (covers the chest patch, as the framing implies). |
+
+All 3 verified by my own viewing against noir_expressions.jpg before assembly: cartoon proportions match the sheet, fur is pure black with blue-black highlights (no brown, no smooth realistic fur), thick pastel strokes visible.

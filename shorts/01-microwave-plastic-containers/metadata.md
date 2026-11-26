@@ -39,3 +39,9 @@ Quick rule from the USDA: if a plastic container doesn't say microwave-safe, kee
 Glass or ceramic. Boring. Safe.
 
 What's sitting in your microwave right now?
+
+## v3 notes (2026-11-26)
+
+- Final v3: loudness re-normalized to -14.08 LUFS / TP -1.03 dBTP (two-pass loudnorm + iterating volume correction with limiter).
+- K8/K8b/K8c redone (Batch D): cartoon close-ups matching noir_expressions.jpg, pure black fur with blue-black pastel highlights. Same expressions and timing as v2.
+- Captions: 130 px (cap height ~95 px = 4.9% of 1920, within the 4-5% spec in SHORTS_FORMAT.md at f8f726b). Opening question same 130 px style, 4 lines, inside the safe zone. On close-ups the captions sit below the chin.

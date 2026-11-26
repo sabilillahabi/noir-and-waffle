@@ -17,3 +17,4 @@ One line per lesson.
 - Captions: the first stop-motion Short had captions at about 3% of frame height, unreadable on a phone; spec was raised to 7-8%, then Bil found that too big; final spec is 4-5% cap height, same size as the opening question.
 - Framing: the first stop-motion Short used one wide framing for almost every shot; change framing at least every 5 s with at least 3 close-up keyframes.
 - Files: model sheets and brand images were committed as *.png.jpg; renamed to *.jpg to match STYLE.md.
+- Close-ups drift toward realism; always compare close-ups against noir_expressions.jpg before accepting.

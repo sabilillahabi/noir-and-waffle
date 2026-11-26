@@ -1,114 +1,113 @@
-# Short #1 — Production Report (v2, stop-motion)
+# Short #1 — Production Report (v3, stop-motion)
 
 Title: "Is It Safe to Microwave Plastic Containers?" (43 chars)
-Final: `output-sm/Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v2.mp4`
-41.0 s, 1080x1920, 30 fps, H.264 + AAC, 18,238,218 B (17.4 MB, under the 50 MB cap).
-Loudness: -14.46 LUFS integrated, true peak -1.25 dBTP (measured on the muxed file).
+Final: `output-sm/Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v3.mp4`
+41.0 s, 1080x1920, 30 fps, H.264 + AAC, 18,208,634 B (17.4 MB, under the 50 MB cap).
+Loudness: -14.08 LUFS integrated, true peak -1.03 dBTP (measured on the muxed file).
 Narration: Varo, 164 wpm, 98 words, 10 lines. Pace 164 wpm.
 Drive folder: https://drive.google.com/drive/folders/1F6g9NQEMYA_3IAP0EgHD-x15Katy8oGh
 
-## What changed in v2 (per the new rules, baseline cbffdb0)
+## What changed in v3 (Bil's approval fixes, baseline f8f726b)
 
-- 3 close-up keyframes added with hub-and-spoke drawings: K8 (Noir's face,
-  for "Nobody tested it" and the Foreshadow promise), K9 (Waffle's reaction
-  when the tub warps), K10 (the tub warping inside the microwave), plus
-  edits K8b (mouth open), K8c (glass bowl rim), K10b (tub clearly warped).
-- 7 old drawings superseded (files kept, not in the cut): K2c, K4b, K4c,
-  K4d, K5d, K6c, K7c. Unique drawings in the v2 cut: 30 (target 30-36).
-- Captions rebuilt to the new spec (see the size note below).
-- Music removed: "Playful Puppy Beats" is blocklisted in AUDIO.md and
-  `audio/music/` has no Bil-committed track, so this cut is SFX only.
+- Loudness: re-normalized to -14.08 LUFS (v2 measured -14.46, Bil measured
+  -14.7). Two-pass linear loudnorm, then an iterating volume correction
+  on the WAV (two rounds: +0.44 dB, then +0.13 dB) with an alimiter at
+  -1.5 dB, so the true peak stays under -1.0 dBTP. The correction happens
+  on the WAV before muxing, never on the AAC.
+- Close-up Noir drawings redone (Batch D): the v2 K8 trio had drifted to
+  a semi-realistic painted cat with brownish smooth fur. The new K8 is a
+  fresh generation matching noir_expressions.jpg; K8b and K8c are edits
+  of the new K8. Same expressions and timing (same slots). Old v2 files
+  kept in frames-sm/rejected/ as K8-v2-realistic-drift.jpg etc.
+- Captions: 130 px (cap height ~95 px = 4.9% of 1920), inside the new
+  4-5% spec in SHORTS_FORMAT.md at f8f726b. Opening question now the same
+  130 px size and style as the captions, split over 4 lines so every line
+  fits the frame, inside the safe zone. On close-ups the captions sit
+  below the chin, never over Noir's mouth or eyes.
+- lessons.md: added "Close-ups drift toward realism; always compare
+  close-ups against noir_expressions.jpg before accepting."
+- No music bed (SFX only): audio/music/ still has no Bil-committed track.
   Missing mood: a playful, upbeat bed.
-- Threads post pasted into metadata.md (Bil's text, verbatim).
-- First upload per the new BRIEF: Tuesday 1 December 2026, 00:00 WIB
-  (supersedes the old Friday 02:00 slot).
 
 ## Drawings added and redo count
 
-Batch C, Flow, 2026-11-26 11:07-11:26 WIB (19 minutes), Nano Banana 2.1,
-9:16, all 5 reference files attached to every generation. 8 generations
-for 6 drawings. All 6 verified by my own viewing against their pose lines
-before assembly (see the redo log in shotlist.md).
+Batch D, Flow, 2026-11-26 11:58-12:10 WIB (12 minutes), Nano Banana 2.1,
+9:16, all 5 reference files attached to every generation, noir_expressions.jpg
+first/primary. 4 generations for 3 drawings. All 3 verified by my own
+viewing against noir_expressions.jpg before assembly.
 
-| Drawing | Attempts | Notes |
-|---------|----------|-------|
-| K8 | 3 | Attempt 1: Flow "high demand" error, no image. Attempt 2: failed my pose check (face did not fill the frame, unplanned pug face in the microwave window). Attempt 3: PASS. |
-| K8b | 1 | PASS. |
-| K8c | 1 | PASS. |
-| K9 | 1 | PASS (framing is a medium close-up, not a tight face close-up, but the face dominates and all pose elements are there; accepted). |
-| K10 | 1 | PASS. |
-| K10b | 1 | PASS. |
+- K8: 2 attempts. Attempt 1 failed the side-by-side check (head tilted,
+  eyes up-left, muzzle shading softer/more painterly). Attempt 2 PASS:
+  front-facing, half-closed lazy eyes, smug smile, mouth closed, pure
+  black fur with blue-black highlights, thick pastel strokes, white chest
+  patch at the bottom edge.
+- K8b: 1 attempt, PASS first try: same face and framing as the new K8,
+  mouth clearly open with teeth visible.
+- K8c: 1 attempt, PASS first try: same face and framing as the new K8,
+  mouth closed and smug, glass bowl rim at the bottom edge (covers the
+  chest patch, as the framing implies).
 
-## Render time
+Unique drawings in the v3 cut: 30 (target 30-36), same schedule as v2.
 
-First v2 build: 11:27:14-11:28 WIB (~1 min). Caption-fix rebuild:
-11:29:51-11:30:45 WIB (~1 min). Both runs exit 0.
+## Build
 
-## Caption size — deviation from the spec (reported, not edited into the rule)
+- Assemble script: build_ass (Q style now 130 px, 4-line question),
+  render_video, build_audio (unchanged mix), loudnorm_and_mux (now with
+  the iterating correction + limiter). Build run 12:11-12:13 WIB.
+- Loudnorm: raw mix -33.40 LUFS; normalized wav -14.44 LUFS; correction
+  round 0 +0.44 dB, round 1 +0.13 dB; final muxed file -14.08 LUFS /
+  TP -1.03 dBTP / LRA 12.60.
+- Audio check (per-0.5 s RMS): narration present 0.5-38.97 s, natural
+  inter-line pauses (gaps at 16.5 s and 31.0 s); last ~2 s silent (loop
+  shot runs to 41.0 s, same as v1/v2). SFX present (beep 14.8 s,
+  pop 25.3 s, boing 37.4 s).
 
-SHORTS_FORMAT.md says captions cap height about 7-8% of the frame height.
-My first v2 render used DejaVu Sans Bold 190 px (cap height ~138 px =
-7.2% of 1920). QA failed it: the word "microwaving" is ~1380 px wide at
-190 px, wider than the 1000 px usable line, so libass clipped it at both
-frame edges, and the 3-line blocks covered the characters' faces.
-Measured with PIL: "microwaving" fits only up to ~135 px. The final uses
-DejaVu Sans Bold 130 px (cap height ~95 px = 4.9% of 1920), the largest
-size where every word fits inside the frame. No word clips, and the text
-sits below Noir's chin in the close-ups. This deviates from the 7-8%
-figure; the deviation is reported here per CLAUDE.md ("Who edits what":
-Aboy does not edit rule files). A narrower font (e.g. DejaVu Sans
-Condensed Bold) could get closer to 7-8% without clipping, if Bil wants
-bigger captions.
+## QA (QA.md, full)
 
-## QA (QA.md, full checklist)
+- Technical: 41.0 s (35-50 s), 17.4 MB (<50 MB), 1080x1920, 30 fps,
+  H.264 + AAC, -14.08 LUFS. PASS.
+- Beat order: Hook, Foreshadow, Short answer, Why, Solution, Bonus fact,
+  Rescue, Loop. PASS. Foreshadow line F at 3.39 s, payoff at 23.37 s. PASS.
+- Slapstick harmless. Noir never claims a profession. Claims attributed
+  (USDA/FDA). No CTA. PASS.
+- Framing changes at least every 5 s (longest single-framing stretch
+  4.67 s). 3 close-up keyframes (K8 Noir, K9 Waffle, K10 tub). PASS.
+- Loop works. Title 43 chars, exact search wording. PASS.
+- Captions: 2-4 words, cap height 4.9% (spec 4-5%), bold white, thick
+  black outline, safe zone, no clipping. Opening question same size and
+  style as the captions. PASS.
+- Captions off faces: PASS on close-ups (below the chin, mouth and eyes
+  clear, verified at 5.5 s and 20.5 s). PARTIAL on the K7b wide shot:
+  caption overlaps Waffle's muzzle ~2 s during "glass or ceramic" (same
+  quirk as v2; his face sits low where bottom captions go, eyes stay
+  visible).
+- On-image text: K4e "BEEP" twice, allowed (matches an SFX). PASS.
+- Sources and audio log: USDA/FDA in metadata.md; SFX-only log, Playful
+  Puppy Beats blocklisted. PASS.
+- Drawings: pose list in shotlist.md, Batch D redo log filled, no drift
+  (eye color, chest patch, red collar, proportions, Noir ~1.6x Waffle,
+  visible oil pastel strokes). PASS.
 
-- Technical: duration 41.0 s (35-50) PASS; size 17.4 MB (<50) PASS;
-  30 fps, 1080x1920, H.264 + AAC PASS; -14.46 LUFS, TP -1.25 dBTP PASS.
-- Story/format: beat order Hook, Foreshadow, Short answer, Why, Solution,
-  Bonus fact, Rescue, Loop PASS; foreshadow line F at 3.39 s with the
-  payoff ("Warped or melted? Toss it.") at 23.37 s PASS; slapstick harmless
-  (Waffle startled, no pain) PASS; Noir never claims a profession PASS;
-  every claim attributed to USDA/FDA in metadata.md PASS; no CTA in the
-  video PASS; framing changes at least every 5 s (longest single-framing
-  stretch 4.67 s) PASS; 3 close-up keyframes (K8, K9, K10) PASS; loop
-  works (Shot 8 returns to the hook setup) PASS.
-- Text: title exact search wording, 43 chars PASS; captions 2-3 words at
-  a time, bold white, thick black outline, inside the safe zone PASS;
-  off the characters' faces: PARTIAL, see the known quirks below;
-  no on-image text except comic SFX words (K4e "BEEP" twice, matches the
-  beep SFX) PASS; spelling spot-checked against the script PASS; anti-slop
-  PASS (script is Bil-approved).
-- Sources/audio: every claim sourced in metadata.md PASS; music only from
-  audio/music/ PASS (none present, SFX only, disclosed); every audio file
-  logged with source + license in metadata.md PASS (3 synthesized SFX).
-- Drawings: pose list in shotlist.md PASS; every drawing matched its line,
-  redo count logged PASS; no drift (yellow-green eyes, white chest patch,
-  bright red collar, Noir ~1.6x Waffle, visible oil pastel strokes, bright
-  kitchen, no dark scenes) PASS.
-- Audio throughout: per-0.5 s RMS verified, narration present 0.5-38.97 s
-  with natural inter-line pauses; SFX at 14.8 s (beep), 25.3 s (pop),
-  37.4 s (boing) all present in the mix.
+## Known quirks (carried over from v2)
 
-## Known quirks (accepted, named up front)
+- Caption overlaps Waffle's muzzle ~2 s in the K7b wide shot ("glass or
+  ceramic"); moving captions lower would hit the Shorts bottom UI; eyes
+  stay visible.
+- K9 is a medium close-up, not a tight face close-up.
+- Last ~2 s silent (narration ends 38.97 s, loop shot runs to 41.0 s).
+- No music bed (SFX only); playful/upbeat mood missing until Bil commits
+  a track to audio/music/.
+- v1 quirks carried over: Waffle's face reflected in the microwave door
+  (K2/K2d/K3/K4e), K4e double BEEP, K1b wide framing, K7d two bowls,
+  K1d tipped tub, tiny display digits in K1/K4.
+- The 4-line opening question covers the top shelf area in the wide shot
+  for the first 4 s; it does not cover any character's face or ears.
 
-- Caption overlaps Waffle's muzzle in the K7b wide shot during "glass or
-  ceramic" (about 2 s). Waffle's face sits low in wide shots, where bottom
-  captions go; moving the captions lower would put them into the Shorts
-  bottom UI. His eyes stay visible.
-- K9 framing is a medium close-up, not a tight face close-up (accepted
-  at generation; the face dominates and all pose elements are there).
-- Last ~2 s of the video are silent: narration ends at 38.97 s and the
-  loop shot runs to 41.0 s (same as the v1 build).
-- No music bed (SFX only). The playful/upbeat mood is missing until Bil
-  commits a track to audio/music/.
-- Carried over from v1: Waffle's face reflected in the microwave door
-  (K2/K2d/K3/K4e); K4e "BEEP" twice (allowed); K1b kept K1's wide framing;
-  K7d two bowls; K1d tub tipped on the floor; tiny unreadable display
-  digits in K1/K4.
+## Drive
 
-## Files delivered to Drive
-
-- `Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v2.mp4`
-- `contact-sheet-stopmotion-v2.jpg` (30 drawings, schedule order)
-- `metadata.md` (title, description, sources, audio log, pinned comment,
-  Threads post)
+Folder "NW Short 01 - Microwave Plastic Containers"
+(https://drive.google.com/drive/folders/1F6g9NQEMYA_3IAP0EgHD-x15Katy8oGh):
+- v3 MP4 (18,208,634 B), contact-sheet-stopmotion-v3.jpg (1,125,196 B),
+  metadata.md (updated with the v3 notes).
+- v2 files kept in the same folder (v2 MP4 must never be sent as the
+  current final).
