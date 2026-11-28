@@ -40,3 +40,10 @@ The guide shows the voice in a shortened form (`"voice": "Kore"`). In the Gemini
 - Test a line with an empty `style` first. Add a style string only when the line needs a nudge.
 - Never put age, gender, names, or permanent accent changes in `style`. Those are fixed by the voice, not the style.
 - Strip every tag from the text before captions and metadata. Captions show the spoken words only.
+
+## Punchlines and pauses
+
+- The rescue punchline (e.g. "Glass or ceramic. Boring. Safe.") and any short one-word beats are delivered slowly for comic timing: atempo 1.0x (never lifted), and NEVER gap-compressed.
+- Keep a real pause between one-word beats: about 0.5 s between "Boring." and "Safe.", and about 0.3 s before the first beat. Insert silence in the edit if the TTS read doesn't have it.
+- Gap compression is allowed only on long explanation lines, never on punchlines, the hook warning, or the loop sigh.
+- The overall pace target (about 160-170 wpm) is measured on explanation lines; punchlines are excluded from it.

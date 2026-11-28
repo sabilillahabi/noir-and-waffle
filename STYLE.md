@@ -31,3 +31,8 @@ Copy these word for word into every prompt. Do not paraphrase them.
 
 - If a frame drifts, regenerate it. Drift means: wrong eye color, missing chest patch, missing red collar, wrong body proportions, or the wrong size ratio between Noir and Waffle.
 - Never ship a drifted frame.
+
+## Location lock
+
+- Every drawing in a Short uses that Short's own wide keyframe as the location reference. Never mix two different rooms in one Short (e.g. white cabinets in some shots and wooden cabinets in others). If a drawing comes back in a different room, it is drift: redo it.
+- Staging continuity: if a character is on the bench/bed/couch, they stay there until the script moves them, with an in-between drawing.

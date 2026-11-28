@@ -9,6 +9,7 @@ Long videos use the same checklist, except duration and the Short-only items mar
 - [ ] File under 50 MB (Shorts).
 - [ ] 30 fps, 1080x1920 (Shorts) or 1920x1080 (long), H.264.
 - [ ] Loudness -14 LUFS.
+- [ ] Punchline delivered at 1.0x with real pauses between one-word beats (no gap compression).
 
 ## Story and format
 
