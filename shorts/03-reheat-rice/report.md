@@ -118,3 +118,75 @@ present in captions.ass.
 - Drive folder: "NW Short 03 - Reheat Rice"
   https://drive.google.com/drive/folders/1bFQ8z_WOo7pvb8WatwBqRVBT-QipQoHW
 - Upload: Thu 3 Dec 2026 00:00 WIB.
+
+---
+
+# Short 03 — Fix pass (v2, 2026-11-28)
+
+## Final
+
+**"Is It Safe to Reheat Rice?"** — 39.0 s, 1080x1920, 30 fps,
+H.264 + AAC, 20,070,251 B (19.1 MB), **-14.04 LUFS / TP -1.43 dBTP / LRA 3.60**
+(measured on the muxed file). 39 caption events. Narration 89 words, 160.1 wpm
+(real, explanation lines; punchline + hook excluded), ends 37.54 s; the loop
+shot runs to 39.0 s (last ~1.5 s silent).
+
+File: `output-sm/Noir and Waffle - Short 03 Reheat Rice - STOPMOTION.mp4`
+(uploaded as "...STOPMOTION v2.mp4"; v1 stays in the Drive folder).
+
+## What changed (A0+A+B, repo HEAD 5fb6f63)
+
+- Script trimmed 99 -> 89 words (-10): F dropped "here"; line 2 dropped
+  "it", "was", "and"; line 3 dropped "wake up and"; line 5 dropped "it",
+  "it's"; line 7 dropped "Most". No sourced fact and no punchline cut.
+  "Bacillus cereus" still not named (the NHS/FSA pages do not name it).
+- Narration rebuilt from the v1 raw recordings (6 re-cut, 4 reused,
+  0 re-recorded, 0 TTS calls, no 429s). Atempo never above 1.15x; no gap
+  compression anywhere. Line08 punchline at 1.0x with real pauses:
+  0.30 s before "Boring.", 0.46 s between "Boring." and "Safe."
+  (Whisper word times). All rebuilt lines Whisper-verified word-for-word
+  and volumedetect-verified in the healthy -18 to -25 dB band (no
+  normalizer/loudnorm/gain change anywhere — the v1 lesson).
+- Drawings re-timed to the new timeline: same 30 drawings, same order, same
+  shot->line mapping; holds re-allocated (117 slots, 39.0 s).
+- Batch C kitchen redos (Flow, 2026-11-28, all 4 on the first attempt, no
+  throttle flag): K2b, K2d, K5c, K5e redone as hub-and-spoke edits of their
+  shot keyframes with Short 03's own K1 as the location reference — all 4 now
+  in the WOOD kitchen, same poses. The v1 white-kitchen files are backed up
+  in frames-sm/v1-white-kitchen/. Verified by me: SHA differs from v1, wood
+  kitchen in all 4, poses match shotlist.md, no on-image text.
+- Caption fix (found at QA, not in the brief): the v2 re-time moved both
+  line-6 events ("Overnight rice goes", "in the bin.") onto the K5f top-down
+  shot, where they crossed Waffle's forehead and right eye for ~1.5 s —
+  worse than the v1 PARTIAL (~0.6 s). Fixed in assemble-stopmotion.py with
+  a per-event MarginV lift (720 instead of 420) for those two events only;
+  verified at full size: both captions now sit over the floor tiles, clear
+  of Waffle's face.
+- SFX re-timed: stink 1.0 s (unchanged), pop 26.5 -> 25.5 s (lands mid-K5f,
+  just before "bin." ends at 25.81 s), boing 38.3 -> 37.1 s (lands on
+  line09's "again" at 37.09 s).
+- Threads post pasted verbatim into metadata.md (replaces the placeholder).
+
+## QA (v2, full QA.md run by me)
+
+- QA.md FULL PASS, no PARTIAL. The v1 PARTIAL (caption crossing Waffle's
+  face in K5f) is FIXED, and the location defect (4 drawings in the wrong
+  kitchen) is FIXED.
+- New punchline item passes: line08 at 1.0x with real pauses between
+  one-word beats, no gap compression.
+- Per-second RMS of the muxed file verified: narration present 0-37 s at
+  -11.7 to -21.8 dB, 38 s silent (loop tail). 37 s reads -11.7 dB — the
+  boing SFX + "again" together; TP -1.43 dBTP, no clipping.
+- QA frames viewed (0.5/2.5/5.5/6.8/9.5/12.5/16.5/18.5/23.5/24.7/25.5/28.5/
+  31.5/33.5/35.5/37.5 s): hook opens on the steaming rice bowl + "Stop.";
+  foreshadow inside 2-4 s; all 4 redrawn drawings in the wood kitchen;
+  captions 2-4 words, off faces, safe zone; framing changes at least every
+  5 s; 3+ close-up keyframes; loop works. The 31.5/33.5/35.5 s frames have
+  no caption — 0.30-0.32 s inter-line gaps, not missing captions.
+- No music bed: audio/music/ has no Bil-committed track. Missing mood: a
+  playful, upbeat bed.
+
+## Drive
+
+- Folder "NW Short 03 - Reheat Rice" — https://drive.google.com/drive/folders/1bFQ8z_WOo7pvb8WatwBqRVBT-QipQoHW
+- v2 MP4 + contact sheet v2 + metadata.md (updated in place) uploaded; v1 files stay in the folder.

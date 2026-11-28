@@ -1,5 +1,17 @@
 #!/usr/bin/env python3
-"""Short #3 stop-motion assembly v1: 30 unique drawings -> 1080x1920 30fps, 41.0s.
+"""Short #3 stop-motion assembly v2: 30 unique drawings -> 1080x1920 30fps, 39.0s.
+
+v2 (2026-11-28, fix pass): script trimmed 99 -> 89 words (SHORTS_FORMAT.md
+80-90 word budget, 5fb6f63); narration rebuilt at a natural pace (atempo
+never above 1.15x, no gap compression except on long explanation lines;
+punchline line08 rebuilt at 1.0x from the raw recording with real pauses
+0.30 s before "Boring." and 0.46 s between "Boring." and "Safe."). 6 lines
+re-cut from raw recordings at Whisper word boundaries (F, 02, 03, 05, 07,
+08); 4 lines reuse v1 atempo115 files (H, 04, 06, 09). Explanation-lines
+pace 160.1 wpm (real). Duration follows the narration: 39.0 s (117 slots).
+Same 30 drawings, same order; holds extended/shortened so each drawing
+stays on its line. Batch C redraws (K2b, K2d, K5c, K5e) replace the
+white-kitchen versions with wood-kitchen edits of Short 03's own K1.
 
 Per STOPMOTION.md: 3 drawings per second (10 frames per slot), 1-2 px
 random shift per slot, 2 paper textures alternating per slot, holds and
@@ -17,15 +29,11 @@ an iterating volume correction on the WAV, so the muxed file lands on
 -14.00.
 NO music bed (audio/music/ has no Bil track) - narration + synthesized
 SFX only.
-Audio: narration (atempo115, Varo 1.15x except lineH at 1.0x, line02 and
-line03 at 1.0x, line04 at 0.85x, line08 gap-compressed + 1.15x) +
-synthesized SFX (stink 1.0s, pop 26.5s, boing 38.3s). Captions 2-4 words
-at a time from Whisper word timings. Loudness -14 LUFS (two-pass
-loudnorm, verified on the muxed file).
-NOTE (resolved 2026-11-26 ~17:07 WIB): line07 was re-recorded after the
-TTS 429 (quota back), trimmed + atempo 1.15x, Whisper-verified 10/10
-words; timeline.json + word-times.json rebuilt (line07 30.34 s, 3.10 s;
-pace 166.7 wpm, narration ends 38.84 s). No placeholder remains.
+Audio: narration (atempo115, Varo; lineH 1.0x, lineF 1.12x, line02 1.15x,
+line03 1.10x, line04 0.85x, line05 1.15x, line06 1.15x, line07 1.05x,
+line08 1.0x punchline, line09 1.15x) + synthesized SFX (stink 1.0s,
+pop 25.5s, boing 37.1s). Captions 2-4 words at a time from Whisper word
+timings. Loudness -14 LUFS (two-pass loudnorm, verified on the muxed file).
 """
 import json
 import random
@@ -50,32 +58,34 @@ ASS = OUTDIR / "captions.ass"
 W, H = 1080, 1920
 FPS = 30
 HOLD = 10  # frames per slot -> 3 drawings per second
-TOTAL_SLOTS = 123  # 41.0 s
+TOTAL_SLOTS = 117  # 39.0 s
 
-# (drawing, first_slot, slot_count) - 123 slots. Same slot pattern as
-# Short 02 (hook 6 slots). Hook: K10/K10b (rice bowl + stink cloud) slots 0-3, K9 (Waffle sniffing) slots
-# 4-5, then cut back to the wide K1. Close-ups: K8 (Noir face) slots
-# 22-24, 64-67; K8b slots 68-72; K8c slots 106-109; K9 slots 4-5, 47-49,
-# 92-95; K10/K10b slots 0-3, 41-46.
-# 0-3, 41-46.
+# (drawing, first_slot, slot_count) - 117 slots (v2 re-time of the v1 123-slot
+# schedule). Same slot pattern as Short 02 (hook 6 slots). Hook: K10/K10b
+# (rice bowl + stink cloud) slots 0-3, K9 (Waffle sniffing) slots 4-5, then
+# cut back to the wide K1. Close-ups: K8 (Noir face) slots 17-18, 60-64;
+# K8b slots 65-69; K8c slots 101-103; K9 slots 4-5, 39-41, 90-92;
+# K10/K10b slots 0-3, 33-38.
 SCHEDULE = [
     ("K10", 0, 2), ("K10b", 2, 2), ("K9", 4, 2),
-    ("K1", 6, 3), ("K1b", 9, 3), ("K1c", 12, 4),
-    ("K2", 16, 3), ("K2b", 19, 3), ("K8", 22, 3), ("K2d", 25, 3),
-    ("K3", 28, 3), ("K3b", 31, 3), ("K3c", 34, 4),
-    ("K4", 38, 3), ("K10", 41, 3), ("K10b", 44, 3), ("K9", 47, 3), ("K4e", 50, 3),
-    ("K5", 53, 4), ("K5b", 57, 4), ("K5c", 61, 3), ("K8", 64, 4), ("K8b", 68, 5),
-    ("K5e", 73, 5), ("K5f", 78, 3), ("K5g", 81, 5),
-    ("K6", 86, 3), ("K6b", 89, 3), ("K9", 92, 4), ("K6d", 96, 4),
-    ("K7", 100, 3), ("K7b", 103, 3), ("K8c", 106, 4), ("K7d", 110, 3),
-    ("K1", 113, 4), ("K1d", 117, 6),
+    ("K1", 6, 3), ("K1b", 9, 2), ("K1c", 11, 2),
+    ("K2", 13, 2), ("K2b", 15, 2), ("K8", 17, 2), ("K2d", 19, 2),
+    ("K3", 21, 3), ("K3b", 24, 3), ("K3c", 27, 3),
+    ("K4", 30, 3), ("K10", 33, 3), ("K10b", 36, 3), ("K9", 39, 3), ("K4e", 42, 4),
+    ("K5", 46, 4), ("K5b", 50, 3), ("K5c", 53, 3), ("K8", 56, 5), ("K8b", 61, 6),
+    ("K5e", 67, 6), ("K5f", 73, 5), ("K5g", 78, 6),
+    ("K6", 84, 3), ("K6b", 87, 3), ("K9", 90, 3), ("K6d", 93, 2),
+    ("K7", 95, 3), ("K7b", 98, 3), ("K8c", 101, 3), ("K7d", 104, 3),
+    ("K1", 107, 4), ("K1d", 111, 6),
 ]
 # SFX: (file, time_s, gain_db). -12 dB, not -6: at -6 dB an SFX landing
-# on top of a narration peak clips the sum at 0 dBFS.
+# on top of a narration peak clips the sum at 0 dBFS. v2 timings: pop lands
+# mid-K5f (slots 75-78, 25.0-26.33 s) on the bin toss, just before "bin."
+# ends (25.81 s); boing lands on line09's "again" (35.79 + 1.30 = 37.09 s).
 SFX = [
     (AUDIO / "sfx" / "sfx_stink_synth.wav", 1.0, -12),
-    (AUDIO / "sfx" / "sfx_pop_synth.wav", 26.5, -12),
-    (AUDIO / "sfx" / "sfx_boing_synth.wav", 38.3, -12),
+    (AUDIO / "sfx" / "sfx_pop_synth.wav", 25.5, -12),
+    (AUDIO / "sfx" / "sfx_boing_synth.wav", 37.1, -12),
 ]
 
 random.seed(7)
@@ -130,8 +140,16 @@ def build_ass():
         f.write("Style: Q,DejaVu Sans,80,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,8,10,10,110,1\n")
         f.write("[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
         f.write("Dialogue: 0,0:00:00.00,0:00:04.00,Q,,0,0,0,,Is It Safe to Reheat\\NRice?\n")
+        # K5f top-down shot (v2 caption fix, 2026-11-28): Waffle's face fills
+        # the bottom of the frame, so the two line-6 events ride higher
+        # (MarginV 720 instead of the style default 420) to clear his
+        # forehead and eyes. In v1 "Overnight rice goes" crossed his forehead
+        # and right eye (~0.6 s, accepted PARTIAL); the v2 re-time moved both
+        # line-6 events onto K5f (~1.5 s of face-crossing), so they are lifted.
+        CAPTION_LIFT = {"Overnight rice goes": 720, "in the bin.": 720}
         for s, e, text in events:
-            f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{text}\n")
+            mv = CAPTION_LIFT.get(text, 0)
+            f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,{mv},,{text}\n")
     print(f"wrote {ASS} ({len(events)} caption events)")
 
 
@@ -151,7 +169,7 @@ def render_video():
         "-vf", f"subtitles={ASS}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", str(FPS),
-        "-t", "41.0",
+        "-t", "39.0",
         str(VIDEO_ONLY),
     ]
     proc = subprocess.Popen(ff, stdin=subprocess.PIPE)
@@ -185,8 +203,8 @@ def build_audio():
     # (sidechain + amix) silently dropped lines 2-10, and sidechaincompress
     # crushed the bed to near silence. SFX at -12 dB. NO music bed:
     # Playful Puppy Beats is blocklisted in AUDIO.md and audio/music/ has
-    # no Bil-committed track. apad pads the mix to exactly 41.0 s
-    # (narration alone ends 39.34 s).
+    # no Bil-committed track. apad pads the mix to exactly 39.0 s
+    # (narration alone ends 37.54 s).
     timeline = json.loads((NARR / "timeline.json").read_text())
     inputs = []
     filters = []
@@ -205,7 +223,7 @@ def build_audio():
         labels.append(f"[s{j}]")
     filters.append("".join(labels) +
                    f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0,"
-                   f"apad=whole_dur=41.0[out]")
+                   f"apad=whole_dur=39.0[out]")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs +
                        ["-filter_complex", ";".join(filters), "-map", "[out]",
                         "-ac", "2", "-ar", "48000", str(MIXED)])
@@ -275,7 +293,7 @@ def loudnorm_and_mux():
           "-i", str(VIDEO_ONLY), "-i", str(norm_path),
           "-map", "0:v", "-map", "1:a",
           "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-          "-t", "41.0", str(FINAL)]
+          "-t", "39.0", str(FINAL)]
     r = subprocess.run(ff)
     if r.returncode != 0:
         print("mux failed", file=sys.stderr)

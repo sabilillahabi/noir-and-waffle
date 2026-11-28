@@ -11,15 +11,28 @@ Noir talks to camera. Waffle never speaks. Strip every tag before captions.
 | # | Line | Style | Tags |
 |---|------|-------|------|
 | H | Stop. That rice sat out all night. | sudden alarm | none |
-| F | Stick around. One bowl here belongs in the bin today. | deadpan | none |
-| 2 | Short answer? Yes, if it was cooled fast and kept cold. | deadpan | none |
-| 3 | Rice can hide spores that survive cooking. <short pause> Left out, they wake up and make toxins reheating can't kill. | mock-concerned | <short pause> |
+| F | Stick around. One bowl belongs in the bin today. | deadpan | none |
+| 2 | Short answer? Yes, if cooled fast, kept cold. | deadpan | none |
+| 3 | Rice can hide spores that survive cooking. <short pause> Left out, they make toxins reheating can't kill. | mock-concerned | <short pause> |
 | 4 | Cool it within the hour. Fridge it. Eat it within a day. | deadpan | none |
-| 5 | Reheat it once, until it's steaming hot. <short pause> No second round. | smug | <short pause> |
+| 5 | Reheat once, until steaming hot. <short pause> No second round. | smug | <short pause> |
 | 6 | Overnight rice goes in the bin. Fridge rice gets reheated. | deadpan | none |
-| 7 | Rice gets one day. Most leftovers get three or four. | deadpan | none |
+| 7 | Rice gets one day. Leftovers get three or four. | deadpan | none |
 | 8 | Fridge rice, steaming hot. Boring. Safe. | smug | none |
 | 9 | <sigh> ...and he's sniffing it again. | deadpan | <sigh> |
+
+v2 trim (2026-11-28, 99 -> 89 words, budget 80-90): cut filler and
+repeats only, never a sourced fact or the punchline. Line F dropped
+"here". Line 2 dropped "it", "was", "and" ("if it was cooled fast and
+kept cold" -> "if cooled fast, kept cold"). Line 3 dropped "wake up
+and" ("they wake up and make toxins" -> "they make toxins"; the
+germination step is dropped, the left-out -> toxins chain stays and is
+still backed by the NHS/FSA quotes). Line 5 dropped "it" and "it's"
+("Reheat it once, until it's steaming hot" -> "Reheat once, until
+steaming hot"). Line 7 dropped "Most" ("Most leftovers" ->
+"Leftovers"). Lines H, 4, 6, 8, 9 unchanged. Every trimmed line is a
+subset of the original words in the same order, so all v2 lines are
+re-cut from the raw recordings; nothing is re-recorded.
 
 Foreshadow (line F) promises a payoff that line 6 delivers: the overnight
 rice goes in the bin. Line F carries no factual claim, so it needs no
@@ -39,15 +52,15 @@ Solution, Bonus fact, Rescue, Loop. No CTA in the video.
 | Beat | Line | Start | Dur | Words |
 |------|------|-------|-----|-------|
 | Hook | H | 0.50 s | 2.28 s | 7 |
-| Foreshadow | F | 3.08 s | 3.31 s | 10 |
-| Short answer | 2 | 6.69 s | 3.90 s | 11 |
-| Why | 3 | 10.89 s | 6.33 s | 18 |
-| Solution | 4 | 17.52 s | 4.00 s | 12 |
-| Solution | 5 | 21.82 s | 4.28 s | 10 |
-| Solution (payoff) | 6 | 26.40 s | 3.64 s | 10 |
-| Bonus fact | 7 | 30.34 s | 3.10 s | 10 |
-| Rescue | 8 | 33.74 s | 2.92 s | 6 |
-| Loop | 9 | 36.96 s | 1.75 s | 5 |
+| Foreshadow | F | 3.08 s | 3.28 s | 9 |
+| Short answer | 2 | 6.66 s | 2.98 s | 8 |
+| Why | 3 | 9.94 s | 5.48 s | 15 |
+| Solution | 4 | 15.72 s | 4.00 s | 12 |
+| Solution | 5 | 20.02 s | 3.95 s | 8 |
+| Solution (payoff) | 6 | 24.28 s | 3.64 s | 10 |
+| Bonus fact | 7 | 28.22 s | 3.28 s | 9 |
+| Rescue | 8 | 31.80 s | 3.70 s | 6 |
+| Loop | 9 | 35.80 s | 1.75 s | 5 |
 
 - Opening: first 2 s open on the most dramatic visual, the bowl of rice
   that sat on the counter overnight with a cartoon stink cloud (K10/K10b),
@@ -56,26 +69,29 @@ Solution, Bonus fact, Rescue, Loop. No CTA in the video.
   screen. Then cut back to the wide shot of Waffle with the rice bowl on
   the counter, and continue the current script. No greeting, no tagline.
 - Foreshadow starts at 3.08 s, inside the 2-4 s window.
-- Answer lands at 6.69 s (line 2), well before the 20 s limit.
-- Total: 41.0 s (0.5 s lead-in + 36.14 s speech + 0.3 s gaps + 1.66 s end
+- Answer lands at 6.66 s (line 2), well before the 20 s limit.
+- Total: 39.0 s (0.5 s lead-in + 34.35 s speech + 0.3 s gaps + 1.45 s end
   tail). Shotlist timing follows this map when the cut is rebuilt.
 - Loop: line 9 and the last shot lead back into shot 1 (Waffle sniffing
   the overnight rice again).
-- NOTE: line 7 (Bonus fact) is a PLACEHOLDER in timeline.json. Its TTS
-  hit a Gemini 429 at 09:00 WIB 2026-11-26 and was NOT recorded. Its
-  duration (3.60 s) and word timings are estimated. Re-record line 7,
-  trim + atempo 1.15x, Whisper it, and rebuild timeline.json +
-  word-times.json before assembly. See the prep handoff.
 
 ## Word count and pace
 
-- Narration: 99 words. Speech 36.14 s at 164 wpm (VOICE.md target
-  160-170 wpm). Per-line atempo: lineH 1.0x (sudden alarm, 184 wpm, no
-  lift — a fast shout is the delivery); lineF 1.15x; line02 1.0x (169 wpm,
-  clear short answer); line03 1.0x (170 wpm); line04 0.85x (179 wpm, was
-  243 wpm at 1.15x); line05 1.15x; line06 1.15x; line07 1.15x (estimated);
-  line08 gap-compressed to 0.15 s gaps + 1.15x (118 wpm, was 92 wpm);
-  line09 1.15x.
+- Narration: 89 words (v2 trim from 99; see the v2 trim note above).
+  Speech 34.35 s; explanation lines (F, 2, 3, 4, 5, 6, 7) run 71 words
+  in 26.62 s = 160.0 wpm (VOICE.md target 160-170 wpm; punchline line 8
+  and hook line H excluded from the pace measure). Overall 89 words in
+  34.35 s = 155.5 wpm. Per-line atempo: lineH 1.0x (sudden alarm, 184 wpm,
+  no lift — a fast shout is the delivery); lineF 1.12x (164 wpm, re-cut
+  from raw); line02 1.15x (161 wpm, re-cut from raw, two long pauses
+  tightened to 0.25 s); line03 1.10x (164 wpm, re-cut from raw); line04
+  0.85x (180 wpm, v1 file reused); line05 1.15x (121 wpm, re-cut from
+  raw — its words are inherently slow, same class as v1's 140 wpm;
+  scripted short pause tightened 0.60 s to 0.40 s); line06 1.15x (165 wpm,
+  v1 file reused); line07 1.05x (165 wpm, re-cut from raw); line08 1.0x
+  (97 wpm, rebuilt from raw with real pauses: 0.30 s before "Boring.",
+  0.46 s between "Boring." and "Safe.", no gap compression, never lifted);
+  line09 1.15x (v1 file reused).
 
 ## Sources
 

@@ -1,42 +1,409 @@
 {
- "lineH": [
-  0.0,
-  2.28
- ],
- "lineF": [
-  0.01,
-  3.8
- ],
- "line02": [
-  0.0,
-  3.91
- ],
- "line03": [
-  0.0,
-  6.34
- ],
- "line04": [
-  0.0,
-  3.41
- ],
- "line05": [
-  0.0,
-  4.91
- ],
- "line06": [
-  0.0,
-  4.17
- ],
- "line08": [
-  0.0,
-  4.49
- ],
- "line09": [
-  0.0,
-  2.0
- ],
- "line07": [
-  0.01,
-  3.57
- ]
+ "_note": "v2 (2026-11-28). Reused lines keep the v1 raw trim. Re-cut lines: segments are [raw_start, raw_end] per kept word (with a 0.01 s pad around each word in the splice); gaps_s is the silence inserted between consecutive kept words; atempo is the ffmpeg factor applied after splicing. No normalizer/loudnorm/gain change anywhere.",
+ "lineF": {
+  "method": "re-cut from raw recording (Whisper word boundaries)",
+  "segments": [
+   [
+    0.0,
+    0.21
+   ],
+   [
+    0.19,
+    0.59
+   ],
+   [
+    1.49,
+    1.73
+   ],
+   [
+    1.71,
+    2.03
+   ],
+   [
+    2.21,
+    2.61
+   ],
+   [
+    2.59,
+    2.85
+   ],
+   [
+    2.83,
+    2.93
+   ],
+   [
+    2.91,
+    3.25
+   ],
+   [
+    3.23,
+    3.55
+   ]
+  ],
+  "gaps_s": [
+   0.0,
+   0.92,
+   0.0,
+   0.2,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "atempo": 1.12,
+  "dropped_words": [
+   "here"
+  ],
+  "out_s": 3.284,
+  "mean_dB": -21.7
+ },
+ "line02": {
+  "method": "re-cut from raw recording (Whisper word boundaries)",
+  "segments": [
+   [
+    0.0,
+    0.27
+   ],
+   [
+    0.25,
+    0.61
+   ],
+   [
+    1.05,
+    1.37
+   ],
+   [
+    1.75,
+    1.91
+   ],
+   [
+    2.13,
+    2.43
+   ],
+   [
+    2.41,
+    2.79
+   ],
+   [
+    3.13,
+    3.39
+   ],
+   [
+    3.37,
+    3.71
+   ]
+  ],
+  "gaps_s": [
+   0.0,
+   0.25,
+   0.25,
+   0.24,
+   0.0,
+   0.36,
+   0.0
+  ],
+  "atempo": 1.15,
+  "dropped_words": [
+   "it",
+   "was",
+   "and"
+  ],
+  "out_s": 2.977,
+  "mean_dB": -21.8
+ },
+ "line03": {
+  "method": "re-cut from raw recording (Whisper word boundaries)",
+  "segments": [
+   [
+    0.0,
+    0.21
+   ],
+   [
+    0.19,
+    0.49
+   ],
+   [
+    0.47,
+    0.75
+   ],
+   [
+    0.73,
+    1.23
+   ],
+   [
+    1.21,
+    1.43
+   ],
+   [
+    1.41,
+    1.73
+   ],
+   [
+    1.71,
+    2.11
+   ],
+   [
+    2.65,
+    2.95
+   ],
+   [
+    2.93,
+    3.25
+   ],
+   [
+    3.51,
+    3.63
+   ],
+   [
+    4.23,
+    4.39
+   ],
+   [
+    4.37,
+    4.85
+   ],
+   [
+    5.25,
+    5.73
+   ],
+   [
+    5.71,
+    6.03
+   ],
+   [
+    6.01,
+    6.19
+   ]
+  ],
+  "gaps_s": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.56,
+   0.0,
+   0.28,
+   0.25,
+   0.0,
+   0.42,
+   0.0,
+   0.0
+  ],
+  "atempo": 1.1,
+  "dropped_words": [
+   "wake",
+   "up",
+   "and"
+  ],
+  "out_s": 5.481,
+  "mean_dB": -20.6
+ },
+ "line05": {
+  "method": "re-cut from raw recording (Whisper word boundaries)",
+  "segments": [
+   [
+    0.0,
+    0.45
+   ],
+   [
+    0.53,
+    0.87
+   ],
+   [
+    0.85,
+    1.41
+   ],
+   [
+    1.67,
+    2.11
+   ],
+   [
+    2.09,
+    2.47
+   ],
+   [
+    3.05,
+    3.55
+   ],
+   [
+    3.53,
+    4.21
+   ],
+   [
+    4.19,
+    4.65
+   ]
+  ],
+  "gaps_s": [
+   0.1,
+   0.0,
+   0.28,
+   0.0,
+   0.4,
+   0.0,
+   0.0
+  ],
+  "atempo": 1.15,
+  "dropped_words": [
+   "it",
+   "it's"
+  ],
+  "out_s": 3.953,
+  "mean_dB": -20.8
+ },
+ "line07": {
+  "method": "re-cut from raw recording (Whisper word boundaries)",
+  "segments": [
+   [
+    0.0,
+    0.31
+   ],
+   [
+    0.29,
+    0.61
+   ],
+   [
+    0.59,
+    0.91
+   ],
+   [
+    0.89,
+    1.23
+   ],
+   [
+    1.97,
+    2.47
+   ],
+   [
+    2.45,
+    2.83
+   ],
+   [
+    2.81,
+    3.09
+   ],
+   [
+    3.07,
+    3.21
+   ],
+   [
+    3.19,
+    3.45
+   ]
+  ],
+  "gaps_s": [
+   0.0,
+   0.0,
+   0.0,
+   0.6,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "atempo": 1.05,
+  "dropped_words": [
+   "Most"
+  ],
+  "out_s": 3.28,
+  "mean_dB": -21.0
+ },
+ "line08": {
+  "method": "re-cut from raw recording (Whisper word boundaries)",
+  "segments": [
+   [
+    0.0,
+    0.45
+   ],
+   [
+    0.43,
+    0.77
+   ],
+   [
+    1.35,
+    1.67
+   ],
+   [
+    1.65,
+    2.05
+   ],
+   [
+    2.67,
+    3.47
+   ],
+   [
+    3.91,
+    4.41
+   ]
+  ],
+  "gaps_s": [
+   0.0,
+   0.2,
+   0.0,
+   0.3,
+   0.46
+  ],
+  "atempo": 1.0,
+  "dropped_words": [],
+  "out_s": 3.702,
+  "mean_dB": -19.8
+ },
+ "lineH": {
+  "method": "reuse v1 atempo115 file (text unchanged)",
+  "v1_trim": {
+   "method": "reuse v1 atempo115 file (text unchanged)",
+   "v1_trim": [
+    0.0,
+    2.28
+   ],
+   "atempo": 1.0,
+   "out_s": 2.277
+  },
+  "atempo": 1.0,
+  "out_s": 2.277
+ },
+ "line04": {
+  "method": "reuse v1 atempo115 file (text unchanged)",
+  "v1_trim": {
+   "method": "reuse v1 atempo115 file (text unchanged)",
+   "v1_trim": [
+    0.0,
+    3.41
+   ],
+   "atempo": 0.85,
+   "out_s": 4.001
+  },
+  "atempo": 0.85,
+  "out_s": 4.001
+ },
+ "line06": {
+  "method": "reuse v1 atempo115 file (text unchanged)",
+  "v1_trim": {
+   "method": "reuse v1 atempo115 file (text unchanged)",
+   "v1_trim": [
+    0.0,
+    4.17
+   ],
+   "atempo": 1.15,
+   "out_s": 3.639
+  },
+  "atempo": 1.15,
+  "out_s": 3.639
+ },
+ "line09": {
+  "method": "reuse v1 atempo115 file (text unchanged)",
+  "v1_trim": {
+   "method": "reuse v1 atempo115 file (text unchanged)",
+   "v1_trim": [
+    0.0,
+    2.0
+   ],
+   "atempo": 1.15,
+   "out_s": 1.75
+  },
+  "atempo": 1.15,
+  "out_s": 1.75
+ }
 }

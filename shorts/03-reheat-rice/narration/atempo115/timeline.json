@@ -1,64 +1,64 @@
 {
- "method": "lead_in 0.5s, gap 0.3s between lines, tail 1.66s. Per-line atempo: lineH 1.0x (sudden alarm, 184 wpm, no lift), lineF 1.15x, line02 1.0x (169 wpm, clear short answer), line03 1.0x (170 wpm), line04 0.85x (179 wpm, was 243 wpm at 1.15x), line05 1.15x, line06 1.15x, line07 1.15x ESTIMATED, line08 gap-compressed to 0.15s gaps + 1.15x (118 wpm, was 92 wpm), line09 1.15x. LINE07 IS A PLACEHOLDER: its TTS hit a 429 at 09:00 WIB 2026-11-26 and was NOT recorded; re-record line07, trim + atempo 1.15x, Whisper it, and rebuild this timeline + word-times.json before assembly.",
+ "method": "v2 (2026-11-28): lead_in 0.5s, gap 0.3s between lines, tail 1.46s. 6 lines re-cut from raw recordings at Whisper word boundaries (F, 02, 03, 05, 07, 08); 4 lines reuse v1 atempo115 files (H, 04, 06, 09). Per-line atempo: lineH 1.0x (sudden alarm, 184 wpm, no lift), lineF 1.12x (164 wpm), line02 1.15x (161 wpm), line03 1.10x (164 wpm), line04 0.85x (180 wpm, v1 file), line05 1.15x (121 wpm, inherently slow words), line06 1.15x (165 wpm, v1 file), line07 1.05x (165 wpm), line08 1.0x (punchline, 97 wpm, real pauses 0.30 s / 0.46 s, never lifted, never gap-compressed), line09 1.15x (v1 file). ALL REAL, no estimated flags. Pace 160.0 wpm measured on explanation lines (F, 02-07); punchline and hook excluded per VOICE.md.",
  "line07_estimated": false,
  "gap_s": 0.3,
  "lead_in_s": 0.5,
- "tail_s": 1.66,
+ "tail_s": 1.46,
  "lines": [
   {
    "id": "lineH",
    "start": 0.5,
-   "dur": 2.28
+   "dur": 2.277
   },
   {
    "id": "lineF",
-   "start": 3.08,
-   "dur": 3.31
+   "start": 3.077,
+   "dur": 3.284
   },
   {
    "id": "line02",
-   "start": 6.69,
-   "dur": 3.9
+   "start": 6.661,
+   "dur": 2.977
   },
   {
    "id": "line03",
-   "start": 10.89,
-   "dur": 6.33
+   "start": 9.938,
+   "dur": 5.481
   },
   {
    "id": "line04",
-   "start": 17.52,
-   "dur": 4.0
+   "start": 15.719,
+   "dur": 4.001
   },
   {
    "id": "line05",
-   "start": 21.82,
-   "dur": 4.28
+   "start": 20.02,
+   "dur": 3.953
   },
   {
    "id": "line06",
-   "start": 26.4,
-   "dur": 3.64
+   "start": 24.273,
+   "dur": 3.639
   },
   {
    "id": "line07",
-   "start": 30.34,
-   "dur": 3.1
+   "start": 28.212,
+   "dur": 3.28
   },
   {
    "id": "line08",
-   "start": 33.74,
-   "dur": 2.92
+   "start": 31.792,
+   "dur": 3.702
   },
   {
    "id": "line09",
-   "start": 36.96,
+   "start": 35.794,
    "dur": 1.75
   }
  ],
- "speech_total_s": 35.51,
- "video_total_s": 41.0,
- "pace_wpm": 167.3,
- "words": 99,
- "narration_ends_s": 38.71
+ "speech_total_s": 34.344,
+ "video_total_s": 39.0,
+ "pace_wpm": 160.1,
+ "words": 89,
+ "narration_ends_s": 37.544
 }

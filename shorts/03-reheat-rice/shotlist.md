@@ -1,7 +1,7 @@
 # Shotlist: Is It Safe to Reheat Rice? (stop-motion)
 
 Stop-motion Short 03 with the STOPMOTION.md method. Same script and
-sources as `script.md` (~41 s, 10 lines: hook line H + foreshadow F +
+sources as `script.md` (39.0 s v2, 10 lines: hook line H + foreshadow F +
 lines 2-9).
 Location: the same bright daytime kitchen as Short #01 (window, sink,
 cabinets, fridge, microwave; bright daylight so Noir reads clearly).
@@ -64,7 +64,7 @@ him at the counter with the rice bowl.
 | K8 (reuse, close-up) | Close-up of Noir's face, half-closed lazy eyes, small smug smile, mouth closed, the promise landing. The kitchen window light behind him, out of focus. |
 | K2d | Waffle glances at Noir sheepishly from the counter, tongue out. Noir facing the camera, tail A. |
 
-## Shot 3 — Short answer (line 2, 6.7-10.6 s)
+## Shot 3 — Short answer (line 2, 6.7-9.6 s)
 
 Noir holds a covered rice container up toward the camera.
 
@@ -74,7 +74,7 @@ Noir holds a covered rice container up toward the camera.
 | K3b | Noir mouth open, one paw pointing at the covered rice container. |
 | K3c | Close-up of the covered rice container, the lid on, Noir's paw at the edge. |
 
-## Shot 4 — Why (line 3, 10.9-17.2 s)
+## Shot 4 — Why (line 3, 9.9-15.4 s)
 
 The overnight rice bowl, the stink cloud, the spores waking up.
 
@@ -86,7 +86,7 @@ The overnight rice bowl, the stink cloud, the spores waking up.
 | K9 (reuse, close-up) | Close-up of Waffle's face sniffing, nose wrinkled, eyes wide, ears back, tongue out. |
 | K4e | The stink cloud bigger, wavy stink lines rising from the bowl, Waffle's fur up, Noir watching, tail B. No text. |
 
-## Shot 5 — Solution (lines 4-6, 17.5-30.0 s)
+## Shot 5 — Solution (lines 4-6, 15.7-27.9 s)
 
 | Drawing | Pose (one line) |
 |---|---|
@@ -101,7 +101,7 @@ The overnight rice bowl, the stink cloud, the spores waking up.
 
 K8 and K8b alternate as a 2-drawing mouth cycle for line 5.
 
-## Shot 6 — Bonus fact (line 7, 30.3-33.9 s)
+## Shot 6 — Bonus fact (line 7, 28.2-31.5 s)
 
 The kitchen, bright daylight. Noir holds up one finger.
 
@@ -112,7 +112,7 @@ The kitchen, bright daylight. Noir holds up one finger.
 | K9 (reuse, close-up) | Close-up of Waffle's face, big round eyes wide, backing away from the rice bowl. |
 | K6d | Noir's paw raised, Waffle backing away from the rice bowl on the counter. |
 
-## Shot 7 — Rescue (line 8, 33.7-36.7 s)
+## Shot 7 — Rescue (line 8, 31.8-35.5 s)
 
 Noir reheats the properly stored rice for Waffle.
 
@@ -123,7 +123,7 @@ Noir reheats the properly stored rice for Waffle.
 | K8c (edit K8, close-up) | Close-up of Noir's face, half-closed lazy eyes, small smug smile, mouth closed, the microwave edge visible at the bottom of the frame. |
 | K7d | Noir beside the counter, smug. Waffle eating the steaming rice from the bowl. |
 
-## Shot 8 — Loop (line 9, 37.0-38.7 s + tail)
+## Shot 8 — Loop (line 9, 35.8-37.5 s + tail)
 
 Reuses shot 2's keyframe K1.
 
@@ -132,33 +132,38 @@ Reuses shot 2's keyframe K1.
 | K1 (reused) | Waffle at the counter sniffing the rice bowl again, same as the cut-back. Noir nearby. |
 | K1d (new) | Noir to the camera, sighing, eyes rolled up, deadpan. Waffle behind him at the counter. |
 
-## Schedule (123 slots, 41.0 s)
+## Schedule (117 slots, 39.0 s) — v2 re-time (2026-11-28)
 
 Same slot pattern as Short 02 (hook 6 slots, the rest shifted +6).
-Narration windows: lineH 0.50-2.78 s, lineF 3.08-6.39 s, line02
-6.69-10.59 s, line03 10.89-17.22 s, line04 17.52-21.52 s, line05
-21.82-26.10 s, line06 26.40-30.04 s, line07 30.34-33.44 s (re-recorded
-17:07 WIB after a TTS 429 at ~16:00 WIB; real dur 3.10 s, 10/10 words
-verified by Whisper), line08 33.74-36.66 s, line09 36.96-38.71 s.
-Line 09 starts 0.71 s before the Loop shot (slot 113 = 37.67 s), so its
-first word ("Ugh,") plays over K7d — the sigh over Waffle eating the
-rice, accepted. Every line window is covered by its shot's drawings.
+Narration windows (v2): lineH 0.50-2.78 s, lineF 3.08-6.36 s, line02
+6.66-9.64 s, line03 9.94-15.42 s, line04 15.72-19.72 s, line05
+20.02-23.97 s, line06 24.27-27.91 s, line07 28.21-31.49 s, line08
+31.79-35.49 s, line09 35.79-37.54 s. Video 39.0 s, tail 1.46 s.
+Line 09 starts 0.13 s after the Loop shot (slot 107 = 35.67 s), so its
+first word ("Ugh,") plays over K1 — the sigh over the wide shot,
+accepted. Every line window is covered by its shot's drawings.
 
-Framing changes (close-up or angle change) at slots 2, 4, 6, 16, 22, 28,
-34, 41, 47, 64, 78 (top-down), 92, 106. Longest single-framing stretch:
-slots 50-63 (medium, 14 slots = 4.67 s). No drawing is held longer than
-2.0 s (longest hold: K1d slots 117-122, exactly 2.0 s).
+Framing changes (close-up or angle change) at slots 2, 4, 6, 17, 19, 33,
+42, 56, 67, 73 (top-down), 78, 90, 93, 101, 104. Longest single-framing
+stretch: slots 42-55 (medium, 14 slots = 4.67 s). No drawing is held
+longer than 2.0 s (longest holds: K1d slots 111-116, K8b 61-66, K5e 67-72,
+K5g 78-83, all exactly 2.0 s).
 
 | Shot | Slots | Drawings |
 |---|---|---|
 | 1 Hook | 0-5 | K10 0-1, K10b 2-3, K9 4-5 |
-| 2 Cut back + Foreshadow | 6-27 | K1 6-8, K1b 9-11, K1c 12-15, K2 16-18, K2b 19-21, K8 22-24, K2d 25-27 |
-| 3 Short answer | 28-37 | K3 28-30, K3b 31-33, K3c 34-37 |
-| 4 Why | 38-52 | K4 38-40, K10 41-43, K10b 44-46, K9 47-49, K4e 50-52 |
-| 5 Solution | 53-85 | K5 53-56, K5b 57-60, K5c 61-63, K8 64-67, K8b 68-72, K5e 73-77, K5f 78-80, K5g 81-85 |
-| 6 Bonus fact | 86-99 | K6 86-88, K6b 89-91, K9 92-95, K6d 96-99 |
-| 7 Rescue | 100-112 | K7 100-102, K7b 103-105, K8c 106-109, K7d 110-112 |
-| 8 Loop | 113-122 | K1 113-116, K1d 117-122 |
+| 2 Cut back + Foreshadow | 6-20 | K1 6-8, K1b 9-10, K1c 11-12, K2 13-14, K2b 15-16, K8 17-18, K2d 19-20 |
+| 3 Short answer | 21-29 | K3 21-23, K3b 24-26, K3c 27-29 |
+| 4 Why | 30-45 | K4 30-32, K10 33-35, K10b 36-38, K9 39-41, K4e 42-45 |
+| 5 Solution | 46-83 | K5 46-49, K5b 50-52, K5c 53-55, K8 56-60, K8b 61-66, K5e 67-72, K5f 73-77, K5g 78-83 |
+| 6 Bonus fact | 84-94 | K6 84-86, K6b 87-89, K9 90-92, K6d 93-94 |
+| 7 Rescue | 95-106 | K7 95-97, K7b 98-100, K8c 101-103, K7d 104-106 |
+| 8 Loop | 107-116 | K1 107-110, K1d 111-116 |
+
+v1 schedule (123 slots, 41.0 s) superseded: Shot 2 was 6-27, Shot 3
+28-37, Shot 4 38-52, Shot 5 53-85, Shot 6 86-99, Shot 7 100-112, Shot 8
+113-122. The v2 re-time shifts every line 0.3-1.2 s earlier (trimmed
+script + natural pace) and shortens the video to 39.0 s.
 
 ## Redo log (filled in during generation)
 

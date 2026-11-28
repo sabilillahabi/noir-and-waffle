@@ -39,7 +39,13 @@ What leftover should Waffle reheat next? Tell us in the comments.
 
 ## Threads post
 
-[Placeholder: Claude writes this.]
+Waffle found rice that sat on the counter all night.
+
+The NHS says throw that out. Rice spores can survive cooking, and if cooked rice sits at room temperature, bacteria grow and make toxins. Reheating won't remove them.
+
+Cool it within an hour, keep it in the fridge, reheat until steaming hot, and only once.
+
+How long does leftover rice last at your place?
 
 ## v1 notes (prep, 2026-11-26)
 
@@ -83,3 +89,76 @@ What leftover should Waffle reheat next? Tell us in the comments.
   paws read as dusting; K2b eyes wider mid-speech; line 09 first word plays
   over K7d; last ~2 s silent (loop shot); no music bed (SFX only).
 - Upload: Thu 3 Dec 2026 00:00 WIB.
+
+## v2 notes (fix pass, prep 2026-11-28)
+
+- Script trimmed 99 -> 89 words (budget 80-90, SHORTS_FORMAT.md 5fb6f63).
+  Cuts (filler/repeats only, no sourced fact, punchline untouched): line F
+  dropped "here"; line 2 dropped "it", "was", "and"; line 3 dropped "wake
+  up and"; line 5 dropped "it", "it's"; line 7 dropped "Most". Every
+  trimmed line is a subset of the original words in the same order.
+- Narration rebuilt at a natural pace, all REAL (no estimated flags).
+  6 lines re-cut from the raw recordings at Whisper word boundaries
+  (F, 02, 03, 05, 07, 08); 4 lines reuse the v1 atempo115 files
+  (H, 04, 06, 09). No re-recording, no TTS 429s. No normalizer/loudnorm/
+  gain change anywhere in the re-cuts (the v1 lesson: gap compression
+  through a normalizer made line08 20 dB too hot).
+- Per-line atempo + duration + pace: lineH 1.0x, 2.28 s, 184 wpm (sudden
+  alarm, no lift); lineF 1.12x, 3.28 s, 164 wpm; line02 1.15x, 2.98 s,
+  161 wpm (two long pauses tightened to 0.25 s); line03 1.10x, 5.48 s,
+  164 wpm; line04 0.85x, 4.00 s, 180 wpm (v1 file); line05 1.15x, 3.95 s,
+  121 wpm (inherently slow words; scripted short pause tightened 0.60 s
+  to 0.40 s — allowed, long explanation line); line06 1.15x, 3.64 s,
+  165 wpm (v1 file); line07 1.05x, 3.28 s, 165 wpm; line08 1.0x, 3.70 s,
+  97 wpm (punchline, never lifted, never gap-compressed); line09 1.15x,
+  1.75 s (v1 file).
+- Pace: 160.1 wpm on explanation lines (71 words in 26.62 s; punchline
+  and hook excluded per VOICE.md). Overall 89 words in 34.34 s = 155.5 wpm.
+- Punchline line08 pause structure (from the raw recording, 1.0x):
+  "Fridge rice, steaming hot." (rice->steaming gap tightened 0.60 s to
+  0.20 s), 0.30 s silence before "Boring.", 0.46 s between "Boring." and
+  "Safe." (raw already ~0.5 s, kept). Word times: hot. ends 1.68 s,
+  Boring. 1.98-2.75 s, Safe. 3.21-3.69 s.
+- Levels (volumedetect, all in the healthy -18 to -25 dB band): lineF
+  -21.7 dB, line02 -21.8 dB, line03 -20.6 dB, line05 -20.8 dB, line07
+  -21.0 dB, line08 -19.8 dB (max peaks -1.3 to -2.9 dB, no clipping).
+- Whisper verification: every rebuilt line Whisper-verified word-for-word
+  (6/6 lines, all script words present in order). Whisper mishearings
+  corrected by hand against the known script words: "bolster"->"bowl"
+  (lineF), phantom "it's" x2 dropped (line02, Whisper fills cut gaps),
+  "tox"->"toxins," + phantom "and" dropped (line03), "Three heated"->
+  "Reheat" (line05), phantom "It's" dropped (line07), "right,"->"rice,"
+  (line08). Word timings are COMPUTED from the splice layout (exact),
+  cross-checked against Whisper's boundaries (within ~0.1 s).
+- Line03 gap fix (caught in prep): the 0.42 s pause after "toxins," was
+  first placed between "reheating" and "can't" (Whisper heard a phantom
+  "and" there and truncated "toxins," to "tox"). Rebuilt with the pause
+  in the right place; re-verified (no phantom "and", "toxin." heard full).
+  Duration unchanged (5.48 s).
+- Duration: 39.0 s (117 slots), narration ends 37.54 s, tail 1.46 s.
+  Schedule re-timed in assemble-stopmotion.py + shotlist.md (same 30
+  drawings, same order; longest same-framing run 4.67 s, longest hold
+  2.0 s).
+- SFX (re-timed): stink 1.0 s (unchanged); pop 25.5 s (was 26.5 s — lands
+  mid-K5f, 25.0-26.33 s, just before "bin." ends at 25.81 s); boing
+  37.1 s (was 38.3 s — lands on line09's "again" at 37.09 s).
+- Caption "Overnight rice goes" lands 24.27-25.23 s in v2 (was 26.40-
+  27.36 s in v1). It spans K5e (slots 67-72) into K5f (slots 73-77, first
+  0.23 s). Parent to check the v1 PARTIAL at QA (caption crossed Waffle's
+  forehead/right eye ~0.6 s in K5f in v1).
+- Caption fix (parent, at QA, 2026-11-28): the v2 re-time moved BOTH line-6
+  events ("Overnight rice goes" 24.27-25.23 s and "in the bin." 25.23-25.81 s)
+  onto the K5f top-down shot, where they crossed Waffle's forehead and right
+  eye for ~1.5 s — worse than the v1 PARTIAL. Fixed in
+  assemble-stopmotion.py with a per-event MarginV lift (720 instead of 420)
+  for those two events only; verified at full size, both captions now sit
+  over the floor tiles, clear of Waffle's face. v1 PARTIAL now FIXED.
+- Batch C redraws DONE (Flow, 2026-11-28, all 4 on the first attempt, no
+  throttle flag): K2b, K2d (edits of K2), K5c, K5e (edits of K5), all as
+  hub-and-spoke edits of Short 03's own wide keyframe K1 (wood kitchen),
+  same poses, 5-chip attach (Short 03 K1 + 4 model sheets). Verified by the
+  parent: SHA differs from v1, wood kitchen in all 4, poses match shotlist.md.
+  v1 white-kitchen files backed up in frames-sm/v1-white-kitchen/.
+- No music bed: audio/music/ is empty (SFX only, missing playful/upbeat bed).
+- Upload: Thu 3 Dec 2026 00:00 WIB (v2 as "Noir and Waffle - Short 03
+  Reheat Rice - STOPMOTION.mp4" v2; v1 file stays in the Drive folder).

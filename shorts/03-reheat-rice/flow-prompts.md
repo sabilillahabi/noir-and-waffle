@@ -272,3 +272,76 @@ The chubby fawn pug eating the steaming rice from the bowl.
 
 Same wide kitchen as K1. The black cat to the camera, sighing, eyes
 rolled up, deadpan. The chubby fawn pug behind him at the counter.
+
+## Batch C — v2 kitchen redos (2026-11-28)
+
+Why: K2b, K2d, K5c, K5e drifted into the pale WHITE kitchen (cream
+cabinets, hanging plants, microwave on the left). The rest of Short 03
+is in the WOOD kitchen of Short 03's own wide keyframe K1
+(medium-brown wooden cabinets and shelves, tiled backsplash, window at
+the back, oven on the left, fridge on the right). Per STYLE.md
+"Location lock", every drawing must use the Short's own wide keyframe
+as the location reference. K2 and K5 themselves are wood (verified by
+viewing), so these are hub-and-spoke edits of their shot keyframes, with
+Short 03's K1 attached as the location reference and the wood kitchen
+described explicitly in every prompt. Same poses as the originals
+(pose lines copied word for word from shotlist.md). Attach 5 chips to
+every generation: Short 03 K1 + noir_turnaround + waffle_turnaround +
+pose_sheet + noir_expressions. Model: Nano Banana 2.1, 9:16, 1 output.
+Waffle NEVER stands or walks upright: always on four legs. No readable
+text anywhere.
+
+### K2b (edit of K2, v2 redo)
+
+Same medium shot as K2, the same warm wooden kitchen as the wide
+keyframe K1: medium-brown wooden cabinets and shelves, tiled backsplash,
+window at the back, oven on the left, fridge on the right. NOT the pale
+white kitchen. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting. A
+black cat standing upright like a human, medium build (slim but not
+skinny), half-closed lazy yellow-green eyes, small smug smile, small
+white patch on his chest, long curly tail, mouth open, talking to the
+camera. A chubby fawn pug on four legs behind him at the counter. Noir
+is about 1.6x Waffle's height. No text.
+
+### K2d (edit of K2, v2 redo)
+
+Same medium shot as K2, the same warm wooden kitchen as the wide
+keyframe K1: medium-brown wooden cabinets and shelves, tiled backsplash,
+window at the back, oven on the left, fridge on the right. NOT the pale
+white kitchen. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting. A
+chubby fawn pug on four legs glances at the black cat sheepishly from
+the counter, tongue out, bright red collar. The black cat standing
+upright like a human, facing the camera, tail swaying left. Noir is
+about 1.6x Waffle's height. No text.
+
+### K5c (edit of K5, v2 redo)
+
+Same shot as K5, the same warm wooden kitchen as the wide keyframe K1:
+medium-brown wooden cabinets and shelves, tiled backsplash, window at
+the back, oven on the left, fridge on the right. NOT the pale white
+kitchen. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting. A
+black cat standing upright like a human, medium build (slim but not
+skinny), half-closed lazy yellow-green eyes, small smug smile, small
+white patch on his chest, long curly tail, smug, arms crossed. A chubby
+fawn pug on four legs beside him, holding a shallow tray in his mouth,
+all four paws on the floor. Noir is about 1.6x Waffle's height. No text.
+
+### K5e (edit of K5, v2 redo)
+
+Same shot as K5, the same warm wooden kitchen as the wide keyframe K1:
+medium-brown wooden cabinets and shelves, tiled backsplash, window at
+the back, oven on the left, fridge on the right. NOT the pale white
+kitchen. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting. A
+black cat standing upright like a human, medium build (slim but not
+skinny), half-closed lazy yellow-green eyes, small smug smile, small
+white patch on his chest, long curly tail, holding up a shallow tray of
+rice spread thin. A chubby fawn pug on four legs beside him. Noir is
+about 1.6x Waffle's height. No text.
