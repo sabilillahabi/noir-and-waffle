@@ -7,7 +7,7 @@ Is It Safe to Swallow Gum? (26 characters)
 ## Description
 
 Waffle gulps a wad of gum on a park bench. Noir explains why one piece
-usually passes straight through, why the seven-year story is a myth,
+usually passes through, why the seven-year story is a myth,
 and what to do instead.
 
 ## Sources
@@ -68,7 +68,13 @@ What should Waffle chew next? Tell us in the comments.
 
 ## Threads post
 
-[Placeholder: Claude writes this.]
+Waffle swallowed his gum.
+
+No, it does not stay in there for seven years. Your gut just pushes it through. But a lot at once can clump up and block it.
+
+Keep it from little kids. And sugar-free gum can hide xylitol, which can poison a real dog.
+
+Wrapper for the next piece. Boring. Safe.
 
 ## v1 notes (prep, 2026-11-27)
 
@@ -93,6 +99,59 @@ What should Waffle chew next? Tell us in the comments.
   keyframe; Short 06's own K1 is the location reference). SFX words
   on-image: GULP only (shots 1 and 4).
 - Upload: Sun 6 Dec 2026 00:00 WIB.
+
+## v2 notes (fix pass, 2026-11-28)
+
+- Script trimmed 98 to 89 words (line 2 "straight", line 3 "in there"
+  + "just", line 4 "whole", line 5 "up" + "it", line 6 "first", line 7
+  "real" — filler only, no sourced fact and no punchline cut; every
+  trimmed line is a clean subset of the v1 wording). Pace 161.0 wpm
+  REAL on explanation lines 2-7 (63 words / 23.47 s); punchline
+  excluded. Duration follows the new narration: 38.0 s (114 slots),
+  speech 33.34 s, narration ends 36.54 s, tail 1.46 s.
+- Narration rebuilt from the raw recordings: lines 02-08 re-cut at
+  Whisper word boundaries (0.01 s pads, atrim in the filter chain,
+  never silenceremove); lineH + lineF reused from v1; line09 reused
+  from Short 01 v4 (identical line). 0 re-recorded, 0 TTS 429s.
+  atempo: line02 1.15x (clamped), line03 1.107x, line04 0.947x,
+  line05 0.933x, line06 0.949x, line07 1.15x (clamped), line08 1.0x
+  (punchline, never lifted, never gap-compressed; pauses 0.56 s
+  before "Boring." and 0.38 s between "Boring." and "Safe." from the
+  raw read). All rebuilt lines in the healthy -18 to -25 dB mean band
+  (line03 -25.1 dB after the same +1 dB flat gain as v1). Whisper
+  hallucinated the dropped words in the 0.15 s splice silences
+  ("for"/"whole"/"up"/"first"/"real") — RMS in those gaps is -26 to
+  -45 dB (pad tails only, no speech), so the words are NOT in the
+  audio; same class as the v1 "Just" hallucination. Whisper word
+  timings match the computed word-times within ~0.05 s on every line.
+- SFX re-timed to the v2 timeline: gulp 1.0 s (unchanged) + 13.0 s
+  (was 14.0 s; lands on line03's "pushes it through", 12.41-13.24 s,
+  on Shot 4's K10 reuse); pop 24.6 s (was 26.5 s; lands on line06's
+  "swallow", 24.41-24.83 s, on the K5f top-down shot); boing 36.2 s
+  (was 38.2 s; lands on line09's "again" at 36.16 s).
+- Drawings: same 30, same order, same shot-to-line mapping; schedule
+  re-allocated to 114 slots (shot 1: 6, 2: 20, 3: 9, 4: 14, 5: 31,
+  6: 13, 7: 12, 8: 9). Longest same-framing run 13 slots (4.33 s,
+  slots 47-59); longest hold K1d 6 slots (2.0 s). K5c/K5e/K5g are
+  Batch C redos (flow-prompts.md): both characters ON the bench as in
+  K5/K5b, hub-and-spoke edits of K5, same poses — the v1 frames must
+  be replaced before assembly.
+- Caption fix: "once can clump" (17.61-19.01 s) needs NO lift in v2 —
+  the re-time moved it onto the on-bench K5b (slots 53-56), where the
+  default MarginV 420 sits over the bench seat, clear of both faces
+  (verified at full size); the v1 PARTIAL came from the ground-level
+  K5c framing, which the Batch C redo removes. "And xylitol can"
+  (28.68-29.92 s, K9 + K6d) is lifted to the TOP of the frame
+  (MarginV 1500, CAPTION_LIFT in assemble-stopmotion.py): the K9
+  close-up fills the whole frame, and a full-size simulation showed
+  MarginV 720 puts the text over Waffle's mouth and nose (worse than
+  the default) while MarginV 420 grazes the chin/collar — only the
+  top (over trees/starburst) is clear of the face. Verify both at QA
+  at full size.
+- Threads post pasted verbatim from Bil's fix-pass order (2026-11-28).
+- No music bed: audio/music/ has no Bil-committed track. Missing
+  mood: a playful, upbeat bed.
+- Upload: Sun 6 Dec 2026 00:00 WIB (upload the v2).
 
 ## v1 FINAL (2026-11-28 ~11:10 WIB)
 

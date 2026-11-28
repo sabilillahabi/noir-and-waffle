@@ -1,59 +1,59 @@
 {
-  "words": 98,
-  "lines": [
-    {
-      "id": "lineH",
-      "start": 0.5,
-      "dur": 1.757
-    },
-    {
-      "id": "lineF",
-      "start": 2.557,
-      "dur": 3.062
-    },
-    {
-      "id": "line02",
-      "start": 5.919,
-      "dur": 3.285
-    },
-    {
-      "id": "line03",
-      "start": 9.504,
-      "dur": 5.083
-    },
-    {
-      "id": "line04",
-      "start": 14.887,
-      "dur": 3.667
-    },
-    {
-      "id": "line05",
-      "start": 18.854,
-      "dur": 5.432
-    },
-    {
-      "id": "line06",
-      "start": 24.586,
-      "dur": 3.989
-    },
-    {
-      "id": "line07",
-      "start": 28.875,
-      "dur": 4.479
-    },
-    {
-      "id": "line08",
-      "start": 33.654,
-      "dur": 2.794
-    },
-    {
-      "id": "line09",
-      "start": 36.748,
-      "dur": 1.806
-    }
-  ],
-  "speech_total_s": 35.354,
-  "pace_wpm": 166.3,
-  "narration_ends_s": 38.554,
-  "note": "REAL timeline, all 10 lines recorded 2026-11-27 (lineH ~05:40 WIB, lineF ~11:05 WIB, line04 + line07 ~13:10 WIB, line02/03/05/06/08 ~17:00-17:01 WIB after the TTS quota recovered \u2014 no 429s in this run). Line09 is Short 01's recording reused (identical line). line02 raw 147.5 wpm atempo 1.118x, 3.285 s, mean -22.2 dB. line03 raw 175.4 wpm atempo 0.941x +1 dB gain (was -25.6 dB), 5.083 s, mean -24.6 dB. line05 raw 207.3 wpm atempo 0.85x CLAMPED, 5.432 s, mean -21.0 dB. line06 raw 176.0 wpm atempo 0.938x, 3.989 s, mean -23.4 dB. line08 raw 131.3 wpm atempo 1.15x CLAMPED, 2.794 s, mean -19.7 dB. Whisper corrections: line05 dropped hallucinated 'and' in the <short pause> (RMS -60..-80 dB silence there); line06 dropped hallucinated 'Just' (60 ms split of 'keep' onset); line08 'Rapper' corrected to 'Wrapper' (0-80 ms spectrum shows the /w/ glide). Boing moved to 38.2 s = line09 'again' start (36.748 + 1.42). lineH mean -12.6 dB HOT \u2014 watch at assembly."
+ "words": 89,
+ "lines": [
+  {
+   "id": "lineH",
+   "start": 0.5,
+   "dur": 1.757
+  },
+  {
+   "id": "lineF",
+   "start": 2.557,
+   "dur": 3.062
+  },
+  {
+   "id": "line02",
+   "start": 5.919,
+   "dur": 3.033
+  },
+  {
+   "id": "line03",
+   "start": 9.252,
+   "dur": 4.01
+  },
+  {
+   "id": "line04",
+   "start": 13.562,
+   "dur": 3.262
+  },
+  {
+   "id": "line05",
+   "start": 17.124,
+   "dur": 5.074
+  },
+  {
+   "id": "line06",
+   "start": 22.498,
+   "dur": 3.626
+  },
+  {
+   "id": "line07",
+   "start": 26.424,
+   "dur": 4.466
+  },
+  {
+   "id": "line08",
+   "start": 31.19,
+   "dur": 3.245
+  },
+  {
+   "id": "line09",
+   "start": 34.735,
+   "dur": 1.806
+  }
+ ],
+ "speech_total_s": 33.341,
+ "pace_wpm": 161.0,
+ "narration_ends_s": 36.541,
+ "note": "REAL timeline v2 (fix pass, 2026-11-28). 7 lines re-cut from the raw recordings (line02-08, Whisper-verified word for word, no re-recording, no TTS 429s); lineH + lineF reused from v1 (unchanged); line09 reused from Short 01 v4 (identical line). atempo never above 1.15x (line02 + line07 clamped at 1.15x); line08 at 1.0x, never gap-compressed, pauses 0.56 s before 'Boring.' and 0.38 s between 'Boring.' and 'Safe.' (from the raw read). Gap compression only on long explanation lines. Pace 161.0 wpm measured on explanation lines 2-7 (63 words / 23.47 s); punchline excluded. Whisper hallucinated the dropped words in the 0.15 s splice silences ('for'/'whole'/'up'/'first'/'real') \u2014 RMS in those gaps is -26 to -45 dB (pad tails only, no speech), so the words are NOT in the audio; same class as the v1 'Just' hallucination. line03 got the same +1 dB flat gain as v1 (splice mean -26.1 dB -> -25.1 dB). Video 38.0 s (114 slots), tail 1.46 s."
 }

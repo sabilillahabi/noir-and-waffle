@@ -271,3 +271,58 @@ sight.
 
 Same wide park as K1. The black cat to the camera, sighing, eyes rolled
 up, deadpan. The chubby fawn pug behind him on the bench.
+
+## Batch C — v2 staging redos (2026-11-28)
+
+Why: K5c, K5e, K5g drifted off the bench. In K5c/K5e both characters
+stand on the GROUND in front of the bench, and in K5g Noir stands on
+the ground while Waffle is on the bench — vs K5/K5b where both stand
+ON the bench. Visible staging jumps at slots 61, 73, 81. Per Bil's
+fix-pass point D, redo all three as hub-and-spoke edits of Short 06's
+own shot-5 keyframe K5, same poses, but BOTH characters ON the bench
+(Waffle can sit, Noir can stand on the bench or beside it — here: both
+on the bench). Attach 5 chips to every generation: Short 06 K1 + noir_turnaround + waffle_turnaround + pose_sheet + noir_expressions.
+Model: Nano Banana 2.1, 9:16, 1 output. Waffle NEVER stands or walks
+upright: always on four legs. No readable text anywhere.
+
+### K5c (edit of K5, v2 redo)
+
+Same shot as K5, the same sunny park and wooden bench as the wide
+keyframe K1: green trees, a path, a litter bin beside the bench, bright
+daylight. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting. A
+black cat standing upright like a human, medium build (slim but not
+skinny), half-closed lazy yellow-green eyes, small smug smile, small
+white patch on his chest, long curly tail, smug, arms crossed,
+STANDING ON THE BENCH, not on the ground in front of it. A chubby fawn
+pug on four legs beside him ON THE BENCH, paws still. Noir is about
+1.6x Waffle's height. No text.
+
+### K5e (edit of K5, v2 redo)
+
+Same shot as K5, the same sunny park and wooden bench as the wide
+keyframe K1: green trees, a path, a litter bin beside the bench, bright
+daylight. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting. A
+black cat standing upright like a human, medium build (slim but not
+skinny), half-closed lazy yellow-green eyes, small smug smile, small
+white patch on his chest, long curly tail, pointing at the litter bin
+beside the bench, STANDING ON THE BENCH, not on the ground in front of
+it. A chubby fawn pug on four legs beside him ON THE BENCH, listening.
+Noir is about 1.6x Waffle's height. No text.
+
+### K5g (edit of K5, v2 redo)
+
+Same shot as K5, the same sunny park and wooden bench as the wide
+keyframe K1: green trees, a path, a litter bin beside the bench, bright
+daylight. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting. A
+black cat standing upright like a human, medium build (slim but not
+skinny), half-closed lazy yellow-green eyes, small smug smile, small
+white patch on his chest, long curly tail, deadpan, small smug smile,
+STANDING ON THE BENCH, not on the ground in front of it. A chubby fawn
+pug sheepish beside him ON THE BENCH. Noir is about 1.6x Waffle's
+height. No text.

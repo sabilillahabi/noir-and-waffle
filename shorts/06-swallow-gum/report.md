@@ -47,3 +47,48 @@
 
 - Folder "NW Short 06 - Swallow Gum" — https://drive.google.com/drive/folders/1pkyluTUOn-gxxWAwxNn64RmMQlsNcVEn
 - MP4 + contact-sheet-stopmotion.jpg + metadata.md uploaded (verify byte-exact before sending the report).
+
+## v2 fix-pass PREP (2026-11-28)
+
+- Script trimmed 98 to 89 words (line 2 "straight", line 3 "in there"
+  + "just", line 4 "whole", line 5 "up" + "it", line 6 "first", line 7
+  "real"). No sourced fact, no punchline cut. Every trimmed line is a
+  clean subset of the v1 wording.
+- Narration rebuilt from the raw recordings: lines 02-08 re-cut at
+  Whisper word boundaries; lineH + lineF reused from v1; line09 reused
+  from Short 01 v4. 0 re-recorded, 0 TTS 429s. Pace 161.0 wpm real on
+  explanation lines 2-7 (63 words / 23.47 s). Line08 at 1.0x, never
+  gap-compressed, pauses 0.56 s before "Boring." and 0.38 s between
+  "Boring." and "Safe." (from the raw read). All rebuilt lines in the
+  -18 to -25 dB mean band (line03 -25.1 dB after +1 dB flat gain, same
+  as v1). Whisper hallucinated the dropped words in the splice
+  silences — RMS in those gaps is -26 to -45 dB, no speech there.
+- New duration 38.0 s (114 slots), speech 33.34 s, narration ends
+  36.54 s, tail 1.46 s. Same 30 drawings, same order; schedule
+  re-allocated (longest same-framing run 13 slots = 4.33 s).
+- SFX re-timed: gulp 1.0 s + 13.0 s, pop 24.6 s (line06 "swallow"),
+  boing 36.2 s (line09 "again" at 36.16 s).
+- Batch C redraw prompts in flow-prompts.md (K5c/K5e/K5g, edits of K5,
+  both characters ON the bench, same poses). Parent runs Flow.
+- Caption fix: "once can clump" needs NO lift in v2 (moved onto the
+  on-bench K5b, default position verified clear at full size).
+  "And xylitol can" lifted to the TOP (MarginV 1500, CAPTION_LIFT):
+  the K9 close-up fills the frame; 720 covers the mouth, 420 grazes
+  the chin — only the top is clear. Verify both at QA at full size.
+- Threads post pasted verbatim from Bil's order. Metadata.md has the
+  v2 notes. Assembly + QA + Drive v2 + commit + report: parent's job.
+
+---
+
+## v2 (fix pass, 2026-11-28)
+
+- Script: 89 words (98 -> 89, -9). Cuts: line 2 "straight"; line 3 "in there" + "just"; line 4 "whole"; line 5 "up" + "it"; line 6 "first"; line 7 "real". Filler only, no sourced fact, no punchline. Every trimmed line is a clean subset of the v1 wording.
+- Narration: 7 re-cut from raw (02, 03, 04, 05, 06, 07, 08), 0 re-recorded, 0 missing, 0 TTS 429s. LineH + lineF reused from v1; line09 reused from Short 01 v4. All rebuilt lines Whisper-verified word-for-word; Whisper word timings match computed word-times within ~0.05 s. Whisper hallucinated the dropped words in the 0.15 s splice silences ("for"/"whole"/"up"/"first"/"real") — proven absent: RMS in those gaps is -26 to -45 dB (10 ms pad tails only, no speech). Same class as the v1 "Just" hallucination (re-confirmed: the 0.00-0.04 s "Just" region is -52/-61 dB, near-silence). Line08 rebuilt from raw at 1.0x, never gap-compressed: 3.25 s, pauses 0.58 s before "Boring.", 0.40 s between "Boring." and "Safe." (same family as Short 04 v2's 0.60/0.42, which passed QA). All rebuilt lines in the healthy -18 to -25 dB band. LineH still -12.6 dB hot (a shout, as v1). Line03 kept its +1 dB flat gain (same as v1).
+- Pace: 161.0 wpm real on explanation lines 2-7 (63 words / 23.47 s). Duration 38.0 s (114 slots), speech 33.34 s, narration ends 36.54 s, tail 1.46 s.
+- Drawings: same 30, same order. Batch C redos (Flow, 2026-11-28 16:39-16:55 WIB, Environment 1, 0 blocks): K5c, K5e, K5g all regenerated as hub-and-spoke edits of Short 06's own K5, same poses, BOTH characters ON the bench, verified by me by SHA256 (all 3 differ from v1) + side-by-side viewing. K5c took 2 attempts (attempt 1 had Noir on the ground, discarded, not downloaded). v1 ground-level files backed up in frames-sm/v1-ground-level/.
+- SFX re-timed: gulp 1.0 s + 13.0 s (was 14.0 s; lands on line03's "pushes it through", 12.41-13.24 s, on Shot 4's K10 reuse), pop 24.6 s (was 26.5 s; lands on line06's "swallow", 24.41-24.83 s, on K5f), boing 36.2 s (was 38.2 s; lands on line09's "again" at 36.16 s).
+- Caption fix (evidence-based, two different answers): "once can clump" (17.61-19.01 s) needs NO lift — the re-time moved it off the ground-level v1 K5c onto the on-bench K5b (slots 53-56), where the default MarginV 420 sits over the bench seat, below both characters' paws, clear of both faces (verified at full size on K5b at 18.0 s and 18.8 s). "And xylitol can" (28.68-29.92 s, K9 + K6d) lifted to the TOP, MarginV 1500 (CAPTION_LIFT in assemble-stopmotion.py): full-size simulations showed MarginV 720 puts the text over Waffle's mouth and nose (worse than default), MarginV 420 grazes the chin/collar, and only the top (over trees/starburst) is clear of the face. Verified at full size at 29.0 s and 29.5 s — the caption sits at the top, clear of Waffle's face. The v1 PARTIAL is FIXED.
+- Assembly: exit 0 in ~100 s. Loudness correction: -13.90 LUFS, delta -0.10 dB (within the script's 0.1 LU convergence band). Final: 38.0 s, 1080x1920, 30 fps, H.264+AAC, 22,676,914 B (21.6 MB), -13.92 LUFS / TP -1.32 dBTP / LRA 5.40, 39 caption events.
+- QA: per-second RMS narration 0-36 s at -8.6 to -25.7 dB, 37 s silent loop tail; 36 s -8.6 dB = boing + "again", no clipping. QA frames viewed at 0.5/2.5/5.5/8.5/12.5/15.5/18.0/18.5/19.3/21.5/23.0/24.5/25.5/29.0/29.5/31.5/33.0/34.5/36.5 s: hook opens on Waffle swallowing + GULP + "Stop."; foreshadow at 2.56 s; the three new drawings confirmed IN the video (K5c at 19.3 s, K5e at 23.0 s, K5g at 25.5 s — all both characters ON the bench, no more jumps); the no-caption frames are real gaps verified against captions.ass (2.5 s = before lineF starts; 15.5 s = 0.77 s pause in line04 after "bin."; 33.0 s = 0.58 s punchline pause before "Boring."; 34.5 s = 0.30 s inter-line gap; 36.5 s = after the last caption ends). Only on-image text is the comic "GULP" (matches the SFX). QA.md FULL PASS, no PARTIAL.
+- Threads post pasted verbatim into metadata.md (starts "Waffle swallowed his gum.").
+- Drive: v2 MP4 + contact-sheet-v2.jpg uploaded to the folder; metadata.md updated in place.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Short #6 stop-motion assembly v1: 30 unique drawings -> 1080x1920 30fps, 41.0s.
+"""Short #6 stop-motion assembly v2 (fix pass): 30 unique drawings -> 1080x1920 30fps, 38.0s.
 
 Per STOPMOTION.md: 3 drawings per second (10 frames per slot), 1-2 px
 random shift per slot, 2 paper textures alternating per slot, holds and
@@ -18,22 +18,26 @@ iterating volume correction on the WAV, so the muxed file lands on -14.00.
 NO music bed (audio/music/ has no Bil track) - narration + synthesized
 SFX only.
 Audio: narration (atempo115, Varo) + synthesized SFX (gulp 1.0s +
-14.0s, pop 26.5s, boing 38.2s - lands on line09's "again" at 38.17 s
-in the real timeline). Captions 2-4 words at a time from Whisper word timings.
+13.0s, pop 24.6s, boing 36.2s - lands on line09's "again" at 36.16 s
+in the real v2 timeline). Captions 2-4 words at a time from Whisper word timings.
 Loudness -14 LUFS (two-pass loudnorm, verified on the muxed file).
-NOTE: narration is fully recorded (all 10 lines, Gemini TTS quota
-recovered 2026-11-27 ~17:00 WIB). Line 9 is Short 01's line 9
-("<sigh>...and he's doing it again.") reused (same line, same voice/style).
-Timeline: REAL (timeline.json rebuilt 2026-11-27 ~17:15 WIB from the
-recorded lines; pace 166.3 wpm, narration ends 38.55 s).
+V2 CHANGES (fix pass, 2026-11-28): script trimmed 98 to 89 words;
+narration rebuilt from the raw recordings (lines 02-08 re-cut, lineH +
+lineF + line09 reused); pace 161.0 wpm real; duration follows the new
+narration (38.0 s, 114 slots). K5c/K5e/K5g are Batch C redos (both
+characters ON the bench, hub-and-spoke edits of K5) - replace the v1
+frames before assembly. Caption lift: see CAPTION_LIFT in build_ass.
+Timeline: REAL v2 (timeline.json rebuilt 2026-11-28; pace 161.0 wpm,
+narration ends 36.54 s).
 LESSON (Short 04 line06): ffmpeg -ss/-to as OUTPUT options do NOT apply
 atempo - use atrim inside the filter chain.
 LESSON (Short 04/05 word-times): the file had MIXED formats (prep
 agent's {"words": [...]} vs bare lists) - normalize the whole file to
 {"lineId": {"words": [{"w","s","e"}]}} before assembly.
-The SFX timings: gulp 14.0s lands on Shot 4's K10 reuse at slots 41-43;
-pop 26.5s lands just inside line06 (24.59-28.58s real); boing
-38.2s lands on line09's "again" (36.75 + 1.42 = 38.17s).
+The SFX timings (v2): gulp 13.0s lands on Shot 4's K10 reuse at slots 38-40,
+during line03's "pushes it through" (12.41-13.24 s); pop 24.6s lands on
+line06's "swallow" (24.41-24.83 s) on the K5f top-down shot; boing
+36.2s lands on line09's "again" (34.73 + 1.42 = 36.16 s).
 """
 import json
 import random
@@ -58,33 +62,33 @@ ASS = OUTDIR / "captions.ass"
 W, H = 1080, 1920
 FPS = 30
 HOLD = 10  # frames per slot -> 3 drawings per second
-TOTAL_SLOTS = 123  # 41.0 s
+TOTAL_SLOTS = 114  # 38.0 s (v2: duration follows the new narration)
 
-# (drawing, first_slot, slot_count) - 123 slots. Same slot pattern as
-# Shorts 02-04 (hook 6 slots). Hook: K10/K10b (fork sparking, ZAP
+# (drawing, first_slot, slot_count) - 114 slots. Same slot pattern as
+# Shorts 02-04 (hook 6 slots). Hook: K10/K10b (gum gulping, GULP
 # starburst) slots 0-3, K9 (Waffle startled) slots 4-5, then cut back to
-# the wide K1. Close-ups: K8 (Noir face) slots 22-24, 64-67; K8b slots
-# 68-72; K8c slots 106-109; K9 slots 4-5, 47-49, 92-95; K10/K10b slots
-# 0-3, 41-46.
+# the wide K1. Close-ups: K8 (Noir face) slots 22-23, 60-63; K8b slots
+# 64-67; K8c slots 99-101; K9 slots 4-5, 44-46, 86-88; K10/K10b slots
+# 0-3, 38-43.
 SCHEDULE = [
     ("K10", 0, 2), ("K10b", 2, 2), ("K9", 4, 2),
     ("K1", 6, 3), ("K1b", 9, 3), ("K1c", 12, 4),
-    ("K2", 16, 3), ("K2b", 19, 3), ("K8", 22, 3), ("K2d", 25, 3),
-    ("K3", 28, 3), ("K3b", 31, 3), ("K3c", 34, 4),
-    ("K4", 38, 3), ("K10", 41, 3), ("K10b", 44, 3), ("K9", 47, 3), ("K4e", 50, 3),
-    ("K5", 53, 4), ("K5b", 57, 4), ("K5c", 61, 3), ("K8", 64, 4), ("K8b", 68, 5),
-    ("K5e", 73, 5), ("K5f", 78, 3), ("K5g", 81, 5),
-    ("K6", 86, 3), ("K6b", 89, 3), ("K9", 92, 4), ("K6d", 96, 4),
-    ("K7", 100, 3), ("K7b", 103, 3), ("K8c", 106, 4), ("K7d", 110, 3),
-    ("K1", 113, 4), ("K1d", 117, 6),
+    ("K2", 16, 3), ("K2b", 19, 3), ("K8", 22, 2), ("K2d", 24, 2),
+    ("K3", 26, 3), ("K3b", 29, 3), ("K3c", 32, 3),
+    ("K4", 35, 3), ("K10", 38, 3), ("K10b", 41, 3), ("K9", 44, 3), ("K4e", 47, 2),
+    ("K5", 49, 4), ("K5b", 53, 4), ("K5c", 57, 3), ("K8", 60, 4), ("K8b", 64, 4),
+    ("K5e", 68, 4), ("K5f", 72, 3), ("K5g", 75, 5),
+    ("K6", 80, 3), ("K6b", 83, 3), ("K9", 86, 3), ("K6d", 89, 4),
+    ("K7", 93, 3), ("K7b", 96, 3), ("K8c", 99, 3), ("K7d", 102, 3),
+    ("K1", 105, 3), ("K1d", 108, 6),
 ]
 # SFX: (file, time_s, gain_db). -12 dB, not -6: at -6 dB an SFX landing
 # on top of a narration peak clips the sum at 0 dBFS.
 SFX = [
     (AUDIO / "sfx" / "sfx_gulp_synth.wav", 1.0, -12),
-    (AUDIO / "sfx" / "sfx_gulp_synth.wav", 14.0, -12),
-    (AUDIO / "sfx" / "sfx_pop_synth.wav", 26.5, -12),
-    (AUDIO / "sfx" / "sfx_boing_synth.wav", 38.2, -12),
+    (AUDIO / "sfx" / "sfx_gulp_synth.wav", 13.0, -12),
+    (AUDIO / "sfx" / "sfx_pop_synth.wav", 24.6, -12),
+    (AUDIO / "sfx" / "sfx_boing_synth.wav", 36.2, -12),
 ]
 
 random.seed(7)
@@ -103,6 +107,35 @@ def ass_time(t):
     m = int((t % 3600) // 60)
     s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
+
+
+# CAPTION_LIFT: per-event MarginV override, keyed by exact caption text.
+# Written into the Dialogue line's MarginV field (0 = the style default
+# 420). Same mechanism as Short 03 v2.
+#
+# "And xylitol can" (28.68-29.92 s, slots 86-90: K9 close-up + K6d):
+# the v1 PARTIAL (0.84 s chin brush on K9). A lift to 720 does NOT fix
+# it on this drawing: the K9 close-up fills the whole frame, and a
+# full-size simulation showed MarginV 720 puts the text over Waffle's
+# mouth and nose (worse than the default), while MarginV 420 grazes the
+# bottom edge of his chin fur / sits on the red collar. The only
+# position clear of the face is the TOP of the frame (MarginV 1500:
+# text y324-410, over the trees and the starburst tips, verified at
+# full size). The opening question already uses the top, and this event
+# runs 28.68-29.92 s, far from the question (0-4 s), so there is no
+# collision. Verify at QA at full size.
+#
+# "once can clump" (17.61-19.01 s) needs NO lift in v2: the re-time
+# moved it off the ground-level v1 K5c onto the on-bench K5b (slots
+# 53-56, + 0.06 s of K5 tail and 0.01 s of the new K5c), where the
+# default MarginV 420 sits over the bench seat, below both characters'
+# paws and clear of both faces (verified at full size on K5b). The v1
+# PARTIAL was caused by the ground-level framing, which the Batch C
+# redo (K5c on the bench) removes. The parent re-checks this at QA
+# once the new K5c exists.
+CAPTION_LIFT = {
+    "And xylitol can": 1500,
+}
 
 
 def build_ass():
@@ -140,7 +173,8 @@ def build_ass():
         f.write("[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
         f.write("Dialogue: 0,0:00:00.00,0:00:04.00,Q,,0,0,0,,Is It Safe to Swallow\\NGum?\n")
         for s, e, text in events:
-            f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{text}\n")
+            mv = CAPTION_LIFT.get(text, 0)  # 0 = style default MarginV 420
+            f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,{mv},,{text}\n")
     print(f"wrote {ASS} ({len(events)} caption events)")
 
 
@@ -160,7 +194,7 @@ def render_video():
         "-vf", f"subtitles={ASS}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", str(FPS),
-        "-t", "41.0",
+        "-t", "38.0",
         str(VIDEO_ONLY),
     ]
     proc = subprocess.Popen(ff, stdin=subprocess.PIPE)
@@ -194,8 +228,8 @@ def build_audio():
     # (sidechain + amix) silently dropped lines 2-10, and sidechaincompress
     # crushed the bed to near silence. SFX at -12 dB. NO music bed:
     # Playful Puppy Beats is blocklisted in AUDIO.md and audio/music/ has
-    # no Bil-committed track. apad pads the mix to exactly 41.0 s
-    # (narration alone ends 38.55 s, real timeline).
+    # no Bil-committed track. apad pads the mix to exactly 38.0 s
+    # (narration alone ends 36.54 s, real timeline v2).
     timeline = json.loads((NARR / "timeline.json").read_text())
     inputs = []
     filters = []
@@ -214,7 +248,7 @@ def build_audio():
         labels.append(f"[s{j}]")
     filters.append("".join(labels) +
                    f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0,"
-                   f"apad=whole_dur=41.0[out]")
+                   f"apad=whole_dur=38.0[out]")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs +
                        ["-filter_complex", ";".join(filters), "-map", "[out]",
                         "-ac", "2", "-ar", "48000", str(MIXED)])
@@ -284,7 +318,7 @@ def loudnorm_and_mux():
           "-i", str(VIDEO_ONLY), "-i", str(norm_path),
           "-map", "0:v", "-map", "1:a",
           "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-          "-t", "41.0", str(FINAL)]
+          "-t", "38.0", str(FINAL)]
     r = subprocess.run(ff)
     if r.returncode != 0:
         print("mux failed", file=sys.stderr)
