@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Short #2 stop-motion assembly v1: 30 unique drawings -> 1080x1920 30fps, 41.0s.
+"""Short #2 stop-motion assembly v2 (2026-11-28 fix pass A0+A): 30 unique drawings -> 1080x1920 30fps, 40.0s (120 slots).
+v2 changes: script trimmed 97 -> 90 words (F -3, line 3 -2, line 4 -2);
+narration re-cut from v1 raw recordings at a natural pace (atempo <=1.15x,
+no gap compression anywhere; line08 punchline 1.0x with its real pauses
+kept); explanation-lines pace 164.7 wpm; SFX re-timed (pop 25.3 s on K5f,
+boing 38.1 s on line09 "again"); slot schedule rebuilt for the new timeline
+(same drawing order, same shot->line mapping as v1).
 
 Per STOPMOTION.md: 3 drawings per second (10 frames per slot), 1-2 px
 random shift per slot, 2 paper textures alternating per slot, holds and
@@ -17,11 +23,11 @@ an iterating volume correction on the WAV, so the muxed file lands on
 -14.00.
 NO music bed (audio/music/ has no Bil track) — narration + synthesized
 SFX only.
-Audio: narration (atempo115, Varo 1.15x except lineH at 1.0x, line03 at
-0.85x, line08 gap-compressed + 1.15x, line09 reused from Short 01 v4) +
-synthesized SFX (sizzle 1.0s, pop 26.5s, boing 37.4s). Captions 2-4 words
-at a time from Whisper word timings. Loudness -14 LUFS (two-pass
-loudnorm, verified on the muxed file).
+Audio: narration (atempo115, Varo; atempo H 1.0x, F 1.15x, 02 1.07x,
+03 0.81x, 04 0.91x, 05 1.15x, 06 1.06x, 07 1.15x, 08 1.0x punchline,
+09 reused from Short 01 v4) + synthesized SFX (sizzle 1.0s, pop 25.3s,
+boing 38.1s). Captions 2-4 words at a time from Whisper word timings.
+Loudness -14 LUFS (two-pass loudnorm, verified on the muxed file).
 """
 import json
 import random
@@ -46,32 +52,35 @@ ASS = OUTDIR / "captions.ass"
 W, H = 1080, 1920
 FPS = 30
 HOLD = 10  # frames per slot -> 3 drawings per second
-TOTAL_SLOTS = 123  # 41.0 s
+TOTAL_SLOTS = 120  # 40.0 s
 
-# (drawing, first_slot, slot_count) — v4 schedule, 123 slots.
-# Hook (new): K10/K10b (tub warp) slots 0-3, K9 (Waffle shocked) slots
-# 4-5, then cut back to the wide K1. Close-ups: K8 (Noir face) slots
-# 22-24, 64-67; K8b slots 68-72; K8c slots 106-109; K9 slots 4-5, 47-49,
-# 92-95; K10/K10b slots 0-3, 41-46. Superseded (files kept, not used):
-# K2c, K4b, K4c, K4d, K5d, K6c, K7c.
+# (drawing, first_slot, slot_count) — v2 schedule, 120 slots.
+# Hook (new): K10/K10b (phone glowing hot under the pillow) slots 0-5,
+# K9 (Waffle waking startled) slots 6-7, then cut back to the wide K1.
+# Close-ups: K8 (Noir face) slots 18-19, 61-64; K8b slots 65-69; K8c
+# slots 103-106; K9 slots 6-7, 44-46, 89-91; K10/K10b slots 0-5, 38-43.
+# v2: shot order and shot->line mapping unchanged from v1; holds
+# re-allocated to the new line windows (line08 punchline is 4.17 s now,
+# so shot 7 gets 14 slots; shot 2 shrinks to 14 slots for lineF 3.61 s).
+# Superseded (files kept, not used): K2c, K4b, K4c, K4d, K5d, K6c, K7c.
 SCHEDULE = [
-    ("K10", 0, 2), ("K10b", 2, 2), ("K9", 4, 2),
-    ("K1", 6, 3), ("K1b", 9, 3), ("K1c", 12, 4),
-    ("K2", 16, 3), ("K2b", 19, 3), ("K8", 22, 3), ("K2d", 25, 3),
-    ("K3", 28, 3), ("K3b", 31, 3), ("K3c", 34, 4),
-    ("K4", 38, 3), ("K10", 41, 3), ("K10b", 44, 3), ("K9", 47, 3), ("K4e", 50, 3),
-    ("K5", 53, 4), ("K5b", 57, 4), ("K5c", 61, 3), ("K8", 64, 4), ("K8b", 68, 5),
-    ("K5e", 73, 5), ("K5f", 78, 3), ("K5g", 81, 5),
-    ("K6", 86, 3), ("K6b", 89, 3), ("K9", 92, 4), ("K6d", 96, 4),
-    ("K7", 100, 3), ("K7b", 103, 3), ("K8c", 106, 4), ("K7d", 110, 3),
-    ("K1", 113, 4), ("K1d", 117, 6),
+    ("K10", 0, 3), ("K10b", 3, 3), ("K9", 6, 2),
+    ("K1", 8, 2), ("K1b", 10, 2), ("K1c", 12, 2),
+    ("K2", 14, 2), ("K2b", 16, 2), ("K8", 18, 2), ("K2d", 20, 2),
+    ("K3", 22, 4), ("K3b", 26, 4), ("K3c", 30, 5),
+    ("K4", 35, 3), ("K10", 38, 3), ("K10b", 41, 3), ("K9", 44, 3), ("K4e", 47, 3),
+    ("K5", 50, 4), ("K5b", 54, 4), ("K5c", 58, 3), ("K8", 61, 4), ("K8b", 65, 5),
+    ("K5e", 70, 5), ("K5f", 75, 3), ("K5g", 78, 5),
+    ("K6", 83, 3), ("K6b", 86, 3), ("K9", 89, 3), ("K6d", 92, 4),
+    ("K7", 96, 3), ("K7b", 99, 4), ("K8c", 103, 4), ("K7d", 107, 3),
+    ("K1", 110, 4), ("K1d", 114, 6),
 ]
 # SFX: (file, time_s, gain_db). -12 dB, not -6: at -6 dB the beep lands on
 # top of L3's last word ("lunch.", peak -2.5 dB) and the sum clips at 0 dBFS.
 SFX = [
     (AUDIO / "sfx" / "sfx_sizzle_synth.wav", 1.0, -12),
-    (AUDIO / "sfx" / "sfx_pop_synth.wav", 26.5, -12),
-    (AUDIO / "sfx" / "sfx_boing_synth.wav", 37.4, -12),
+    (AUDIO / "sfx" / "sfx_pop_synth.wav", 25.3, -12),
+    (AUDIO / "sfx" / "sfx_boing_synth.wav", 38.1, -12),
 ]
 
 random.seed(7)
@@ -147,7 +156,7 @@ def render_video():
         "-vf", f"subtitles={ASS}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", str(FPS),
-        "-t", "41.0",
+        "-t", "40.0",
         str(VIDEO_ONLY),
     ]
     proc = subprocess.Popen(ff, stdin=subprocess.PIPE)
@@ -182,8 +191,8 @@ def build_audio():
     # crushed the bed to near silence. SFX at -12 dB: at -6 dB the beep
     # clipped against L3's last word ("lunch."). NO music bed in v2:
     # Playful Puppy Beats is blocklisted in AUDIO.md and audio/music/ has
-    # no Bil-committed track. apad pads the mix to exactly 41.0 s
-    # (narration alone ends 38.97 s).
+    # no Bil-committed track. apad pads the mix to exactly 40.0 s
+    # (narration alone ends 38.48 s).
     timeline = json.loads((NARR / "timeline.json").read_text())
     inputs = []
     filters = []
@@ -202,7 +211,7 @@ def build_audio():
         labels.append(f"[s{j}]")
     filters.append("".join(labels) +
                    f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0,"
-                   f"apad=whole_dur=41.0[out]")
+                   f"apad=whole_dur=40.0[out]")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs +
                        ["-filter_complex", ";".join(filters), "-map", "[out]",
                         "-ac", "2", "-ar", "48000", str(MIXED)])
@@ -273,7 +282,7 @@ def loudnorm_and_mux():
           "-i", str(VIDEO_ONLY), "-i", str(norm_path),
           "-map", "0:v", "-map", "1:a",
           "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-          "-t", "41.0", str(FINAL)]
+          "-t", "40.0", str(FINAL)]
     r = subprocess.run(ff)
     if r.returncode != 0:
         print("mux failed", file=sys.stderr)

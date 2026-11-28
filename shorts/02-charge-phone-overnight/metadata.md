@@ -34,7 +34,13 @@ What charging habit should Waffle test next? Tell us in the comments.
 
 ## Threads post
 
-[Placeholder: Claude writes this.]
+Waffle charges his phone under his pillow every night.
+
+Apple says leaving an iPhone on the charger overnight is fine. The pillow is the problem. It traps heat, and the US Fire Administration says charging on soft surfaces raises fire risk.
+
+Hard surface. Original or certified charger. Toss frayed cables.
+
+Where does your phone sleep?
 
 ## v1 notes (2026-11-26)
 
@@ -49,3 +55,44 @@ What charging habit should Waffle test next? Tell us in the comments.
   without the unit in the narration (source is 95°F, cited here);
   last ~2 s silent (loop shot); no music bed (SFX only).
 - Upload: Tue 2 Dec 2026 00:00 WIB.
+
+## v2 notes (2026-11-28, fix pass A0+A — PREP only, assembly + QA not yet run)
+
+- New: 40.0 s (120 slots), 1080x1920, 30 fps. Narration 90 words,
+  pace 164.7 wpm real (explanation lines 2-7: 64 words / 23.32 s;
+  punchline excluded per VOICE.md). Speech 35.28 s, narration ends
+  38.48 s, tail 1.52 s.
+- Cuts (97 -> 90 words, -7; no sourced fact, no punchline cut):
+  line F -3 ("in this bedroom"); line 3 -2 ("up", "that");
+  line 4 -2 ("A nightstand,") — kept "Not the bed." as the USFA-rule
+  contrast. Lines H, 2, 5, 6, 7, 8, 9 unchanged.
+- Narration: 0 re-recordings, 0 TTS calls (no 429s). Lines H, F, 2-8
+  re-cut from the v1 raw recordings at Whisper word boundaries
+  (RMS-refined splice points, silence inserted at phrase breaks);
+  line09 reused byte-identical from Short 01 v4. All 9 rebuilt lines
+  Whisper-verified word-for-word.
+- Per-line durations / atempo: H 2.37 s / 1.0x; F 3.61 s / 1.15x;
+  02 4.43 s / 1.07x; 03 4.82 s / 0.81x; 04 2.83 s / 0.91x;
+  05 4.42 s / 1.15x (capped); 06 3.35 s / 1.06x; 07 3.47 s / 1.15x
+  (capped); 08 4.17 s / 1.0x; 09 1.81 s / reused. No gap compression
+  anywhere (v1's line08 gap compression removed).
+- Line08 punchline ("Nightstand. Proper charger. Boring. Safe."):
+  4.17 s at 1.0x, never lifted, never gap-compressed. Real pauses
+  kept from the read: 0.48 s before "Boring.", 0.48 s between
+  "Boring." and "Safe." (targets ~0.3 s / ~0.5 s).
+- SFX (all synthesized, original; -12 dB): sizzle 1.0 s (unchanged,
+  hook); pop 25.3 s (was 26.5 s — lands mid-K5f, cable into bin);
+  boing 38.1 s (was 37.4 s — now lands on line09's "again" at
+  38.09 s; v1's 37.4 s was a Short 01 carryover that landed on
+  "and he's").
+- Drawings: no new drawings needed — no cut line had a drawing
+  depending on it. Same 30 drawings, same order, same shot->line
+  mapping as v1; holds re-allocated to the new line windows
+  (shot 1: 8 slots, shot 2: 14, shot 3: 13, shot 4: 15, shot 5: 33,
+  shot 6: 13, shot 7: 14, shot 8: 10). Longest hold K1d 6 slots
+  (2.0 s, loop tail).
+- Loudness: -14 LUFS two-pass loudnorm + iterating volume correction
+  (measure the muxed file; correction loop alternates filenames).
+  Target to verify at assembly: -14 LUFS, TP under -1.0 dBTP.
+- audio/music/ still empty: SFX only, missing playful/upbeat bed
+  (same as v1).

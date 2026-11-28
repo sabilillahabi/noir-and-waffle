@@ -1,62 +1,63 @@
 {
- "method": "trim leading/trailing silence (per-10ms RMS > -40 dB, 0.05 s margin) + atempo 1.15x; internal pauses kept. EXCEPTIONS: lineH 1.0x (sudden-alarm delivery already fast); line03 0.85x (1.15x ran 253 wpm, too fast); line08 gap-compressed (0.48 s inter-word gaps) + 1.15x (was 83 wpm); line09 reused from Short 01 v4 (identical line, same voice/style).",
- "gap_s": 0.4,
+ "method": "v2 (2026-11-28 fix pass A0+A): re-cut from v1 raw recordings (RMS-refined splice points, silence inserted at phrase breaks), atempo per line (never above 1.15x, no gap compression anywhere). lineH 1.0x (hook warning); lineF 1.15x; line02 1.07x; line03 0.81x; line04 0.91x; line05 1.15x (capped); line06 1.06x; line07 1.15x (capped); line08 1.0x (punchline, never lifted, never gap-compressed; raw pauses ~0.48 s before 'Boring.' and ~0.48 s between 'Boring.' and 'Safe.'); line09 reused from Short 01 v4 (identical line).",
+ "gap_s": 0.3,
  "lead_in_s": 0.5,
- "tail_s": 2.58,
+ "tail_s": 1.52,
  "lines": [
   {
    "id": "lineH",
    "start": 0.5,
-   "dur": 2.44
+   "dur": 2.37
   },
   {
    "id": "lineF",
-   "start": 3.34,
-   "dur": 4.13
+   "start": 3.17,
+   "dur": 3.61
   },
   {
    "id": "line02",
-   "start": 7.87,
-   "dur": 4.06
+   "start": 7.08,
+   "dur": 4.43
   },
   {
    "id": "line03",
-   "start": 12.33,
-   "dur": 5.11
+   "start": 11.81,
+   "dur": 4.82
   },
   {
    "id": "line04",
-   "start": 17.84,
-   "dur": 3.25
+   "start": 16.93,
+   "dur": 2.83
   },
   {
    "id": "line05",
-   "start": 21.49,
+   "start": 20.06,
    "dur": 4.42
   },
   {
    "id": "line06",
-   "start": 26.31,
-   "dur": 3.09
+   "start": 24.78,
+   "dur": 3.35
   },
   {
    "id": "line07",
-   "start": 29.8,
-   "dur": 3.65
+   "start": 28.43,
+   "dur": 3.47
   },
   {
    "id": "line08",
-   "start": 33.85,
-   "dur": 2.36
+   "start": 32.2,
+   "dur": 4.17
   },
   {
    "id": "line09",
-   "start": 36.61,
+   "start": 36.67,
    "dur": 1.81
   }
  ],
- "speech_total_s": 34.32,
- "video_total_s": 41.0,
- "pace_wpm": 170,
- "words": 97
+ "speech_total_s": 35.28,
+ "video_total_s": 40.0,
+ "pace_wpm": 164.7,
+ "pace_note": "pace measured on explanation lines 2-7 (64 words / 23.32 s); punchline line08 excluded per VOICE.md.",
+ "words": 90
 }

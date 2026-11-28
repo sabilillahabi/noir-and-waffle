@@ -57,262 +57,227 @@
     "e": 0.52
    },
    {
-    "w": "one",
-    "s": 1.24,
+    "w": "One",
+    "s": 1.26,
     "e": 1.5
    },
    {
     "w": "charging",
     "s": 1.5,
-    "e": 1.9
+    "e": 1.96
    },
    {
     "w": "habit",
-    "s": 1.9,
-    "e": 2.3
-   },
-   {
-    "w": "in",
-    "s": 2.3,
-    "e": 2.42
-   },
-   {
-    "w": "this",
-    "s": 2.42,
-    "e": 2.56
-   },
-   {
-    "w": "bedroom",
-    "s": 2.56,
-    "e": 2.88
+    "s": 1.96,
+    "e": 2.26
    },
    {
     "w": "should",
-    "s": 2.88,
-    "e": 3.26
+    "s": 2.26,
+    "e": 2.84
    },
    {
     "w": "stop",
-    "s": 3.26,
-    "e": 3.6
+    "s": 2.84,
+    "e": 3.2
    },
    {
     "w": "tonight.",
-    "s": 3.6,
-    "e": 3.86
+    "s": 3.2,
+    "e": 3.46
    }
   ],
-  "text": "Stick around, one charging habit in this bedroom should stop tonight."
+  "text": "Stick around. One charging habit should stop tonight."
  },
  "line02": {
   "words": [
    {
     "w": "Short",
     "s": 0.0,
-    "e": 0.2
+    "e": 0.22
    },
    {
-    "w": "answer,",
-    "s": 0.2,
-    "e": 0.46
+    "w": "answer?",
+    "s": 0.22,
+    "e": 0.5
    },
    {
-    "w": "your",
-    "s": 1.04,
-    "e": 1.18
+    "w": "Your",
+    "s": 1.12,
+    "e": 1.26
    },
    {
     "w": "phone",
-    "s": 1.18,
-    "e": 1.46
+    "s": 1.26,
+    "e": 1.56
    },
    {
     "w": "manages",
-    "s": 1.46,
-    "e": 1.86
+    "s": 1.56,
+    "e": 2.0
    },
    {
     "w": "the",
-    "s": 1.86,
-    "e": 2.02
+    "s": 2.0,
+    "e": 2.16
    },
    {
     "w": "charge.",
-    "s": 2.02,
-    "e": 2.28
+    "s": 2.16,
+    "e": 2.44
    },
    {
     "w": "The",
-    "s": 2.92,
-    "e": 2.98
+    "s": 3.12,
+    "e": 3.2
    },
    {
     "w": "heat",
-    "s": 2.98,
-    "e": 3.24
+    "s": 3.2,
+    "e": 3.46
    },
    {
     "w": "is",
-    "s": 3.24,
-    "e": 3.6
+    "s": 3.46,
+    "e": 3.86
    },
    {
     "w": "the",
-    "s": 3.6,
-    "e": 3.7
+    "s": 3.86,
+    "e": 3.98
    },
    {
     "w": "problem.",
-    "s": 3.7,
-    "e": 3.98
+    "s": 3.98,
+    "e": 4.28
    }
   ],
-  "text": "Short answer, your phone manages the charge. The heat is the problem."
+  "text": "Short answer? Your phone manages the charge. The heat is the problem."
  },
  "line03": {
   "words": [
    {
     "w": "A",
     "s": 0.0,
-    "e": 0.11
+    "e": 0.06
    },
    {
     "w": "battery",
-    "s": 0.11,
+    "s": 0.06,
     "e": 0.54
    },
    {
     "w": "warms",
     "s": 0.54,
-    "e": 1.19
-   },
-   {
-    "w": "up",
-    "s": 1.19,
-    "e": 1.38
+    "e": 1.22
    },
    {
     "w": "as",
-    "s": 1.38,
-    "e": 1.57
+    "s": 1.22,
+    "e": 1.42
    },
    {
     "w": "it",
-    "s": 1.57,
-    "e": 1.7
+    "s": 1.42,
+    "e": 1.58
    },
    {
-    "w": "charges,",
-    "s": 1.7,
-    "e": 2.14
+    "w": "charges.",
+    "s": 1.58,
+    "e": 2.0
    },
    {
-    "w": "under",
-    "s": 2.76,
-    "e": 3.11
+    "w": "Under",
+    "s": 2.64,
+    "e": 2.98
    },
    {
     "w": "a",
-    "s": 3.11,
-    "e": 3.3
+    "s": 2.98,
+    "e": 3.18
    },
    {
-    "w": "pillow",
-    "s": 3.3,
-    "e": 3.57
-   },
-   {
-    "w": "that",
-    "s": 3.57,
-    "e": 3.9
+    "w": "pillow,",
+    "s": 3.18,
+    "e": 3.44
    },
    {
     "w": "heat",
-    "s": 3.9,
-    "e": 4.11
+    "s": 3.6,
+    "e": 3.76
    },
    {
     "w": "has",
-    "s": 4.11,
-    "e": 4.3
+    "s": 3.76,
+    "e": 3.98
    },
    {
     "w": "nowhere",
-    "s": 4.3,
-    "e": 4.52
+    "s": 3.98,
+    "e": 4.2
    },
    {
     "w": "to",
-    "s": 4.52,
-    "e": 4.74
+    "s": 4.2,
+    "e": 4.4
    },
    {
     "w": "go.",
-    "s": 4.74,
-    "e": 4.92
+    "s": 4.4,
+    "e": 4.62
    }
   ],
-  "text": "A battery warms up as it charges. Under a pillow, that heat has nowhere to go."
+  "text": "A battery warms as it charges. Under a pillow, heat has nowhere to go."
  },
  "line04": {
   "words": [
    {
     "w": "Charge",
     "s": 0.0,
-    "e": 0.24
+    "e": 0.26
    },
    {
     "w": "it",
-    "s": 0.24,
-    "e": 0.42
+    "s": 0.26,
+    "e": 0.52
    },
    {
     "w": "on",
-    "s": 0.42,
-    "e": 0.54
+    "s": 0.52,
+    "e": 0.66
    },
    {
     "w": "a",
-    "s": 0.54,
-    "e": 0.62
+    "s": 0.66,
+    "e": 0.78
    },
    {
     "w": "hard",
-    "s": 0.62,
-    "e": 0.84
+    "s": 0.78,
+    "e": 1.04
    },
    {
-    "w": "surface,",
-    "s": 0.84,
-    "e": 1.26
+    "w": "surface.",
+    "s": 1.04,
+    "e": 1.52
    },
    {
-    "w": "a",
-    "s": 1.82,
-    "e": 1.88
-   },
-   {
-    "w": "nightstand,",
-    "s": 1.88,
-    "e": 2.36
-   },
-   {
-    "w": "not",
-    "s": 2.62,
-    "e": 2.82
+    "w": "Not",
+    "s": 1.98,
+    "e": 2.28
    },
    {
     "w": "the",
-    "s": 2.82,
-    "e": 2.98
+    "s": 2.28,
+    "e": 2.46
    },
    {
     "w": "bed.",
-    "s": 2.98,
-    "e": 3.14
+    "s": 2.46,
+    "e": 2.66
    }
   ],
-  "text": "Charge it on a hard surface. A nightstand, not the bed."
+  "text": "Charge it on a hard surface. Not the bed."
  },
  "line05": {
   "words": [
@@ -384,42 +349,42 @@
    {
     "w": "from",
     "s": 0.12,
-    "e": 0.3
+    "e": 0.34
    },
    {
     "w": "under",
-    "s": 0.3,
-    "e": 0.48
+    "s": 0.34,
+    "e": 0.52
    },
    {
     "w": "the",
-    "s": 0.48,
-    "e": 0.6
+    "s": 0.52,
+    "e": 0.64
    },
    {
     "w": "pillow,",
-    "s": 0.6,
-    "e": 0.86
+    "s": 0.64,
+    "e": 0.94
    },
    {
-    "w": "onto",
-    "s": 1.34,
-    "e": 1.52
-   },
-   {
-    "w": "the",
-    "s": 1.52,
+    "w": "Onto",
+    "s": 1.44,
     "e": 1.64
    },
    {
-    "w": "nightstand,",
+    "w": "the",
     "s": 1.64,
-    "e": 2.08
+    "e": 1.78
    },
    {
-    "w": "done.",
-    "s": 2.68,
-    "e": 2.92
+    "w": "nightstand,",
+    "s": 1.78,
+    "e": 2.24
+   },
+   {
+    "w": "Done.",
+    "s": 2.9,
+    "e": 3.18
    }
   ],
   "text": "Out from under the pillow. Onto the nightstand. Done."
@@ -444,11 +409,11 @@
    {
     "w": "heat",
     "s": 1.58,
-    "e": 1.78
+    "e": 1.76
    },
    {
     "w": "can",
-    "s": 1.78,
+    "s": 1.76,
     "e": 2.02
    },
    {
@@ -479,27 +444,27 @@
    {
     "w": "Nightstand.",
     "s": 0.0,
-    "e": 0.61
+    "e": 0.78
    },
    {
-    "w": "proper",
-    "s": 0.74,
-    "e": 0.9
+    "w": "Proper",
+    "s": 1.36,
+    "e": 1.54
    },
    {
     "w": "charger.",
-    "s": 1.03,
-    "e": 1.46
+    "s": 1.54,
+    "e": 2.18
    },
    {
     "w": "Boring.",
-    "s": 1.59,
-    "e": 1.96
+    "s": 2.66,
+    "e": 3.16
    },
    {
     "w": "Safe.",
-    "s": 2.09,
-    "e": 2.35
+    "s": 3.64,
+    "e": 4.02
    }
   ],
   "text": "Nightstand. Proper charger. Boring. Safe."

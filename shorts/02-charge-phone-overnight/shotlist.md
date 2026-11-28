@@ -130,29 +130,28 @@ Reuses shot 1's keyframe K1.
 | K1 (reused) | Waffle tucking the phone under his pillow again, same as the cut-back. Noir nearby. |
 | K1d (new) | Noir to the camera, sighing, eyes rolled up, deadpan. Waffle behind him in bed. |
 
-## Schedule (123 slots, 41.0 s)
+## Schedule (v2, 120 slots, 40.0 s — fix pass A0+A, 2026-11-28)
 
-Same slot pattern as Short 01 v4 (hook 6 slots, the rest shifted +6).
-Narration windows: lineH 0.5-2.9 s, lineF 3.3-7.5 s, line02 7.9-11.9 s,
-line03 12.3-17.4 s, line04 17.8-21.1 s, line05 21.5-25.9 s, line06
-26.3-29.4 s, line07 29.8-33.5 s, line08 33.9-36.2 s, line09 36.6-38.4 s.
+v1 schedule (123 slots, 41.0 s) superseded: the v2 narration is shorter (90 words, 35.28 s speech), so holds were re-allocated to the new line windows. Shot order and shot→line mapping unchanged from v1.
+Narration windows (v2 timeline.json): lineH 0.5-2.9 s, lineF 3.2-6.8 s, line02 7.1-11.5 s,
+line03 11.8-16.6 s, line04 16.9-19.8 s, line05 20.1-24.5 s, line06
+24.8-28.1 s, line07 28.4-31.9 s, line08 32.2-36.4 s, line09 36.7-38.5 s.
 Every line window is covered by its shot's drawings.
 
-Framing changes (close-up or angle change) at slots 2, 4, 6, 16, 22, 28,
-34, 41, 47, 64, 78 (top-down), 92, 106. Longest single-framing stretch:
-slots 50-63 (medium, 14 slots = 4.67 s). No drawing is held longer than
-2.0 s (longest hold: K1d slots 117-122, exactly 2.0 s).
+Framing changes (close-up or angle change) at slots 3, 6, 8, 14, 18, 22, 35, 38, 41, 44, 47, 50, 61, 65, 70, 83, 89, 96, 103, 110. Longest single-framing stretch:
+slots 50-60 (medium, 11 slots = 3.67 s). No drawing is held longer than
+2.0 s (longest hold: K1d slots 114-119, exactly 2.0 s).
 
 | Shot | Slots | Drawings |
 |---|---|---|
-| 1 Hook | 0-5 | K10 0-1, K10b 2-3, K9 4-5 |
-| 2 Cut back + Foreshadow | 6-27 | K1 6-8, K1b 9-11, K1c 12-15, K2 16-18, K2b 19-21, K8 22-24, K2d 25-27 |
-| 3 Short answer | 28-37 | K3 28-30, K3b 31-33, K3c 34-37 |
-| 4 Why | 38-52 | K4 38-40, K10 41-43, K10b 44-46, K9 47-49, K4e 50-52 |
-| 5 Solution | 53-85 | K5 53-56, K5b 57-60, K5c 61-63, K8 64-67, K8b 68-72, K5e 73-77, K5f 78-80, K5g 81-85 |
-| 6 Bonus fact | 86-99 | K6 86-88, K6b 89-91, K9 92-95, K6d 96-99 |
-| 7 Rescue | 100-112 | K7 100-102, K7b 103-105, K8c 106-109, K7d 110-112 |
-| 8 Loop | 113-122 | K1 113-116, K1d 117-122 |
+| 1 Hook | 0-7 | K10 0-2, K10b 3-5, K9 6-7 |
+| 2 Cut back + Foreshadow | 8-21 | K1 8-9, K1b 10-11, K1c 12-13, K2 14-15, K2b 16-17, K8 18-19, K2d 20-21 |
+| 3 Short answer | 22-34 | K3 22-25, K3b 26-29, K3c 30-34 |
+| 4 Why | 35-49 | K4 35-37, K10 38-40, K10b 41-43, K9 44-46, K4e 47-49 |
+| 5 Solution | 50-82 | K5 50-53, K5b 54-57, K5c 58-60, K8 61-64, K8b 65-69, K5e 70-74, K5f 75-77, K5g 78-82 |
+| 6 Bonus fact | 83-95 | K6 83-85, K6b 86-88, K9 89-91, K6d 92-95 |
+| 7 Rescue | 96-109 | K7 96-98, K7b 99-102, K8c 103-106, K7d 107-109 |
+| 8 Loop | 110-119 | K1 110-113, K1d 114-119 |
 
 ## Redo log (filled in during generation)
 

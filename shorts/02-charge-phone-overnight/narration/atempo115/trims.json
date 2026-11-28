@@ -1,42 +1,139 @@
 {
- "lineH": [
-  0,
-  2.44
- ],
- "lineF": [
-  0,
-  4.73
- ],
- "line02": [
-  0,
-  4.66
- ],
- "line03": [
-  0,
-  4.35
- ],
- "line04": [
-  0,
-  3.72
- ],
- "line05": [
-  0,
-  5.06
- ],
- "line06": [
-  0,
-  3.55
- ],
- "line07": [
-  0,
-  4.18
- ],
- "line08": [
-  0,
-  4.15
- ],
- "line09": [
-  0.23,
-  2.3
- ]
+ "lineH": {
+  "segments": [
+   [
+    0.0,
+    2.37
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 2.37
+ },
+ "lineF": {
+  "segments": [
+   [
+    0.0,
+    2.565
+   ],
+   [
+    3.33,
+    4.63
+   ]
+  ],
+  "gaps": [
+   0.3
+  ],
+  "atempo": 1.15,
+  "dur": 3.61,
+  "note": "dropped 'in this bedroom'"
+ },
+ "line02": {
+  "segments": [
+   [
+    0.0,
+    4.735
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.07,
+  "dur": 4.43
+ },
+ "line03": {
+  "segments": [
+   [
+    0.0,
+    1.01
+   ],
+   [
+    1.2,
+    1.86
+   ],
+   [
+    2.455,
+    3.09
+   ],
+   [
+    3.36,
+    4.35
+   ]
+  ],
+  "gaps": [
+   0.05,
+   0.52,
+   0.05
+  ],
+  "atempo": 0.81,
+  "dur": 4.82,
+  "note": "dropped 'up' and 'that'"
+ },
+ "line04": {
+  "segments": [
+   [
+    0.0,
+    1.435
+   ],
+   [
+    3.005,
+    3.755
+   ]
+  ],
+  "gaps": [
+   0.4
+  ],
+  "atempo": 0.91,
+  "dur": 2.83,
+  "note": "dropped 'A nightstand,'"
+ },
+ "line05": {
+  "segments": [
+   [
+    0.0,
+    5.07
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.15,
+  "dur": 4.42
+ },
+ "line06": {
+  "segments": [
+   [
+    0.0,
+    3.535
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.06,
+  "dur": 3.35
+ },
+ "line07": {
+  "segments": [
+   [
+    0.0,
+    3.995
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.15,
+  "dur": 3.47
+ },
+ "line08": {
+  "segments": [
+   [
+    0.0,
+    4.175
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 4.17,
+  "note": "punchline: 1.0x, no gap compression; raw pauses 0.48 s before 'Boring.', 0.48 s between 'Boring.' and 'Safe.'"
+ },
+ "line09": {
+  "segments": "reused Short 01 v4 atempo115/line09.wav",
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 1.81
+ }
 }

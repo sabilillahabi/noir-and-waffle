@@ -101,3 +101,60 @@ warm lamp light.
 - Drive folder: "NW Short 02 - Charge Your Phone Overnight"
   https://drive.google.com/drive/folders/1C-B0rKucUWql22HNo46yj4nlVHQlEYfi
 - Upload: Tue 2 Dec 2026 00:00 WIB (per topics.md week 1 lineup).
+
+---
+
+# Short 02 — Fix pass (v2, 2026-11-28)
+
+## Final
+
+**"Is It Safe to Charge Your Phone Overnight?"** — 40.0 s, 1080x1920, 30 fps,
+H.264 + AAC, 18,215,272 B (17.4 MB), **-13.97 LUFS / TP -1.32 dBTP / LRA 3.70**
+(measured on the muxed file). 39 caption events. Narration 90 words, 164.7 wpm
+(real, explanation lines 2-7; punchline excluded), ends 38.48 s; the loop shot
+runs to 40.0 s (last ~1.5 s silent).
+
+File: `output-sm/Noir and Waffle - Short 02 Charge Your Phone Overnight - STOPMOTION.mp4`
+(uploaded as "...STOPMOTION v2.mp4"; v1 stays in the Drive folder).
+
+## What changed (A0+A, repo HEAD 5fb6f63)
+
+- Script trimmed 97 -> 90 words (-7): line F cut "in this bedroom"; line 3 cut
+  "up" and "that"; line 4 cut "A nightstand," (kept "Not the bed."). No sourced
+  fact and no punchline cut. Lines H, 2, 5, 6, 7, 8, 9 unchanged.
+- Narration rebuilt from the v1 raw recordings (9 re-cut, 0 re-recorded,
+  line09 reused from Short 01 v4, byte-identical). Atempo never above 1.15x;
+  no gap compression anywhere. Line08 punchline at 1.0x with real pauses:
+  0.48 s before "Boring.", 0.48 s between "Boring." and "Safe." (Whisper word
+  times). All rebuilt lines Whisper-verified word-for-word.
+- Drawings re-timed to the new timeline: same 30 drawings, same order, same
+  shot->line mapping; holds re-allocated (120 slots, 40.0 s). No new drawings.
+- SFX re-timed: sizzle 1.0 s (unchanged), pop 26.5 -> 25.3 s (lands mid-K5f),
+  boing 37.4 -> 38.1 s (lands on line09's "again" at 38.09 s; v1's 37.4 s was a
+  Short 01 carryover that landed on "and he's").
+- Threads post pasted verbatim into metadata.md (replaces the placeholder).
+
+## QA (v2, full QA.md run by me)
+
+- QA.md FULL PASS, no PARTIAL. New punchline item passes: line08 at 1.0x with
+  real pauses between one-word beats, no gap compression.
+- Per-second RMS of the muxed file verified: narration present 0-38 s at
+  -9.9 to -26.9 dB (natural inter-line pauses at 9/11/18 s), 39 s silent
+  (loop tail). 38 s reads -10.6 dB — the boing SFX + "again" together;
+  TP -1.32 dBTP, no clipping.
+- QA frames viewed (0.5/1.5/3.5/7.5/12.5/17.5/21.5/26.5/30.5/33.5/35.5/37.5/
+  39.5 s): hook opens on the glowing phone + "Stop."; foreshadow at 3.17 s;
+  captions 2-4 words, off faces, safe zone; framing changes at least every
+  5 s; 3+ close-up keyframes; loop works. The 30.5 s frame was checked at full
+  size: "heat can permanently" sits over the quilt, clear of Waffle's face
+  (the contact-sheet thumbnail had suggested otherwise). The 33.5 s and
+  35.5 s frames have no caption — a 0.58 s inter-caption gap and the
+  intentional 0.48 s punchline pause between "Boring." and "Safe.", not
+  missing captions.
+- No music bed: audio/music/ has no Bil-committed track. Missing mood: a
+  playful, upbeat bed.
+
+## Drive
+
+- Folder "NW Short 02 - Charge Your Phone Overnight" — https://drive.google.com/drive/folders/1C-B0rKucUWql22HNo46yj4nlVHQlEYfi
+- v2 MP4 + metadata.md (updated in place) uploaded; v1 files stay in the folder.
