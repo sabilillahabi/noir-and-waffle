@@ -1,6 +1,7 @@
 # Shorts Format
 
-- 9:16 vertical, 1080x1920, 30 fps, 35-50 seconds.
+- 9:16 vertical, 1080x1920, 30 fps, 35-50 seconds. Duration follows the script; never force every Short to the same length.
+- Word budget: 80-90 words of narration. If a script runs longer, cut words, never speed up the voice to fit.
 - Max file size 50 MB. H.264, preset veryfast, so renders stay quick.
 - Drawings are made with the stop-motion method in `STOPMOTION.md`.
 

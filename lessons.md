@@ -24,3 +24,4 @@ One line per lesson.
 - Close-up backgrounds must be the same location as the wide keyframe, just closer; never a new empty room.
 - Voice: the rescue punchline "Boring. Safe." came out too fast because line08 was gap-compressed and sped up; punchlines are now 1.0x with real pauses, never gap-compressed.
 - Location: Short 03 mixed two kitchens (wood cabinets and the Short 01 white kitchen) and Short 05 switched to a wood kitchen for K6-K7d; every drawing must use the Short's own wide keyframe as the location reference.
+- Pacing: Shorts 01-06 were all forced to 41.0 s with ~98 words, so lines were sped up and gap-compressed; budget is now 80-90 words and duration follows the script.

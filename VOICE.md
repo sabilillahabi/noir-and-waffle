@@ -47,3 +47,8 @@ The guide shows the voice in a shortened form (`"voice": "Kore"`). In the Gemini
 - Keep a real pause between one-word beats: about 0.5 s between "Boring." and "Safe.", and about 0.3 s before the first beat. Insert silence in the edit if the TTS read doesn't have it.
 - Gap compression is allowed only on long explanation lines, never on punchlines, the hook warning, or the loop sigh.
 - The overall pace target (about 160-170 wpm) is measured on explanation lines; punchlines are excluded from it.
+
+## Fitting the time
+
+- Never use atempo above 1.15x or gap compression just to hit a target duration. If the narration doesn't fit 35-50 s at a natural pace, shorten the script.
+- Keep breathing room: about 0.2-0.3 s between lines.
