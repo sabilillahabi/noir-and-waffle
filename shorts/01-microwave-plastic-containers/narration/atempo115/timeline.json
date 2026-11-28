@@ -1,62 +1,73 @@
 {
- "method": "trim leading/trailing silence (per-10ms RMS > -40 dB, 0.05 s margin) + atempo 1.15x; internal pauses kept. EXCEPTION lineH: 1.0x, no tempo lift \u2014 the sudden-alarm delivery is already fast (226 wpm); a 1.15x lift would push it to 260 wpm.",
- "gap_s": 0.3,
  "lead_in_s": 0.5,
- "tail_s": 2.0,
+ "gap_s": 0.3,
+ "video_total_s": 38.33,
+ "total_slots": 115,
+ "speech_total_s": 33.71,
+ "narration_ends_s": 36.91,
+ "pace_wpm": 167.0,
+ "pace_note": "explanation lines 2-7 only (61 words); punchline line08 excluded",
+ "words": 88,
  "lines": [
   {
    "id": "lineH",
    "start": 0.5,
-   "dur": 1.86
+   "dur": 1.86,
+   "end": 2.36
   },
   {
    "id": "lineF",
-   "start": 3.39,
-   "dur": 3.83
+   "start": 2.66,
+   "dur": 3.624,
+   "end": 6.28
   },
   {
    "id": "line02",
-   "start": 7.51,
-   "dur": 2.87
+   "start": 6.58,
+   "dur": 2.868,
+   "end": 9.45
   },
   {
    "id": "line03",
-   "start": 10.68,
-   "dur": 4.51
+   "start": 9.75,
+   "dur": 4.515,
+   "end": 14.27
   },
   {
    "id": "line04",
-   "start": 15.5,
-   "dur": 3.35
+   "start": 14.57,
+   "dur": 3.596,
+   "end": 18.16
   },
   {
    "id": "line05",
-   "start": 19.15,
-   "dur": 3.92
+   "start": 18.46,
+   "dur": 3.21,
+   "end": 21.67
   },
   {
    "id": "line06",
-   "start": 23.37,
-   "dur": 4.35
+   "start": 21.97,
+   "dur": 3.258,
+   "end": 25.23
   },
   {
    "id": "line07",
-   "start": 28.02,
-   "dur": 4.47
+   "start": 25.53,
+   "dur": 4.473,
+   "end": 30.0
   },
   {
    "id": "line08",
-   "start": 32.79,
-   "dur": 4.07
+   "start": 30.3,
+   "dur": 4.503,
+   "end": 34.81
   },
   {
    "id": "line09",
-   "start": 37.16,
-   "dur": 1.81
+   "start": 35.11,
+   "dur": 1.806,
+   "end": 36.91
   }
- ],
- "speech_total_s": 35.03,
- "video_total_s": 40.96,
- "pace_wpm": 170,
- "words": 99
+ ]
 }

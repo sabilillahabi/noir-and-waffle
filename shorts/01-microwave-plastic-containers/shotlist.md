@@ -46,7 +46,7 @@ close-ups (no new drawings).
 | K10b (reuse, close-up) | Close-up of the tub, clearly warped, wavy edges, steam lines rising. |
 | K9 (reuse, close-up) | Close-up of Waffle's face, big round eyes wide, startled, ears back, tongue out, as the tub warps. |
 
-## Shot 2 — Cut back + Foreshadow (line F, 3.4-7.2 s)
+## Shot 2 — Cut back + Foreshadow (line F, 2.7-6.3 s)
 
 Cut back to the wide shot: Waffle shoving the yogurt tub into the
 microwave. Noir looks at the camera and delivers the Foreshadow line.
@@ -65,7 +65,7 @@ microwave with the tub.
 
 K2c superseded by the K8 close-up (file kept, not in the v2 schedule).
 
-## Shot 3 — Short answer (line 2, 7.5-10.4 s)
+## Shot 3 — Short answer (line 2, 6.6-9.5 s)
 
 Noir holds a plastic container up toward the camera. The label is a
 small symbol with wavy lines (microwave-safe mark), no words, no letters.
@@ -76,7 +76,7 @@ small symbol with wavy lines (microwave-safe mark), no words, no letters.
 | K3b | Noir mouth open, one paw pointing at the symbol label on the container bottom. |
 | K3c | Close-up of the container bottom, the symbol label only, Noir's paw at the edge. |
 
-## Shot 4 — Why (line 3, 10.7-15.2 s)
+## Shot 4 — Why (line 3, 9.8-14.3 s)
 
 The yogurt tub warps inside the microwave.
 
@@ -90,7 +90,7 @@ The yogurt tub warps inside the microwave.
 
 K4b, K4c, K4d superseded by the K10/K10b/K9 close-ups (files kept, not in the v2 schedule).
 
-## Shot 5 — Solution (lines 4-6, 15.5-27.7 s)
+## Shot 5 — Solution (lines 4-6, 14.6-25.2 s)
 
 | Drawing | Pose (one line) |
 |---|---|
@@ -105,7 +105,7 @@ K4b, K4c, K4d superseded by the K10/K10b/K9 close-ups (files kept, not in the v2
 
 K5d superseded by the K8/K8b close-up mouth cycle (file kept, not in the v2 schedule). K8 and K8b alternate as a 2-drawing mouth cycle for line 5 (K8 slots 64-67, K8b slots 68-72).
 
-## Shot 6 — Bonus fact (line 7, 28.0-32.5 s)
+## Shot 6 — Bonus fact (line 7, 25.5-30.0 s)
 
 Takeout box, butter tub, water bottle on the counter.
 
@@ -118,7 +118,7 @@ Takeout box, butter tub, water bottle on the counter.
 
 K6c superseded by the K9 close-up (file kept, not in the v2 schedule).
 
-## Shot 7 — Rescue (line 8, 32.8-36.9 s)
+## Shot 7 — Rescue (line 8, 30.3-34.8 s)
 
 Noir saves Waffle by swapping the tub for glass.
 
@@ -131,7 +131,7 @@ Noir saves Waffle by swapping the tub for glass.
 
 K7c superseded by the K8c close-up (file kept, not in the v2 schedule).
 
-## Shot 8 — Loop (line 9, 37.2-39.0 s + tail)
+## Shot 8 — Loop (line 9, 35.1-36.9 s + tail)
 
 Reuses shot 1's keyframe K1.
 
@@ -217,6 +217,31 @@ Framing changes (close-up or angle change) at slots 2, 4, 6, 16, 22, 28,
 34, 41, 47, 64, 78 (top-down), 92, 106. Longest single-framing stretch:
 slots 50-63 (medium, 14 slots = 4.67 s). No drawing is held longer than
 2.0 s (longest hold: K1d slots 117-122, exactly 2.0 s).
+
+## v5 schedule (115 slots, 38.3 s)
+
+Same 30 drawings, same order, same shot-to-line mapping as v4; only the
+holds were re-timed to the v5 narration (88 words, narration ends 36.91 s,
+1.42 s tail). Shot boundaries sit on the new line starts.
+
+| Shot | Slots | Drawings |
+|---|---|---|
+| 1 Hook | 0-5 | K10 0-1, K10b 2-3, K9 4-5 |
+| 2 Cut back + Foreshadow | 6-19 | K1 6-7, K1b 8-9, K1c 10-11, K2 12-13, K2b 14-15, K8 16-17, K2d 18-19 |
+| 3 Short answer | 20-28 | K3 20-22, K3b 23-25, K3c 26-28 |
+| 4 Why | 29-43 | K4 29-31, K10 32-34, K10b 35-37, K9 38-40, K4e 41-43 |
+| 5 Solution | 44-76 | K5 44-47, K5b 48-51, K5c 52-54, K8 55-58, K8b 59-63, K5e 64-68, K5f 69-71, K5g 72-76 |
+| 6 Bonus fact | 77-90 | K6 77-79, K6b 80-82, K9 83-86, K6d 87-90 |
+| 7 Rescue | 91-104 | K7 91-93, K7b 94-96, K8c 97-100, K7d 101-104 |
+| 8 Loop | 105-114 | K1 105-108, K1d 109-114 |
+
+Framing changes (close-up or angle change) at slots 2, 4, 6, 12, 16, 18,
+20, 29, 32, 35, 38, 41, 55, 69 (top-down), 83, 97. Longest
+single-framing stretch: slots 64-76 (medium, K5e/K5f/K5g, 13 slots =
+4.33 s). No drawing is held longer than 2.0 s (longest hold: K1d slots
+109-114, exactly 2.0 s). SFX: beep 13.9 s (mid-K4e, on line 3's
+"lunch."), pop 23.7 s (mid-K5f, on line 6's "Toss it."), boing 36.6 s
+(on line 9's "again.", K1d).
 
 ## Redo log — Batch C (close-ups, 2026-11-26 11:07-11:26 WIB, 8 generations for 6 drawings)
 

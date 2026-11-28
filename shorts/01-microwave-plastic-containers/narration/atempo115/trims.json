@@ -1,46 +1,146 @@
 {
- "line01": [
-  0.23,
-  3.21
- ],
- "lineF": [
-  0.0,
-  4.39
- ],
- "line02": [
-  0.22,
-  3.5
- ],
- "line03": [
-  0.23,
-  5.4
- ],
- "line04": [
-  0.28,
-  4.12
- ],
- "line05": [
-  0.19,
-  4.68
- ],
- "line06": [
-  0.2,
-  5.19
- ],
- "line07": [
-  0.24,
-  5.38
- ],
- "line08": [
-  0.36,
-  5.02
- ],
- "line09": [
-  0.23,
-  2.3
- ],
- "lineH": [
-  0.03,
-  1.89
- ]
+ "lineH": {
+  "segments": [
+   [
+    0,
+    1.86
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 1.86,
+  "note": "reuse v1 atempo115; sudden alarm, no tempo lift"
+ },
+ "lineF": {
+  "segments": [
+   [
+    0.0,
+    1.96
+   ],
+   [
+    2.62,
+    4.12
+   ]
+  ],
+  "gaps": [
+   0.15
+  ],
+  "atempo": 0.993,
+  "dur": 3.624,
+  "note": "re-cut from raw; dropped 'in your kitchen' (raw 1.96-2.62)"
+ },
+ "line02": {
+  "segments": [
+   [
+    0,
+    2.868
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.15,
+  "dur": 2.868,
+  "note": "reuse v1 atempo115; line unchanged"
+ },
+ "line03": {
+  "segments": [
+   [
+    0,
+    4.515
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.15,
+  "dur": 4.515,
+  "note": "reuse v1 atempo115; line unchanged"
+ },
+ "line04": {
+  "segments": [
+   [
+    0.28,
+    2.17
+   ],
+   [
+    2.67,
+    3.96
+   ]
+  ],
+  "gaps": [
+   0.15
+  ],
+  "atempo": 0.916,
+  "dur": 3.596,
+  "note": "re-cut from raw; dropped 'means it' (raw 2.17-2.67)"
+ },
+ "line05": {
+  "segments": [
+   [
+    0.19,
+    2.34
+   ],
+   [
+    3.23,
+    4.58
+   ]
+  ],
+  "gaps": [
+   0.15
+  ],
+  "atempo": 1.15,
+  "dur": 3.21,
+  "note": "re-cut from raw; dropped 'It means' (raw 2.79-3.23); atempo clamped at 1.15x"
+ },
+ "line06": {
+  "segments": [
+   [
+    0.2,
+    2.3
+   ],
+   [
+    4.03,
+    5.05
+   ]
+  ],
+  "gaps": [
+   0.15
+  ],
+  "atempo": 0.999,
+  "dur": 3.258,
+  "note": "re-cut from raw; dropped 'If it lost its shape,' (raw 2.80-3.77); span 2 extended to 5.05 to keep the full 'safety.' tail"
+ },
+ "line07": {
+  "segments": [
+   [
+    0,
+    4.473
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.15,
+  "dur": 4.473,
+  "note": "reuse v1 atempo115; line unchanged"
+ },
+ "line08": {
+  "segments": [
+   [
+    0.36,
+    4.87
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 4.503,
+  "note": "rebuilt from raw at 1.0x, never gap-compressed; natural pauses 0.62s before 'Boring.' and 0.62s between 'Boring.' and 'Safe.'"
+ },
+ "line09": {
+  "segments": [
+   [
+    0,
+    1.806
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.15,
+  "dur": 1.806,
+  "note": "reuse v1 atempo115; Short 01's own line09, sigh line"
+ }
 }

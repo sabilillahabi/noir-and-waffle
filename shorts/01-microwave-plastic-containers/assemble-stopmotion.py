@@ -1,26 +1,35 @@
 #!/usr/bin/env python3
-"""Short #1 stop-motion assembly v4: 30 unique drawings -> 1080x1920 30fps, 41.0s.
+"""Short #1 stop-motion assembly v5: 30 unique drawings -> 1080x1920 30fps, 38.3s.
 
 Per STOPMOTION.md: 3 drawings per second (10 frames per slot), 1-2 px
 random shift per slot, 2 paper textures alternating per slot, holds and
 cycles cover the rest of the runtime.
-v4 changes (2026-11-26, new SHORTS_FORMAT.md hook + captions at d5057d7):
-new hook opens on the most dramatic visual (K10/K10b tub warping, K9
-Waffle shocked) with the warning line "Stop. That tub is about to melt."
-(sudden alarm, Varo, 1.0x — no tempo lift, the delivery is already fast);
-line 1 removed; foreshadow F right after the hook. Captions at 3% cap
-height per SHORTS_FORMAT.md (d5057d7): DejaVu Sans Bold 80 px (cap height
-~58 px = 3.0% of 1920). The opening question uses the same 80 px style,
-max 2 lines, top of the safe zone. On close-ups the captions sit below
-the chin (MarginV 420), never over Noir's mouth or eyes. Loudness:
-two-pass linear loudnorm to -14 LUFS plus an iterating volume correction
-on the WAV, so the muxed file lands on -14.00.
+v5 changes (2026-11-28, fix pass): script trimmed 99 -> 88 words, narration
+rebuilt at a natural pace (atempo never above 1.15x, punchline line08 at
+1.0x with real 0.62 s pauses, no gap compression); duration follows the
+new narration (38.3 s, 115 slots). Same 30 drawings, same order, same
+shot-to-line mapping as v4; only the holds were re-timed. v4 hook kept:
+K10/K10b tub warping, K9 Waffle shocked, warning line "Stop. That tub is
+about to melt." (sudden alarm, Varo, 1.0x — no tempo lift, the delivery is
+already fast); line 1 removed; foreshadow F right after the hook. Captions
+at 3% cap height per SHORTS_FORMAT.md (d5057d7): DejaVu Sans Bold 80 px
+(cap height ~58 px = 3.0% of 1920). The opening question uses the same
+80 px style, max 2 lines, top of the safe zone. On close-ups the captions
+sit below the chin (MarginV 420), never over Noir's mouth or eyes.
+CAPTION_LIFT: the "Glass or ceramic." event is lifted to MarginV 720 —
+in v4 it brushed Waffle's muzzle on K7/K7b for ~2 s (the v4 PARTIAL, Bil
+approved v4 with it); the v5 re-time still lands it on K7b (slots 94-96),
+so the lift moves it above the muzzle (Waffle's muzzle sits low-right,
+roughly y1500-1700; at 720 the caption sits around y1100-1200, below
+Noir's chin and clear of the muzzle). Verify at full size at QA.
+Loudness: two-pass linear loudnorm to -14 LUFS plus an iterating volume
+correction on the WAV, so the muxed file lands on -14.00.
 NO music bed (Playful Puppy Beats is blocklisted, audio/music/ has no
 Bil track) — narration + synthesized SFX only.
-Audio: narration (atempo115, Varo 1.15x except lineH at 1.0x) +
-synthesized SFX (beep 14.8s, pop 25.3s, boing 37.4s). Captions 2-4 words
-at a time from Whisper word timings. Loudness -14 LUFS (two-pass
-loudnorm, verified on the muxed file).
+Audio: narration (atempo115, Varo 1.15x except lineH at 1.0x and line08
+at 1.0x) + synthesized SFX (beep 13.9s, pop 23.7s, boing 36.6s).
+Captions 2-4 words at a time from Whisper word timings. Loudness -14 LUFS
+(two-pass loudnorm, verified on the muxed file).
 """
 import json
 import random
@@ -37,7 +46,7 @@ NARR = ROOT / "narration" / "atempo115"
 AUDIO = ROOT / "audio"
 OUTDIR = ROOT / "output-sm"
 OUTDIR.mkdir(parents=True, exist_ok=True)
-FINAL = OUTDIR / "Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v4.mp4"
+FINAL = OUTDIR / "Noir and Waffle - Short 01 Microwave Plastic Containers - STOPMOTION v5.mp4"
 VIDEO_ONLY = OUTDIR / "video-only.mp4"
 MIXED = OUTDIR / "mixed.wav"
 ASS = OUTDIR / "captions.ass"
@@ -45,33 +54,43 @@ ASS = OUTDIR / "captions.ass"
 W, H = 1080, 1920
 FPS = 30
 HOLD = 10  # frames per slot -> 3 drawings per second
-TOTAL_SLOTS = 123  # 41.0 s
+TOTAL_SLOTS = 115  # 38.33 s
 
-# (drawing, first_slot, slot_count) — v4 schedule, 123 slots.
-# Hook (new): K10/K10b (tub warp) slots 0-3, K9 (Waffle shocked) slots
+# (drawing, first_slot, slot_count) — v5 schedule, 115 slots.
+# Hook (v4): K10/K10b (tub warp) slots 0-3, K9 (Waffle shocked) slots
 # 4-5, then cut back to the wide K1. Close-ups: K8 (Noir face) slots
-# 22-24, 64-67; K8b slots 68-72; K8c slots 106-109; K9 slots 4-5, 47-49,
-# 92-95; K10/K10b slots 0-3, 41-46. Superseded (files kept, not used):
+# 16-17, 55-58; K8b slots 59-63; K8c slots 97-100; K9 slots 4-5, 38-40,
+# 83-86; K10/K10b slots 0-3, 32-37. Superseded (files kept, not used):
 # K2c, K4b, K4c, K4d, K5d, K6c, K7c.
 SCHEDULE = [
     ("K10", 0, 2), ("K10b", 2, 2), ("K9", 4, 2),
-    ("K1", 6, 3), ("K1b", 9, 3), ("K1c", 12, 4),
-    ("K2", 16, 3), ("K2b", 19, 3), ("K8", 22, 3), ("K2d", 25, 3),
-    ("K3", 28, 3), ("K3b", 31, 3), ("K3c", 34, 4),
-    ("K4", 38, 3), ("K10", 41, 3), ("K10b", 44, 3), ("K9", 47, 3), ("K4e", 50, 3),
-    ("K5", 53, 4), ("K5b", 57, 4), ("K5c", 61, 3), ("K8", 64, 4), ("K8b", 68, 5),
-    ("K5e", 73, 5), ("K5f", 78, 3), ("K5g", 81, 5),
-    ("K6", 86, 3), ("K6b", 89, 3), ("K9", 92, 4), ("K6d", 96, 4),
-    ("K7", 100, 3), ("K7b", 103, 3), ("K8c", 106, 4), ("K7d", 110, 3),
-    ("K1", 113, 4), ("K1d", 117, 6),
+    ("K1", 6, 2), ("K1b", 8, 2), ("K1c", 10, 2), ("K2", 12, 2), ("K2b", 14, 2), ("K8", 16, 2), ("K2d", 18, 2),
+    ("K3", 20, 3), ("K3b", 23, 3), ("K3c", 26, 3),
+    ("K4", 29, 3), ("K10", 32, 3), ("K10b", 35, 3), ("K9", 38, 3), ("K4e", 41, 3),
+    ("K5", 44, 4), ("K5b", 48, 4), ("K5c", 52, 3), ("K8", 55, 4), ("K8b", 59, 5),
+    ("K5e", 64, 5), ("K5f", 69, 3), ("K5g", 72, 5),
+    ("K6", 77, 3), ("K6b", 80, 3), ("K9", 83, 4), ("K6d", 87, 4),
+    ("K7", 91, 3), ("K7b", 94, 3), ("K8c", 97, 4), ("K7d", 101, 4),
+    ("K1", 105, 4), ("K1d", 109, 6),
 ]
 # SFX: (file, time_s, gain_db). -12 dB, not -6: at -6 dB the beep lands on
 # top of L3's last word ("lunch.", peak -2.5 dB) and the sum clips at 0 dBFS.
+# v5 re-timed to the new timeline: beep 13.9 s lands mid-K4e on line 3's
+# "lunch." (ends 14.07 s); pop 23.7 s lands mid-K5f on line 6's "Toss it."
+# (23.67-24.09 s); boing 36.6 s lands on line 9's "again." (36.53-36.75 s,
+# K1d). The v4 boing at 37.4 s landed on "and he's", not "again" — fixed.
 SFX = [
-    (AUDIO / "sfx" / "sfx_beep_synth.wav", 14.8, -12),
-    (AUDIO / "sfx" / "sfx_pop_synth.wav", 25.3, -12),
-    (AUDIO / "sfx" / "sfx_boing_synth.wav", 37.4, -12),
+    (AUDIO / "sfx" / "sfx_beep_synth.wav", 13.9, -12),
+    (AUDIO / "sfx" / "sfx_pop_synth.wav", 23.7, -12),
+    (AUDIO / "sfx" / "sfx_boing_synth.wav", 36.6, -12),
 ]
+
+# Per-event caption lift (MarginV override, style default is 420). Keyed by
+# exact caption text. v5: "Glass or ceramic." still lands on K7b (slots
+# 94-96, 31.33-32.33 s) after the re-time, where it brushed Waffle's muzzle
+# in v4; 720 moves it above the muzzle, below Noir's chin. Verify at full
+# size at QA.
+CAPTION_LIFT = {"Glass or ceramic.": 720}
 
 random.seed(7)
 
@@ -126,7 +145,8 @@ def build_ass():
         f.write("[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
         f.write("Dialogue: 0,0:00:00.00,0:00:04.00,Q,,0,0,0,,Is It Safe to Microwave\\NPlastic Containers?\n")
         for s, e, text in events:
-            f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{text}\n")
+            mv = CAPTION_LIFT.get(text, 0)  # 0 = style default MarginV 420
+            f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,{mv},,{text}\n")
     print(f"wrote {ASS} ({len(events)} caption events)")
 
 
@@ -146,7 +166,7 @@ def render_video():
         "-vf", f"subtitles={ASS}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", str(FPS),
-        "-t", "41.0",
+        "-t", "38.33",
         str(VIDEO_ONLY),
     ]
     proc = subprocess.Popen(ff, stdin=subprocess.PIPE)
@@ -181,8 +201,8 @@ def build_audio():
     # crushed the bed to near silence. SFX at -12 dB: at -6 dB the beep
     # clipped against L3's last word ("lunch."). NO music bed in v2:
     # Playful Puppy Beats is blocklisted in AUDIO.md and audio/music/ has
-    # no Bil-committed track. apad pads the mix to exactly 41.0 s
-    # (narration alone ends 38.97 s).
+    # no Bil-committed track. apad pads the mix to exactly 38.33 s
+    # (narration alone ends 36.91 s).
     timeline = json.loads((NARR / "timeline.json").read_text())
     inputs = []
     filters = []
@@ -201,7 +221,7 @@ def build_audio():
         labels.append(f"[s{j}]")
     filters.append("".join(labels) +
                    f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0,"
-                   f"apad=whole_dur=41.0[out]")
+                   f"apad=whole_dur=38.33[out]")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs +
                        ["-filter_complex", ";".join(filters), "-map", "[out]",
                         "-ac", "2", "-ar", "48000", str(MIXED)])
@@ -272,7 +292,7 @@ def loudnorm_and_mux():
           "-i", str(VIDEO_ONLY), "-i", str(norm_path),
           "-map", "0:v", "-map", "1:a",
           "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-          "-t", "41.0", str(FINAL)]
+          "-t", "38.33", str(FINAL)]
     r = subprocess.run(ff)
     if r.returncode != 0:
         print("mux failed", file=sys.stderr)
