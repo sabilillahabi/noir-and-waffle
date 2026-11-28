@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Short #4 stop-motion assembly v1: 30 unique drawings -> 1080x1920 30fps, 41.0s.
+"""Short #4 stop-motion assembly v2 (2026-11-28 fix pass A0+A): 30 unique drawings -> 1080x1920 30fps, 37.0s (111 slots).
 
 Per STOPMOTION.md: 3 drawings per second (10 frames per slot), 1-2 px
 random shift per slot, 2 paper textures alternating per slot, holds and
@@ -17,27 +17,33 @@ linear loudnorm to -14 LUFS plus an iterating volume correction on the
 WAV, so the muxed file lands on -14.00.
 NO music bed (audio/music/ has no Bil track) - narration + synthesized
 SFX only.
-Audio: narration (atempo115, Varo; lineH 1.0x, lineF 0.9x, line03 0.85x,
-line04 1.0x — Varo delivered these lines fast at 1.0x, so the atempo
-factors are lower than Short 03's 1.15x default) + synthesized SFX
-(crack 1.0s, pop 26.5s, boing 37.4s). Captions 2-4 words at a time from
-Whisper word timings. Loudness -14 LUFS (two-pass loudnorm, verified on
-the muxed file).
-NOTE: narration is 10/10. Lines 02, 05, 06, 07, 08 were re-recorded
-2026-11-26 ~22:05 WIB after the TTS quota briefly recovered, trimmed
-(Python-measured), atempo'd (02 1.09x, 05 1.06x, 06 0.89x, 07 1.11x,
-08 gap-compressed + 1.15x), Whisper-verified word-for-word, levels
-checked (mean -22.8 to -23.9 dB). Line 08's raw word count is 7, not 8.
+Audio: narration (atempo115, Varo; v2: 86 words, pace 162.2 wpm on explanation
+lines 2-7, speech 32.33 s, narration ends 35.53 s; lineH 1.0x, lineF 0.87x,
+line03 0.80x, line04 0.92x, line06 0.83x, line08 1.0x punchline with real
+pauses; lines 02/05/07/09 reuse v1) + synthesized SFX (crack 1.0s,
+pop 24.3s, boing 35.3s). Captions 2-4 words at a time from Whisper word
+timings. Loudness -14 LUFS (two-pass loudnorm, verified on the muxed file).
+NOTE (v2): narration rebuilt from the v1 raw recordings — 5 lines re-cut
+(F, 03, 04, 06, 08) at RMS-refined splice points with silence inserted
+where a cut removed an inter-sentence pause; 5 lines reuse v1 (H, 02, 05,
+07, 09). No re-recording, no TTS calls. Whisper-verified word-for-word;
+levels checked (mean -20.6 to -23.9 dB; lineH -16.5 dB is the v1 shout,
+line09 -25.5 dB is the sigh line). LineF cut B was first placed at 1.33 s
+(inside the /z/ of "there's") and Whisper heard a phantom "there's";
+re-cut at 1.365 s (the vowel onset of "a", ZCR drops there) + 3 ms fade-in.
+The final file has digital silence 1.15-1.25 s — Whisper still hears a
+phantom "It's" there, which is LM hallucination (same class as Short 03's
+phantom "it's"): no /t/ or /s/ sound exists in the audio. Line 08's raw
+word count is 7, not 8.
 LESSON: ffmpeg -ss/-to as OUTPUT options do NOT apply atempo — use
 atrim inside the filter chain (line06's first atempo pass came out at
 trim duration and cut the final word "checked."). Line 09
 ("<sigh>...and he's cracking it again.") recorded 2026-11-27 00:52 WIB
 after the quota recovered (trim [0.00, 2.13] + atempo 1.15x -> 1.86 s,
 mean -25.5 dB, Whisper-verified "And he's cracking it again"). Timeline
-rebuilt: speech 34.53s, pace 168.5 wpm, narration ends 37.73s. The boing
-was moved from 36.5s to 37.4s — it now lands on line09's "again"
-(35.87 + 1.56 = 37.43s). Pop at 26.5s lands on line06 "stuck?"
-(26.2-26.7s).
+rebuilt (v2): speech 32.33s, pace 162.2 wpm, narration ends 35.53s. The boing
+is at 35.3s — it lands on line09's "again" (33.67 + 1.56 = 35.23s).
+Pop at 24.3s lands on line06 "stuck?" (24.01-24.51s).
 """
 import json
 import random
@@ -62,32 +68,34 @@ ASS = OUTDIR / "captions.ass"
 W, H = 1080, 1920
 FPS = 30
 HOLD = 10  # frames per slot -> 3 drawings per second
-TOTAL_SLOTS = 123  # 41.0 s
+TOTAL_SLOTS = 111  # 37.0 s
 
-# (drawing, first_slot, slot_count) - 123 slots. Same slot pattern as
-# Short 03 (hook 6 slots). Hook: K10/K10b (Waffle's paw cracking, CRACK
-# starburst) slots 0-3, K9 (Waffle startled) slots 4-5, then cut back to
-# the wide K1. Close-ups: K8 (Noir face) slots 22-24, 64-67; K8b slots
-# 68-72; K8c slots 106-109; K9 slots 4-5, 47-49, 92-95; K10/K10b slots
-# 0-3, 41-46.
+# (drawing, first_slot, slot_count) - v2 schedule, 111 slots (37.0 s).
+# Same shot order and shot->line mapping as v1; holds re-allocated to the
+# new line windows (narration ends 35.53 s). Hook: K10/K10b (Waffle's paw
+# cracking, CRACK starburst) slots 0-3, K9 (Waffle startled) slots 4-5,
+# then cut back to the wide K1. Close-ups: K8 (Noir face) slots 21-22,
+# 58-60; K8b slots 61-64; K8c slots 96-98; K9 slots 4-5, 43-45, 83-85;
+# K10/K10b slots 0-3, 37-42. Longest same-framing run: shot 5 K5e/K5f/K5g
+# slots 65-76 (12 slots = 4.0 s). Longest hold: K1d 6 slots (2.0 s).
 SCHEDULE = [
     ("K10", 0, 2), ("K10b", 2, 2), ("K9", 4, 2),
-    ("K1", 6, 3), ("K1b", 9, 3), ("K1c", 12, 4),
-    ("K2", 16, 3), ("K2b", 19, 3), ("K8", 22, 3), ("K2d", 25, 3),
-    ("K3", 28, 3), ("K3b", 31, 3), ("K3c", 34, 4),
-    ("K4", 38, 3), ("K10", 41, 3), ("K10b", 44, 3), ("K9", 47, 3), ("K4e", 50, 3),
-    ("K5", 53, 4), ("K5b", 57, 4), ("K5c", 61, 3), ("K8", 64, 4), ("K8b", 68, 5),
-    ("K5e", 73, 5), ("K5f", 78, 3), ("K5g", 81, 5),
-    ("K6", 86, 3), ("K6b", 89, 3), ("K9", 92, 4), ("K6d", 96, 4),
-    ("K7", 100, 3), ("K7b", 103, 3), ("K8c", 106, 4), ("K7d", 110, 3),
-    ("K1", 113, 4), ("K1d", 117, 6),
+    ("K1", 6, 3), ("K1b", 9, 3), ("K1c", 12, 3),
+    ("K2", 15, 3), ("K2b", 18, 3), ("K8", 21, 2), ("K2d", 23, 2),
+    ("K3", 25, 3), ("K3b", 28, 3), ("K3c", 31, 3),
+    ("K4", 34, 3), ("K10", 37, 3), ("K10b", 40, 3), ("K9", 43, 3), ("K4e", 46, 2),
+    ("K5", 48, 4), ("K5b", 52, 3), ("K5c", 55, 3), ("K8", 58, 3), ("K8b", 61, 4),
+    ("K5e", 65, 4), ("K5f", 69, 3), ("K5g", 72, 5),
+    ("K6", 77, 3), ("K6b", 80, 3), ("K9", 83, 3), ("K6d", 86, 4),
+    ("K7", 90, 3), ("K7b", 93, 3), ("K8c", 96, 3), ("K7d", 99, 3),
+    ("K1", 102, 3), ("K1d", 105, 6),
 ]
 # SFX: (file, time_s, gain_db). -12 dB, not -6: at -6 dB an SFX landing
 # on top of a narration peak clips the sum at 0 dBFS.
 SFX = [
     (AUDIO / "sfx" / "sfx_crack_synth.wav", 1.0, -12),
-    (AUDIO / "sfx" / "sfx_pop_synth.wav", 26.5, -12),
-    (AUDIO / "sfx" / "sfx_boing_synth.wav", 37.4, -12),
+    (AUDIO / "sfx" / "sfx_pop_synth.wav", 24.3, -12),
+    (AUDIO / "sfx" / "sfx_boing_synth.wav", 35.3, -12),
 ]
 
 random.seed(7)
@@ -163,7 +171,7 @@ def render_video():
         "-vf", f"subtitles={ASS}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", str(FPS),
-        "-t", "41.0",
+        "-t", "37.0",
         str(VIDEO_ONLY),
     ]
     proc = subprocess.Popen(ff, stdin=subprocess.PIPE)
@@ -197,8 +205,8 @@ def build_audio():
     # (sidechain + amix) silently dropped lines 2-10, and sidechaincompress
     # crushed the bed to near silence. SFX at -12 dB. NO music bed:
     # Playful Puppy Beats is blocklisted in AUDIO.md and audio/music/ has
-    # no Bil-committed track. apad pads the mix to exactly 41.0 s
-    # (narration alone ends ~36.9 s, estimated — the timeline is partial).
+    # no Bil-committed track. apad pads the mix to exactly 37.0 s
+    # (narration alone ends 35.53 s).
     timeline = json.loads((NARR / "timeline.json").read_text())
     inputs = []
     filters = []
@@ -217,7 +225,7 @@ def build_audio():
         labels.append(f"[s{j}]")
     filters.append("".join(labels) +
                    f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0,"
-                   f"apad=whole_dur=41.0[out]")
+                   f"apad=whole_dur=37.0[out]")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs +
                        ["-filter_complex", ";".join(filters), "-map", "[out]",
                         "-ac", "2", "-ar", "48000", str(MIXED)])
@@ -287,7 +295,7 @@ def loudnorm_and_mux():
           "-i", str(VIDEO_ONLY), "-i", str(norm_path),
           "-map", "0:v", "-map", "1:a",
           "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-          "-t", "41.0", str(FINAL)]
+          "-t", "37.0", str(FINAL)]
     r = subprocess.run(ff)
     if r.returncode != 0:
         print("mux failed", file=sys.stderr)

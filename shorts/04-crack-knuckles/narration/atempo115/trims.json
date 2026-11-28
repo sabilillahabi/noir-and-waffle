@@ -1,38 +1,140 @@
 {
- "lineH": [
-  0.03,
-  1.95
- ],
- "lineF": [
-  0.0,
-  3.43
- ],
- "line03": [
-  0.0,
-  4.45
- ],
- "line04": [
-  0.0,
-  3.52
- ],
- "line02": [
-  0.0,
-  3.96
- ],
- "line05": [
-  0.0,
-  4.24
- ],
- "line06": [
-  0.0,
-  4.85
- ],
- "line07": [
-  0.0,
-  2.81
- ],
- "line08": [
-  0.0,
-  4.0
- ]
+ "lineH": {
+  "segments": [
+   [
+    0.03,
+    1.95
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 1.91,
+  "note": "reuse v1 (sudden alarm, no lift)"
+ },
+ "lineF": {
+  "segments": [
+   [
+    0.0,
+    1.0
+   ],
+   [
+    1.365,
+    3.39
+   ]
+  ],
+  "gaps": [
+   0.15
+  ],
+  "atempo": 0.87,
+  "dur": 3.63,
+  "note": "dropped 'There's'. Cut B RMS-refined to 1.365 (vowel onset of 'a'; /z/ of 'there's' ends ~1.36, ZCR drops there); 3 ms fade-in on seg2. Whisper heard a phantom 'It's' on the first cut (cut B at 1.33, inside the /z/); the v2 file has digital silence 1.15-1.25 s, no /t/ or /s/ sound \u2014 the phantom is Whisper LM hallucination (same class as Short 03's phantom 'it's')."
+ },
+ "line02": {
+  "segments": [
+   [
+    0.0,
+    3.96
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.09,
+  "dur": 3.65,
+  "note": "reuse v1"
+ },
+ "line03": {
+  "segments": [
+   [
+    0.0,
+    2.35
+   ],
+   [
+    3.55,
+    4.41
+   ]
+  ],
+  "gaps": [
+   0.3
+  ],
+  "atempo": 0.8,
+  "dur": 4.38,
+  "note": "dropped 'The joint is fine.'"
+ },
+ "line04": {
+  "segments": [
+   [
+    0.0,
+    2.0
+   ]
+  ],
+  "gaps": [],
+  "atempo": 0.92,
+  "dur": 2.16,
+  "note": "dropped 'That's the whole rule.'"
+ },
+ "line05": {
+  "segments": [
+   [
+    0.0,
+    4.24
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.06,
+  "dur": 4.0,
+  "note": "reuse v1"
+ },
+ "line06": {
+  "segments": [
+   [
+    0.0,
+    2.4
+   ],
+   [
+    3.6,
+    4.83
+   ]
+  ],
+  "gaps": [
+   0.0
+  ],
+  "atempo": 0.83,
+  "dur": 4.35,
+  "note": "dropped 'That's different.'"
+ },
+ "line07": {
+  "segments": [
+   [
+    0.0,
+    2.81
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.11,
+  "dur": 2.54,
+  "note": "reuse v1"
+ },
+ "line08": {
+  "segments": [
+   [
+    0.0,
+    3.85
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 3.85,
+  "note": "punchline at 1.0x, never gap-compressed; raw pauses 0.60 s before 'Boring.', 0.42 s between 'Boring.' and 'Safe.'"
+ },
+ "line09": {
+  "segments": [
+   [
+    0.0,
+    2.13
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.15,
+  "dur": 1.86,
+  "note": "reuse v1 (sigh line, mean -25.5 dB)"
+ }
 }

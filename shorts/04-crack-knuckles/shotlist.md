@@ -127,33 +127,29 @@ Reuses shot 2's keyframe K1.
 | K1 (reused) | Waffle on the couch cracking his paw knuckles again, same as the cut-back. Noir nearby. |
 | K1d (new) | Noir to the camera, sighing, eyes rolled up, deadpan. Waffle behind him on the couch. |
 
-## Schedule (123 slots, 41.0 s)
+## Schedule (v2, 111 slots, 37.0 s — fix pass A0+A, 2026-11-28)
 
-Same slot pattern as Short 03 (hook 6 slots, the rest shifted +6).
-Narration windows are ESTIMATED (timeline.json is partial — lines 02,
-05, 06, 07, 08, 09 not yet recorded; see script.md). The slot pattern
-below is fixed and does not change when the timeline is rebuilt; only the
-narration windows shift. Estimated windows: lineH 0.50-2.41 s, lineF
-2.71-6.51 s, line02 6.81-10.08 s, line03 10.38-15.61 s, line04
-15.91-19.43 s, line05 19.73-23.73 s, line06 24.03-29.12 s, line07
-29.42-31.97 s, line08 32.27-34.82 s, line09 35.12-36.94 s. Every line
-window is covered by its shot's drawings.
+v1 schedule (123 slots, 41.0 s) superseded: the v2 narration is shorter (86 words, 32.33 s speech), so holds were re-allocated to the new line windows. Shot order and shot→line mapping unchanged from v1.
+Narration windows (v2 timeline.json): lineH 0.50-2.41 s, lineF 2.71-6.34 s,
+line02 6.64-10.29 s, line03 10.59-14.97 s, line04 15.27-17.43 s, line05
+17.73-21.73 s, line06 22.03-26.38 s, line07 26.68-29.22 s, line08
+29.52-33.37 s, line09 33.67-35.53 s. Every line window is covered by its
+shot's drawings.
 
-Framing changes (close-up or angle change) at slots 2, 4, 6, 16, 22, 28,
-34, 41, 47, 64, 78, 92, 106. Longest single-framing stretch:
-slots 50-63 (medium, 14 slots = 4.67 s). No drawing is held longer than
-2.0 s (longest hold: K1d slots 117-122, exactly 2.0 s).
+Framing changes (close-up or angle change) at slots 2, 4, 6, 15, 21, 23, 25, 34, 37, 40, 43, 46, 48, 58, 61, 65, 69, 72, 77, 83, 86, 90, 96, 99, 102, 105. Longest single-framing stretch:
+slots 72-82 (medium, 11 slots = 3.67 s). No drawing is held longer than
+2.0 s (longest hold: K1d slots 105-110, exactly 2.0 s).
 
 | Shot | Slots | Drawings |
 |---|---|---|
 | 1 Hook | 0-5 | K10 0-1, K10b 2-3, K9 4-5 |
-| 2 Cut back + Foreshadow | 6-27 | K1 6-8, K1b 9-11, K1c 12-15, K2 16-18, K2b 19-21, K8 22-24, K2d 25-27 |
-| 3 Short answer | 28-37 | K3 28-30, K3b 31-33, K3c 34-37 |
-| 4 Why | 38-52 | K4 38-40, K10 41-43, K10b 44-46, K9 47-49, K4e 50-52 |
-| 5 Solution | 53-85 | K5 53-56, K5b 57-60, K5c 61-63, K8 64-67, K8b 68-72, K5e 73-77, K5f 78-80, K5g 81-85 |
-| 6 Bonus fact | 86-99 | K6 86-88, K6b 89-91, K9 92-95, K6d 96-99 |
-| 7 Rescue | 100-112 | K7 100-102, K7b 103-105, K8c 106-109, K7d 110-112 |
-| 8 Loop | 113-122 | K1 113-116, K1d 117-122 |
+| 2 Cut back + Foreshadow | 6-24 | K1 6-8, K1b 9-11, K1c 12-14, K2 15-17, K2b 18-20, K8 21-22, K2d 23-24 |
+| 3 Short answer | 25-33 | K3 25-27, K3b 28-30, K3c 31-33 |
+| 4 Why | 34-47 | K4 34-36, K10 37-39, K10b 40-42, K9 43-45, K4e 46-47 |
+| 5 Solution | 48-76 | K5 48-51, K5b 52-54, K5c 55-57, K8 58-60, K8b 61-64, K5e 65-68, K5f 69-71, K5g 72-76 |
+| 6 Bonus fact | 77-89 | K6 77-79, K6b 80-82, K9 83-85, K6d 86-89 |
+| 7 Rescue | 90-101 | K7 90-92, K7b 93-95, K8c 96-98, K7d 99-101 |
+| 8 Loop | 102-110 | K1 102-104, K1d 105-110 |
 
 ## Redo log (filled in during generation)
 

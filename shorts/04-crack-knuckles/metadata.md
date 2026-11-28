@@ -58,7 +58,54 @@ What should Waffle crack next? Tell us in the comments.
 
 ## Threads post
 
-[Placeholder: Claude writes this.]
+Waffle cracks his knuckles all day.
+
+The NHS says it's mostly harmless if it doesn't hurt. That pop is just gas bubbles in the joint. Nothing is breaking.
+
+Pain or swelling? Stop cracking and get it checked by a doctor.
+
+What do your knuckles sound like?
+
+## v2 notes (fix pass A0+A, 2026-11-28)
+
+- Script: 86 words (was 97, -11). Cut: line F "There's"; line 3 "The joint
+  is fine."; line 4 "That's the whole rule."; line 6 "That's different."
+  No sourced fact, no punchline cut. Lines H, 2, 5, 7, 8, 9 unchanged.
+- Narration: 5 lines re-cut from the v1 raw recordings (F, 03, 04, 06, 08),
+  5 lines reuse v1 (H, 02, 05, 07, 09). 0 re-recordings, 0 TTS calls
+  (no 429s). All 5 rebuilt lines Whisper-verified word-for-word (the
+  lineF phantom "It's" is Whisper LM hallucination — the final file has
+  digital silence 1.15-1.25 s, no /t/ or /s/ sound; see script.md).
+- Per-line durations / atempo: H 1.91 s / 1.0x; F 3.63 s / 0.87x;
+  02 3.65 s / 1.09x (reuse); 03 4.38 s / 0.80x; 04 2.16 s / 0.92x;
+  05 4.00 s / 1.06x (reuse); 06 4.35 s / 0.83x; 07 2.54 s / 1.11x (reuse);
+  08 3.85 s / 1.0x; 09 1.86 s / 1.15x (reuse). No gap compression
+  anywhere (v1's line08 gap compression removed).
+- Line08 punchline ("Squishy toy for the paws. Boring. Safe."): 3.85 s at
+  1.0x, never lifted, never gap-compressed. Real pauses kept from the
+  read: 0.60 s before "Boring.", 0.42 s between "Boring." and "Safe."
+  (targets ~0.3 s / ~0.5 s).
+- Pace: 162.2 wpm real on explanation lines 2-7 (57 words / 21.08 s).
+  Speech 32.33 s, narration ends 35.53 s, video 37.0 s (111 slots).
+- Levels (volumedetect, final files): H -16.5 dB (v1 shout); F -20.6;
+  02 -23.3; 03 -21.0; 04 -22.3; 05 -23.9; 06 -21.8; 07 -23.6; 08 -23.9;
+  09 -25.5 dB (sigh line, accepted as-is in v1). All rebuilt lines in
+  the healthy -18 to -25 dB band.
+- Drawings: no new drawings needed — no cut line had a drawing
+  depending on it. Same 30 drawings, same order, same shot->line
+  mapping as v1; holds re-allocated to the new line windows
+  (shot 1: 6 slots, shot 2: 19, shot 3: 9, shot 4: 14, shot 5: 29,
+  shot 6: 13, shot 7: 12, shot 8: 9). Longest same-framing run 11 slots
+  (3.67 s, K5g+K6+K6b); longest hold K1d 6 slots (2.0 s, loop tail).
+- SFX (all synthesized, original; -12 dB): crack 1.0 s (unchanged,
+  hook); pop 24.3 s (was 26.5 s — lands on line06's "stuck?" at
+  24.01-24.51 s); boing 35.3 s (was 37.4 s — lands on line09's "again"
+  at 35.23-35.39 s).
+- Loudness: -14 LUFS two-pass loudnorm + iterating volume correction
+  (measure the muxed file; correction loop alternates filenames).
+  Target to verify at assembly: -14 LUFS, TP under -1.0 dBTP.
+- audio/music/ still empty: SFX only, missing playful/upbeat bed
+  (same as v1).
 
 ## v1 notes (prep, 2026-11-26)
 
