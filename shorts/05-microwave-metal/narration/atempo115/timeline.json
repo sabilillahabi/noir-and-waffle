@@ -1,59 +1,63 @@
 {
-  "words": 98,
-  "lines": [
-    {
-      "id": "lineH",
-      "start": 0.5,
-      "dur": 2.22
-    },
-    {
-      "id": "lineF",
-      "start": 3.02,
-      "dur": 4.45
-    },
-    {
-      "id": "line02",
-      "start": 7.77,
-      "dur": 3.31
-    },
-    {
-      "id": "line03",
-      "start": 11.38,
-      "dur": 5.82
-    },
-    {
-      "id": "line04",
-      "start": 17.5,
-      "dur": 4.7
-    },
-    {
-      "id": "line05",
-      "start": 22.5,
-      "dur": 3.63
-    },
-    {
-      "id": "line06",
-      "start": 26.43,
-      "dur": 4.04
-    },
-    {
-      "id": "line07",
-      "start": 30.77,
-      "dur": 2.55
-    },
-    {
-      "id": "line08",
-      "start": 33.62,
-      "dur": 2.83
-    },
-    {
-      "id": "line09",
-      "start": 36.75,
-      "dur": 1.81
-    }
-  ],
-  "speech_total_s": 35.36,
-  "pace_wpm": 166.3,
-  "narration_ends_s": 38.56,
-  "note": "FINAL: all 10 lines recorded and Whisper-verified. Line09 is Short 01's recording reused (identical line). Line06 recorded 2026-11-27 04:00 WIB (1.06x, 4.04 s, -20.7 dB)."
+ "method": "v2 (2026-11-28): lead_in 0.5s, gap 0.3s between lines, tail 1.67s. 5 lines re-cut from raw recordings at Whisper word boundaries (F, 03, 04, 05, 08); line07 re-recorded (line07-v2.wav); 4 lines reuse v1 atempo115 files (H, 02, 06, 09). Per-line atempo: lineH 1.0x, lineF 0.85x, line02 1.13x, line03 0.917x, line04 1.15x, line05 0.868x, line06 1.06x, line07 1.036x, line08 1.0x, line09 1.0x. ALL REAL, no estimated flags. Pace 162.9 wpm measured on explanation lines 2-7; punchline and hook excluded per VOICE.md.",
+ "gap_s": 0.3,
+ "lead_in_s": 0.5,
+ "tail_s": 1.67,
+ "lines": [
+  {
+   "id": "lineH",
+   "start": 0.5,
+   "dur": 2.22
+  },
+  {
+   "id": "lineF",
+   "start": 3.02,
+   "dur": 3.671
+  },
+  {
+   "id": "line02",
+   "start": 6.991,
+   "dur": 3.31
+  },
+  {
+   "id": "line03",
+   "start": 10.601,
+   "dur": 5.455
+  },
+  {
+   "id": "line04",
+   "start": 16.356,
+   "dur": 2.73
+  },
+  {
+   "id": "line05",
+   "start": 19.386,
+   "dur": 3.273
+  },
+  {
+   "id": "line06",
+   "start": 22.959,
+   "dur": 4.04
+  },
+  {
+   "id": "line07",
+   "start": 27.299,
+   "dur": 2.182
+  },
+  {
+   "id": "line08",
+   "start": 29.781,
+   "dur": 5.44
+  },
+  {
+   "id": "line09",
+   "start": 35.521,
+   "dur": 1.81
+  }
+ ],
+ "speech_total_s": 34.131,
+ "video_total_s": 39.0,
+ "pace_wpm": 162.9,
+ "words": 88,
+ "narration_ends_s": 37.331
 }

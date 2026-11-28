@@ -25,3 +25,6 @@ One line per lesson.
 - Voice: the rescue punchline "Boring. Safe." came out too fast because line08 was gap-compressed and sped up; punchlines are now 1.0x with real pauses, never gap-compressed.
 - Location: Short 03 mixed two kitchens (wood cabinets and the Short 01 white kitchen) and Short 05 switched to a wood kitchen for K6-K7d; every drawing must use the Short's own wide keyframe as the location reference.
 - Pacing: Shorts 01-06 were all forced to 41.0 s with ~98 words, so lines were sped up and gap-compressed; budget is now 80-90 words and duration follows the script.
+- Voice: an RMS-refined splice cut must never cross into a neighbouring word; clamp cut starts to [prev word end, word start] and cut ends to [word end, next word start], cutting adjacent words exactly at the shared boundary, or fragments of dropped words survive and Whisper hears them.
+- Voice: when a clean splice junction still mishears ("spark has" heard as "sparkling as" / "as far as" at 0.1 s and 0.25 s gaps), re-record the line instead of widening the gap.
+- Script: count cut words, never eyeball them; "That is the whole fix." is 5 words, not 4, and the Short 05 trim was 98 -> 88 words, not 89.

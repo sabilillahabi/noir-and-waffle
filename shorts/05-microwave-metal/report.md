@@ -44,3 +44,18 @@
 
 - Folder "NW Short 05 - Microwave Metal" — https://drive.google.com/drive/folders/1CLqMA3tzbZXbOuPsq8Hy-Pq_yA2nwyI6
 - MP4 + contact-sheet-stopmotion.jpg + metadata.md uploaded (verify byte-exact before sending the report).
+
+---
+
+## v2 (fix pass, 2026-11-28)
+
+- Script: 88 words (98 -> 88, -10). Cuts: F "right now"; line 3 "and" before "sparks"; line 4 "That is the whole fix." (12 -> 7 words); line 5 "too"; line 7 "even". No sourced fact, punchline untouched. Word-count correction: v1 line 4 is 5 words ("That is the whole fix."), not 4, so the true v1 total was 98 and v2 is 88.
+- Narration: 5 re-cut (F, 03, 04, 05, 08), 1 re-recorded (07 — the splice junction misheard "spark has" as "sparkling as", so a fresh read was recorded instead), 4 reused (H, 02, 06, 09 from Short 01). 0 TTS 429s. All 6 rebuilt lines Whisper-verified word-for-word, levels mean -20.0 to -23.6 dB. LineH still -14.7 dB hot (a shout, unchanged from v1). Line08 rebuilt from raw at 1.0x, never gap-compressed: 5.44 s, pauses 0.58/0.64 s between the first three beats, 0.86 s before "Boring.", 0.68 s between "Boring." and "Safe.".
+- Pace: 162.9 wpm real on explanation lines 2-7 (57 words / 20.99 s). Duration 39.0 s (117 slots), speech 34.13 s, narration ends 37.33 s, tail 1.67 s. LineF 179.8 wpm (fast foreshadow at the 0.85x floor), line04 153.8 wpm (slow, at the 1.15x ceiling) — both short lines, aggregate pace in band, same pattern as Short 03 v2.
+- Cut-point bug caught in prep: the first v2 cut kept fragments of dropped words (line07 "even" 0.11 s + 0.13 s, lineF "right" 0.05 s) because the RMS-refine window crossed into neighbouring words — Whisper heard "even". Fixed by clamping cut starts to [prev word end, word start] and ends to [word end, next word start].
+- Drawings: same 30, same order. Batch C redos (Flow, 2026-11-28 16:18-16:44 WIB, Environment 1, 0 blocks, 0 retries): K6, K6b, K7, K7b, K7d all regenerated in the WHITE kitchen (Short 05's own K1), same poses, verified by me by SHA256 (all 5 differ from v1) + side-by-side viewing. v1 wood-kitchen files backed up in frames-sm/v1-wood-kitchen/.
+- SFX re-timed: zap 1.0 s + 12.0 s (was 14.0 s; lands on Shot 4's K10 close-up, slots 35-37), pop 23.3 s (was 26.5 s; just inside line06 at 22.96 s, on K5e), boing 36.9 s (was 38.1 s; lands on line09's "again" at 36.94 s).
+- Assembly: exit 0 in ~85 s. Loudness correction: -13.77 -> -13.99 LUFS / TP -1.41 dBTP. Final: 39.0 s, 1080x1920, 30 fps, H.264+AAC, 17,964,971 B (17.1 MB), -14.03 LUFS / TP -1.41 dBTP / LRA 3.80, 39 caption events.
+- QA: per-second RMS narration 0-37 s at -10.6 to -24.7 dB, 38 s silent loop tail; 36 s -10.6 dB = boing + "again", no clipping. QA frames viewed at 0.5/2.5/5.5/8.5/12.5/16.5/20.5/24.5/28.5/31.5/33.5/35.5/37.5 s: hook opens on the sparking fork + ZAP + "Stop."; foreshadow at 3.02 s; "Boring." below Noir's chin on the close-up; the four no-caption frames are real gaps verified against captions.ass (12.5 s = 0.54 s pause in line03 after "microwaves."; 20.5 s = 0.67 s pause in line05; 28.5 s = 0.62 s pause in line07 before "Arcing."; 31.5 s = 0.64 s punchline pause between "No fork." and "No sparks."). Only on-image text is the comic "ZAP" (matches the SFX). QA.md FULL PASS, no PARTIAL.
+- Threads post pasted verbatim into metadata.md (starts "Waffle put a fork in the microwave.").
+- Drive: v2 MP4 + contact-sheet-v2.jpg uploaded to the folder; metadata.md updated in place.

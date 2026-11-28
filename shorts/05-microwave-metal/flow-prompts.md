@@ -271,3 +271,74 @@ The chubby fawn pug looking at the glass bowl, no fork in sight.
 
 Same wide kitchen as K1. The black cat to the camera, sighing, eyes
 rolled up, deadpan. The chubby fawn pug behind him by the counter.
+
+## Batch C — v2 kitchen redos (2026-11-28)
+
+Why: K6, K6b, K7, K7b, K7d drifted into a WOOD kitchen (medium-brown
+wooden cabinets). The rest of Short 05 is in the WHITE kitchen of Short
+05's own wide keyframe K1 (bright daytime kitchen, white/cream cabinets,
+hanging plants, microwave on the left, window, sink, fridge — the same
+kitchen as Short 01). Per STYLE.md "Location lock", every drawing must
+use the Short's own wide keyframe as the location reference. K6 and K7
+are the shot keyframes themselves, so they are redone as FRESH
+generations of the same shots (same poses); K6b is an edit of the NEW
+K6, K7b and K7d are edits of the NEW K7. Same poses as the originals
+(pose lines copied word for word from shotlist.md). Attach 5 chips to
+every generation: Short 05 K1 + noir_turnaround + waffle_turnaround +
+pose_sheet + noir_expressions. Model: Nano Banana 2.1, 9:16, 1 output.
+Waffle NEVER stands or walks upright: always on four legs. No readable
+text anywhere except the comic word "ZAP" where it matches the zap SFX.
+
+### K6 (shot 6 keyframe, fresh generation, v2 redo)
+
+Same shot as the original K6, the same bright daytime kitchen as the
+wide keyframe K1: white/cream cabinets, hanging plants, microwave on
+the left, window, sink, fridge, sunlight through the window. NOT a wood
+kitchen. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting.
+Medium shot: a black cat standing upright like a human, medium build
+(slim but not skinny), half-closed lazy yellow-green eyes, small smug
+smile, small white patch on his chest, long curly tail, holding up one
+finger. A chubby fawn pug on four legs nearby, listening. Noir is about
+1.6x Waffle's height. Noir must read clearly against the background, no
+black cat on dark shadows. No text.
+
+### K6b (edit of the NEW K6, close-up, v2 redo)
+
+Same shot as the new K6, the same bright daytime kitchen as the wide
+keyframe K1: white/cream cabinets, sunlight through the window. NOT a
+wood kitchen. Close-up of the black cat's raised paw, one finger up.
+Same kitchen, sunlight through the window, just closer. No text.
+
+### K7 (shot 7 keyframe, fresh generation, v2 redo)
+
+Same shot as the original K7, the same bright daytime kitchen as the
+wide keyframe K1: white/cream cabinets, hanging plants, microwave on
+the left, window, sink, fridge, sunlight through the window. NOT a wood
+kitchen. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting.
+Medium shot: a black cat standing upright like a human, medium build
+(slim but not skinny), half-closed lazy yellow-green eyes, small smug
+smile, small white patch on his chest, long curly tail, holding the fork
+out away from the bowl, a plain glass bowl beside him on the counter,
+the bowl with no text on it. A chubby fawn pug on four legs watching.
+Noir is about 1.6x Waffle's height. Noir must read clearly against the
+background, no black cat on dark shadows. No text.
+
+### K7b (edit of the NEW K7, v2 redo)
+
+Same shot as the new K7, the same bright daytime kitchen as the wide
+keyframe K1: white/cream cabinets, sunlight through the window. NOT a
+wood kitchen. The black cat putting the food into the glass bowl, smug.
+The chubby fawn pug on four legs watching, reaching toward the bowl
+with one front paw, all four paws on the floor, never standing upright
+on his hind legs. No text.
+
+### K7d (edit of the NEW K7, v2 redo)
+
+Same shot as the new K7, the same bright daytime kitchen as the wide
+keyframe K1: white/cream cabinets, sunlight through the window. NOT a
+wood kitchen. The black cat beside the counter, smug. The chubby fawn
+pug looking at the glass bowl, no fork in sight. No text.

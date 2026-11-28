@@ -1,7 +1,7 @@
 # Shotlist: Is It Safe to Microwave Metal? (stop-motion)
 
 Stop-motion Short 05 with the STOPMOTION.md method. Same script and
-sources as `script.md` (~41 s, 10 lines: hook line H + foreshadow F +
+sources as `script.md` (39.0 s, 10 lines: hook line H + foreshadow F +
 lines 2-9).
 Location: the same bright daytime kitchen as Short 01 (counter,
 microwave, window, sink, cabinets, fridge). The location reference is
@@ -22,7 +22,7 @@ manual says it is fine). Waffle's peril stays cartoon slapstick only
 (startle, fur up, sheepish), never real pain or distress.
 
 Drawing budget: 30 unique drawings (target 30-36). Holds and the 2-3
-drawing mouth/expression cycles cover the rest of the ~41 s. The Loop
+drawing mouth/expression cycles cover the rest of the 39.0 s. The Loop
 shot reuses shot 2's keyframe. K8 and K9 are reused across shots
 (same drawing, counts once). Framing changes at least every 5 s.
 
@@ -46,7 +46,7 @@ for the hook; they are generated as Shot 4's keyframes first).
 | K10b (edit K10) | Close-up of the fork, a bigger ZAP starburst, more sparks and motion lines, the fork and bowl the same. |
 | K9 (keyframe, close-up) | Close-up of Waffle's face startled, eyes wide, ears back, tongue out, fur standing up, the ZAP starburst behind him. |
 
-## Shot 2 — Cut back + Foreshadow (line F, 2.7-6.5 s)
+## Shot 2 — Cut back + Foreshadow (line F, 3.0-6.7 s)
 
 Cut back to the wide shot: Waffle on four legs in the kitchen by the
 microwave, a fork in a bowl of leftovers on the counter. Noir looks at
@@ -63,7 +63,7 @@ camera, deadpan. Waffle behind him by the counter.
 | K8 (reuse, close-up) | Close-up of Noir's face, half-closed lazy eyes, small smug smile, mouth closed, the promise landing. The kitchen window light behind him, out of focus. |
 | K2d | Waffle glances at Noir sheepishly from the counter, tongue out. Noir facing the camera, tail A. |
 
-## Shot 3 — Short answer (line 2, ~6.8-10.1 s)
+## Shot 3 — Short answer (line 2, ~7.0-10.3 s)
 
 Noir holds up one paw toward the camera, the "no metal" answer.
 
@@ -73,7 +73,7 @@ Noir holds up one paw toward the camera, the "no metal" answer.
 | K3b | Noir mouth open, one paw pointing at the fork. |
 | K3c | Close-up of Noir's raised paw, palm out. The same kitchen, just closer. No text. |
 
-## Shot 4 — Why (line 3, ~10.4-15.6 s)
+## Shot 4 — Why (line 3, ~10.6-16.1 s)
 
 The fork, the sparks, the arcing.
 
@@ -85,7 +85,7 @@ The fork, the sparks, the arcing.
 | K9 (reuse, close-up) | Close-up of Waffle's face startled, eyes wide, ears back, tongue out, fur standing up. |
 | K4e | The ZAP starburst bigger, Waffle's fur up, Noir watching, tail B. No text. |
 
-## Shot 5 — Solution (lines 4-6, ~15.9-29.1 s)
+## Shot 5 — Solution (lines 4-6, ~16.4-27.0 s)
 
 | Drawing | Pose (one line) |
 |---|---|
@@ -100,7 +100,7 @@ The fork, the sparks, the arcing.
 
 K8 and K8b alternate as a 2-drawing mouth cycle for line 5.
 
-## Shot 6 — Bonus fact (line 7, ~29.4-32.0 s)
+## Shot 6 — Bonus fact (line 7, ~27.3-29.5 s)
 
 The kitchen, bright daylight. Noir holds up one finger.
 
@@ -111,7 +111,7 @@ The kitchen, bright daylight. Noir holds up one finger.
 | K9 (reuse, close-up) | Close-up of Waffle's face, big round eyes wide, listening. |
 | K6d | Noir's paw raised, Waffle sitting up, listening. |
 
-## Shot 7 — Rescue (line 8, ~32.3-34.8 s)
+## Shot 7 — Rescue (line 8, ~29.8-35.2 s)
 
 Noir stops the microwave, pulls the fork out, and moves the food to a
 glass bowl.
@@ -123,7 +123,7 @@ glass bowl.
 | K8c (edit K8, close-up) | Close-up of Noir's face, half-closed lazy eyes, small smug smile, mouth closed, the counter edge visible at the bottom of the frame. |
 | K7d | Noir beside the counter, smug. Waffle looking at the glass bowl, no fork in sight. |
 
-## Shot 8 — Loop (line 9, ~35.1-36.9 s + tail)
+## Shot 8 — Loop (line 9, ~35.5-37.3 s + tail)
 
 Reuses shot 2's keyframe K1.
 
@@ -132,33 +132,33 @@ Reuses shot 2's keyframe K1.
 | K1 (reused) | Waffle by the counter with the fork in the bowl again, same as the cut-back. Noir nearby. |
 | K1d (new) | Noir to the camera, sighing, eyes rolled up, deadpan. Waffle behind him by the counter. |
 
-## Schedule (123 slots, 41.0 s)
+## Schedule (117 slots, 39.0 s)
 
-Same slot pattern as Shorts 02-04 (hook 6 slots, the rest shifted +6).
-Narration windows are ESTIMATED (timeline.json not yet built — no lines
-recorded yet; see script.md). The slot pattern below is fixed and does
-not change when the timeline is built; only the narration windows shift.
-Estimated windows (Short 04 timing as placeholder): lineH 0.50-2.41 s,
-lineF 2.71-6.51 s, line02 6.81-10.46 s, line03 10.76-15.99 s, line04
-16.29-19.81 s, line05 20.11-24.11 s, line06 24.41-29.85 s, line07
-30.15-32.69 s, line08 32.99-35.57 s, line09 35.87-37.69 s. Every line
-window is covered by its shot's drawings.
+v2 re-time (2026-11-28, fix pass): line04 shrank 4.70 -> 2.73 s (cut
+"That is the whole fix."), line08 grew 2.83 -> 5.44 s (punchline rebuilt
+at 1.0x with real pauses). Shot 1 hook slots 0-5 unchanged. Real v2
+narration windows (timeline.json): lineH 0.50-2.72 s, lineF 3.02-6.69 s,
+line02 6.99-10.30 s, line03 10.60-16.06 s, line04 16.36-19.09 s, line05
+19.39-22.66 s, line06 22.96-27.00 s, line07 27.30-29.48 s, line08
+29.78-35.22 s, line09 35.52-37.33 s, tail to 39.0 s. Every line window
+is covered by its shot's drawings.
 
-Framing changes (close-up or angle change) at slots 2, 4, 6, 16, 22, 28,
-34, 41, 47, 64, 78, 92, 106. Longest single-framing stretch:
-slots 50-63 (medium, 14 slots = 4.67 s). No drawing is held longer than
-2.0 s (longest hold: K1d slots 117-122, exactly 2.0 s).
+Framing changes at every drawing change. Longest single-framing
+stretch: slots 45-58 (medium, K4e+K5+K5b+K5c, 14 slots = 4.67 s). No
+drawing is held longer than 2.0 s (longest hold: K1d slots 111-116,
+exactly 2.0 s). Shortest holds: 2 slots (0.67 s) in Shot 2 (lineF is
+3.73 s for 7 drawings) and Shot 6 (line07 is 2.25 s for 4 drawings).
 
 | Shot | Slots | Drawings |
 |---|---|---|
 | 1 Hook | 0-5 | K10 0-1, K10b 2-3, K9 4-5 |
-| 2 Cut back + Foreshadow | 6-27 | K1 6-8, K1b 9-11, K1c 12-15, K2 16-18, K2b 19-21, K8 22-24, K2d 25-27 |
-| 3 Short answer | 28-37 | K3 28-30, K3b 31-33, K3c 34-37 |
-| 4 Why | 38-52 | K4 38-40, K10 41-43, K10b 44-46, K9 47-49, K4e 50-52 |
-| 5 Solution | 53-85 | K5 53-56, K5b 57-60, K5c 61-63, K8 64-67, K8b 68-72, K5e 73-77, K5f 78-80, K5g 81-85 |
-| 6 Bonus fact | 86-99 | K6 86-88, K6b 89-91, K9 92-95, K6d 96-99 |
-| 7 Rescue | 100-112 | K7 100-102, K7b 103-105, K8c 106-109, K7d 110-112 |
-| 8 Loop | 113-122 | K1 113-116, K1d 117-122 |
+| 2 Cut back + Foreshadow | 6-20 | K1 6-7, K1b 8-9, K1c 10-11, K2 12-13, K2b 14-15, K8 16-18, K2d 19-20 |
+| 3 Short answer | 21-31 | K3 21-24, K3b 25-27, K3c 28-31 |
+| 4 Why | 32-47 | K4 32-34, K10 35-37, K10b 38-40, K9 41-44, K4e 45-47 |
+| 5 Solution | 48-81 | K5 48-51, K5b 52-55, K5c 56-58, K8 59-63, K8b 64-68, K5e 69-72, K5f 73-76, K5g 77-81 |
+| 6 Bonus fact | 82-89 | K6 82-83, K6b 84-85, K9 86-87, K6d 88-89 |
+| 7 Rescue | 90-106 | K7 90-93, K7b 94-97, K8c 98-101, K7d 102-106 |
+| 8 Loop | 107-116 | K1 107-110, K1d 111-116 |
 
 ## Redo log (filled in during generation)
 

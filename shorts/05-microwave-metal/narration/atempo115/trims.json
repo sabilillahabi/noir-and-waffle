@@ -1,18 +1,114 @@
 {
- "lineH": [
-  0.0,
-  2.22
- ],
- "lineF": [
-  0.0,
-  3.79
- ],
- "line05": [
-  0.0,
-  3.35
- ],
- "line08": [
-  0.07,
-  5.48
- ]
+ "lineH": {
+  "segments": "reused v1 atempo115/lineH.wav",
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 2.22,
+  "note": "v1 file (sudden alarm, 189 wpm, no lift)"
+ },
+ "lineF": {
+  "segments": [
+   [
+    0.0,
+    3.12
+   ]
+  ],
+  "gaps": [],
+  "atempo": 0.85,
+  "dur": 3.671,
+  "note": "dropped 'right now'"
+ },
+ "line02": {
+  "segments": "reused v1 atempo115/line02.wav",
+  "gaps": [],
+  "atempo": 1.13,
+  "dur": 3.31,
+  "note": "v1 file"
+ },
+ "line03": {
+  "segments": [
+   [
+    0.0,
+    3.54
+   ],
+   [
+    4.02,
+    5.28
+   ]
+  ],
+  "gaps": [
+   0.2
+  ],
+  "atempo": 0.917,
+  "dur": 5.455,
+  "note": "dropped 'and' before 'sparks'"
+ },
+ "line04": {
+  "segments": [
+   [
+    0.0,
+    3.14
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.15,
+  "dur": 2.73,
+  "note": "dropped 'That is the whole fix.'"
+ },
+ "line05": {
+  "segments": [
+   [
+    0.0,
+    0.72
+   ],
+   [
+    1.56,
+    3.28
+   ]
+  ],
+  "gaps": [
+   0.4
+  ],
+  "atempo": 0.868,
+  "dur": 3.273,
+  "note": "dropped 'too.'"
+ },
+ "line06": {
+  "segments": "reused v1 atempo115/line06.wav",
+  "gaps": [],
+  "atempo": 1.06,
+  "dur": 4.04,
+  "note": "v1 file"
+ },
+ "line07": {
+  "segments": [
+   [
+    0.0,
+    2.26
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.036,
+  "dur": 2.182,
+  "note": "re-recorded 2026-11-28 (line07-v2.wav, deadpan) \u2014 the v1 splice dropping 'even' misheard as 'sparkling as' / 'as far as'; fresh read heard word-for-word"
+ },
+ "line08": {
+  "segments": [
+   [
+    0.0,
+    5.44
+   ]
+  ],
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 5.44,
+  "note": "punchline: 1.0x, no gap compression; raw pauses 0.58/0.64 s between the first three beats, 0.86 s before 'Boring.', 0.68 s between 'Boring.' and 'Safe.'"
+ },
+ "line09": {
+  "segments": "reused v1 atempo115/line09.wav",
+  "gaps": [],
+  "atempo": 1.0,
+  "dur": 1.81,
+  "note": "Short 01 v4 atempo115/line09.wav (identical line)"
+ }
 }

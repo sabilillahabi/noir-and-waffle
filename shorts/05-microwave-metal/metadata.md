@@ -71,7 +71,24 @@ What should Waffle take out of the microwave next? Tell us in the comments.
 
 ## Threads post
 
-[Placeholder: Claude writes this.]
+Waffle put a fork in the microwave.
+
+The FDA says metal reflects microwaves, which can spark and damage the oven. Even a gold rim counts as metal. The only exception? If your manual says a bit of foil is fine.
+
+Glass bowl. No fork. No sparks.
+
+What has Waffle microwaved at your place?
+
+## v2 notes (2026-11-28, fix pass — prep complete, assembly pending)
+
+- v2: 88 words (98 -> 88, -10), 39.0 s (117 slots, was 41.0 s / 123 slots), pace 162.9 wpm real on explanation lines 2-7 (57 words / 20.99 s; punchline + hook excluded per VOICE.md), speech 34.13 s, narration ends 37.33 s, tail 1.67 s. Upload Sat 5 Dec 2026 00:00 WIB.
+- Cuts: line F "right now" (13 -> 11); line 3 "and" before "sparks" (16 -> 15); line 4 "That is the whole fix." (12 -> 7); line 5 "too" (10 -> 9); line 7 "even" (7 -> 6). No sourced fact cut, punchline unchanged. Lines H, 2, 6, 8, 9 unchanged.
+- Narration: 5 lines re-cut from the raw recordings at Whisper word boundaries (F, 03, 04, 05, 08); line07 RE-RECORDED (line07-v2.wav, deadpan, 1.036x, 2.18 s, mean -22.2 dB) — the v1 splice dropping "even" was misheard by Whisper as "sparkling as" / "as far as" at both 0.1 s and 0.25 s gaps; the fresh read is heard word-for-word. 0 TTS 429s. 4 lines reuse v1 atempo115 files (H, 02, 06, 09 from Short 01). Line08 punchline rebuilt at 1.0x from the raw recording, never gap-compressed; raw pauses kept (0.58/0.64 s between the first three beats, 0.86 s before "Boring.", 0.68 s between "Boring." and "Safe."), 5.44 s. Per-line durations + atempo: H 2.22 s / 1.0x, F 3.67 s / 0.85x (clamped), 02 3.31 s / 1.13x, 03 5.45 s / 0.917x, 04 2.73 s / 1.15x (clamped), 05 3.27 s / 0.868x, 06 4.04 s / 1.06x, 07 2.18 s / 1.036x (re-recorded), 08 5.44 s / 1.0x, 09 1.81 s / 1.0x. All rebuilt lines Whisper-verified word-for-word; levels mean -20.0 to -23.6 dB (healthy band -18 to -25 dB). LineH mean -14.7 dB hot (a shout, unchanged from v1).
+- Cut-point fix: the first v2 cut kept fragments of dropped words (line07 "even" 0.11 s + 0.13 s, lineF "right" 0.05 s) because the RMS-refined cut window crossed into neighbouring words — Whisper heard "even". Fixed by clamping cut starts to [prev word end, word start] and cut ends to [word end, next word start]; adjacent words cut exactly at the shared boundary. Re-cut + re-verified. Line07 needed one more step: even with clean cuts, the "spark has" junction misheard ("sparkling as" / "as far as") at both 0.1 s and 0.25 s gaps, so line07 was re-recorded instead (line07-v2.wav). v1 atempo115/ backed up at /tmp/s05-atempo115-v1.
+- SFX re-timed: zap 1.0 s + 12.0 s (was 14.0 s; 12.0 s lands on Shot 4's K10 close-up, slots 35-37), pop 23.3 s (was 26.5 s; just inside line06 at 22.96 s, on K5e slots 69-72), boing 36.9 s (was 38.1 s; lands on line09's "again" at 36.94 s).
+- Slot schedule re-timed to 117 slots (assemble-stopmotion.py + shotlist.md): Shot 1 hook 0-5 unchanged; Shot 2 (F) 6-20, Shot 3 (02) 21-31, Shot 4 (03) 32-47, Shot 5 (04-06) 48-81, Shot 6 (07) 82-89, Shot 7 (08) 90-106, Shot 8 (09 + tail) 107-116. Longest single-framing run 14 slots (45-58, medium, 4.67 s). Longest hold K1d 111-116 (2.0 s).
+- Batch C redraws (Flow, parent runs): K6, K6b, K7, K7b, K7d to be redone as edits of Short 05's own K1 (white kitchen) — prompts in flow-prompts.md. K6/K7 are fresh generations (they are the shot keyframes); K6b edits the NEW K6, K7b/K7d edit the NEW K7.
+- No music bed (audio/music/ empty; missing mood: playful, upbeat bed). SFX only.
 
 ## v1 notes (2026-11-27 ~04:0x WIB, FINAL)
 

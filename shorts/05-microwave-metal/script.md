@@ -11,13 +11,13 @@ Noir talks to camera. Waffle never speaks. Strip every tag before captions.
 | # | Line | Style | Tags |
 |---|------|-------|------|
 | H | Stop. That fork is sparking in there. | sudden alarm | none |
-| F | Stick around. One thing in that microwave has to come out right now. | deadpan | none |
+| F | Stick around. One thing in that microwave has to come out. | deadpan | none |
 | 2 | Short answer? No. Metal and microwaves do not mix. | deadpan | none |
-| 3 | Metal reflects microwaves. <short pause> They bounce off the fork and spark, and sparks can damage the oven. | mock-concerned | <short pause> |
-| 4 | Fork out. Food into a glass bowl. <short pause> That is the whole fix. | deadpan | <short pause> |
-| 5 | Check the dish too. <short pause> A gold rim counts as metal. | deadpan | <short pause> |
+| 3 | Metal reflects microwaves. <short pause> They bounce off the fork and spark. Sparks can damage the oven. | mock-concerned | <short pause> |
+| 4 | Fork out. Food into a glass bowl. | deadpan | none |
+| 5 | Check the dish. A gold rim counts as metal. | deadpan | none |
 | 6 | Foil is the same. <short pause> Unless the manual says it is fine. | smug | <short pause> |
-| 7 | That spark even has a name. <short pause> Arcing. | deadpan | <short pause> |
+| 7 | That spark has a name. Arcing. | deadpan | none |
 | 8 | Glass bowl. No fork. No sparks. Boring. Safe. | smug | none |
 | 9 | <sigh> ...and he's doing it again. | deadpan | <sigh> |
 
@@ -36,23 +36,27 @@ generally should not be used. No wattage numbers, no temperatures, no
 other numbers are used: no official page on BRIEF.md's allowed list
 states a number for this story.
 
-## Timing (ESTIMATED — narration not yet recorded, see the NOTE below)
+## Timing (REAL — v2, 2026-11-28 fix pass; see narration/atempo115/timeline.json)
 
 Beat order per SHORTS_FORMAT.md: Hook, Foreshadow, Short answer, Why,
 Solution (lines 4-6), Bonus fact, Rescue, Loop. No CTA in the video.
 
 | Beat | Line | Start | Dur | Words |
 |------|------|-------|-----|-------|
-| Hook | H | 0.50 s | 1.91 s (est.) | 7 |
-| Foreshadow | F | 2.71 s | 3.80 s (est.) | 13 |
-| Short answer | 2 | ? | ? | 9 |
-| Why | 3 | ? | ? | 16 |
-| Solution | 4 | ? | ? | 12 |
-| Solution | 5 | ? | ? | 10 |
-| Solution | 6 | ? | ? | 11 |
-| Bonus fact | 7 | ? | ? | 7 |
-| Rescue | 8 | ? | ? | 8 |
-| Loop | 9 | ? | ? | 5 |
+| Hook | H | 0.50 s | 2.22 s | 7 |
+| Foreshadow | F | 3.02 s | 3.67 s | 11 |
+| Short answer | 2 | 6.99 s | 3.31 s | 9 |
+| Why | 3 | 10.60 s | 5.45 s | 15 |
+| Solution | 4 | 16.36 s | 2.73 s | 8 |
+| Solution | 5 | 19.39 s | 3.27 s | 9 |
+| Solution | 6 | 22.96 s | 4.04 s | 11 |
+| Bonus fact | 7 | 27.30 s | 2.18 s | 6 |
+| Rescue | 8 | 29.78 s | 5.44 s | 8 |
+| Loop | 9 | 35.52 s | 1.81 s | 5 |
+
+Speech 34.13 s, narration ends 37.33 s, video 39.0 s (117 slots),
+tail 1.67 s. Pace 162.9 wpm on explanation lines 2-7 (57 words /
+20.99 s); punchline + hook excluded per VOICE.md.
 
 - Opening: first 2 s open on the most dramatic visual, sparks flying
   inside the microwave around a fork in a bowl of leftovers (K10/K10b),
@@ -60,24 +64,41 @@ Solution (lines 4-6), Bonus fact, Rescue, Loop. No CTA in the video.
   "Stop. That fork is sparking in there." (sudden alarm). The question
   is on screen. Then cut back to the wide shot of Waffle in the kitchen,
   and continue the current script. No greeting, no tagline.
-- Foreshadow starts at 2.71 s, inside the 2-4 s window.
-- NOTE: narration is NOT yet recorded. The Gemini TTS quota was
-  exhausted when prep ran (Short 04 line09 hit a 429 at ~22:17 WIB
-  2026-11-26, and the quota had not recovered). Line H and F starts
-  above are placeholders copied from Short 04's hook/foreshadow timing.
-  Record all 10 lines, trim + atempo, Whisper them, and rebuild
-  timeline.json + word-times.json before assembly. Line 9 is identical
-  to Short 01's line 9 ("<sigh>...and he's doing it again.") — reuse
-  Short 01's line09 recording (same line, same voice/style) if the
-  quota is still out; record fresh only if a re-record is easy.
+- Foreshadow starts at 3.02 s, inside the 2-4 s window.
 
 ## Word count and pace
 
-- Narration: 98 words. Target 160-170 wpm (VOICE.md). Per-line atempo
-  to be set after recording (measure raw wpm, lift or slow to land near
-  165 wpm per line, atempo = 165/raw_wpm clamped 0.85-1.15) and re-check
-  the overall pace once the timeline is complete.
+- Narration: 88 words (v2 trim, was 98). Target 160-170 wpm (VOICE.md),
+  measured on explanation lines; punchlines excluded. Per-line atempo
+  = 165/raw_wpm clamped 0.85-1.15 (lineH 1.0x, line08 punchline 1.0x).
+  Real v2 pace and timings are in narration/atempo115/timeline.json.
 - Line 09 sigh captioned "Ugh," (Short 01/02/03/04 precedent).
+
+## v2 trim (2026-11-28, fix pass A0)
+
+Trimmed 98 -> 88 words (-10). Cut filler and repeated ideas only; no sourced
+fact and no punchline was cut. Every remaining line keeps its v1 sources.
+
+- Line F (13 -> 11): cut "right now". The urgency was filler; the promise
+  (the fork comes out, delivered by line 4) is unchanged.
+- Line 3 (16 -> 15): cut "and" before "sparks". "They bounce off the fork
+  and spark. Sparks can damage the oven." keeps both sourced facts (FDA
+  reflection, USDA arcing can damage the oven).
+- Line 4 (12 -> 7): cut "That is the whole fix." (5 words). The closer
+  repeated the line's own meaning (fork out, food into a glass bowl);
+  the USDA fix (remove the utensil, substitute a microwave-safe one)
+  is intact.
+- Line 5 (10 -> 9): cut "too". "Check the dish." keeps the USDA fact
+  (china with metallic paint or trim is not safe).
+- Line 7 (7 -> 6): cut "even". "That spark has a name. Arcing." keeps
+  the bonus fact word-for-word.
+- Lines H, 2, 6, 8, 9: unchanged.
+- All changed lines are clean subsets of the v1 wording (same words, same
+  order), so v2 is re-cut from the v1 raw recordings — except line07,
+  which was re-recorded (line07-v2.wav): the splice dropping "even"
+  misheard as "sparkling as" / "as far as" at both 0.1 s and 0.25 s gaps,
+  and the fresh read is heard word-for-word. Line 08 is rebuilt from
+  its raw recording at 1.0x (the v1 file was gap-compressed + 1.15x).
 
 ## Sources
 
