@@ -162,3 +162,46 @@ How long does leftover rice last at your place?
 - No music bed: audio/music/ is empty (SFX only, missing playful/upbeat bed).
 - Upload: Thu 3 Dec 2026 00:00 WIB (v2 as "Noir and Waffle - Short 03
   Reheat Rice - STOPMOTION.mp4" v2; v1 file stays in the Drive folder).
+
+## v3 notes (click fix, Bil's order 2026-11-29)
+
+- Problem: v2 had audible "tep"/click pops at the end of Noir's lines.
+  Cause (same as Short 04): re-cut TTS lines keep the lip-smack/click
+  after the last word, sitting alone before the inserted silence; some
+  splices cut mid-sound with no fade.
+- Fix (no re-recording, no timing changes beyond a few ms): every
+  narration line trimmed to 30-50 ms after the last word's energy ends;
+  12 ms fade-in/out at every line edge and every internal splice joint;
+  ffmpeg adeclick on the narration before mixing; SFX re-mixed and
+  re-normalized to -14 LUFS. Video unchanged (same video-only.mp4, same
+  30 drawings as v2, CAPTION_LIFT for the two line-6 events untouched).
+  Tools: pipeline/click_scan.py (broadband tail scan),
+  pipeline/fix-narration-clicks.py, pipeline/verify_lines_whisper.py,
+  pipeline/final_gap_scan.py, pipeline/rebuild_audio.py.
+- Clicks found and removed: 1 (lineH tail burst at file 2.19-2.23 s /
+  mix ~2.69-2.73 s, peak -20.6 dBFS, after a near-silence gap at
+  2.165-2.185 s; cut at 2.185 s). The fix script's HF method removed 0;
+  the burst was found by the broadband scan. Broadband scan also flagged
+  line04/line09 tails, but per-5 ms envelopes show both are continuous
+  word decays, not isolated smacks — no additional trims. Full record:
+  narration/atempo115/v3-click-fix-report.json. v2 line wavs backed up
+  in narration/atempo115_v2/.
+- Two lines RESTORED from the v2 backup after the fix pass damaged them
+  (caught by a v2-vs-v3 Whisper comparison, same audio, same model):
+  line02 — the adeclick/fade pass ate the /s/ of "fast" (v3 heard "fat",
+  v2 heard "fast"); restored byte-identical, re-verified "fast".
+  lineF — the fix-script trim at 3.23 s clipped the last word "today"
+  (Whisper word end 3.27 s; v3 heard no "today", v2 heard it); restored
+  the v2 3.284 s file, re-verified "today". The 3.22-3.27 s energy is the
+  word itself, not a click.
+- Word check: all 10 lines Whisper-verified after the fix. The remaining
+  "mismatches" are the same pre-existing Whisper mishears the v2 prep
+  already documented ("bolster" for "bowl here", "Three heated" for
+  "Reheat", "It's" before "leftovers", "right" for "rice", "toxin" for
+  "toxins") — the v2 and v3 audio hear identically, so no word was lost.
+- Final v3: 39.0 s, 1080x1920, 30 fps, 20,062,076 B, -14.02 LUFS /
+  TP -1.40 dBTP. Gap scan on the final mp4: the removed lineH burst is
+  gone; the only remaining gap energy is word decays and the boing SFX.
+- Drive: v3 MP4 "Noir and Waffle - Short 03 Reheat Rice - STOPMOTION
+  v3.mp4", ID 1Lv0GFGJVrzpVFRmKObe7D8VWq5PLUJ3X. Upload slot Thu 3 Dec
+  2026 00:00 WIB (unchanged). v2 file stays in the folder.

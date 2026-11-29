@@ -1,0 +1,158 @@
+{
+ "lines": {
+  "lineH": {
+   "v2_dur": 2.277,
+   "v3_dur": 2.27,
+   "last_word": "night.",
+   "last_word_end": 2.1,
+   "connected_end": 2.23,
+   "cut": 2.27,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Stop. That rice sat out all night."
+  },
+  "lineF": {
+   "v2_dur": 3.284,
+   "v3_dur": 3.23,
+   "last_word": "today.",
+   "last_word_end": 3.275,
+   "connected_end": 3.19,
+   "cut": 3.23,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": false,
+   "whisper_text": "Stick around, one bolt here belongs in the bend."
+  },
+  "line02": {
+   "v2_dur": 2.977,
+   "v3_dur": 2.977,
+   "last_word": "cold.",
+   "last_word_end": 2.968,
+   "connected_end": 2.968,
+   "cut": 2.977,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": false,
+   "whisper_text": "Short answer, yeah, if it's cooled, fat, and kept cold."
+  },
+  "line03": {
+   "v2_dur": 5.481,
+   "v3_dur": 5.481,
+   "last_word": "kill.",
+   "last_word_end": 5.472,
+   "connected_end": 5.48,
+   "cut": 5.481,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Rice can hide spores that survive cooking.\nLeft out, they wouldn't make toxin.\nReheating can't kill."
+  },
+  "line04": {
+   "v2_dur": 4.001,
+   "v3_dur": 3.96,
+   "last_word": "day.",
+   "last_word_end": 3.8,
+   "connected_end": 3.92,
+   "cut": 3.96,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Cool it within the hour, fridge it, eat it within a day."
+  },
+  "line05": {
+   "v2_dur": 3.953,
+   "v3_dur": 3.953,
+   "last_word": "round.",
+   "last_word_end": 3.944,
+   "connected_end": 3.944,
+   "cut": 3.953,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": false,
+   "whisper_text": "reheat it once until steaming hot, no second round."
+  },
+  "line06": {
+   "v2_dur": 3.639,
+   "v3_dur": 3.48,
+   "last_word": "reheated.",
+   "last_word_end": 3.52,
+   "connected_end": 3.44,
+   "cut": 3.48,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Overnight rice goes in the bin.\nFridge rice gets reheated."
+  },
+  "line07": {
+   "v2_dur": 3.28,
+   "v3_dur": 3.28,
+   "last_word": "four.",
+   "last_word_end": 3.27,
+   "connected_end": 3.27,
+   "cut": 3.28,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Rice gets one day, leftovers get three or four."
+  },
+  "line08": {
+   "v2_dur": 3.702,
+   "v3_dur": 3.702,
+   "last_word": "Safe.",
+   "last_word_end": 3.692,
+   "connected_end": 3.69,
+   "cut": 3.702,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Fridge right, steaming hot, boring, safe."
+  },
+  "line09": {
+   "v2_dur": 1.75,
+   "v3_dur": 1.75,
+   "last_word": "again.",
+   "last_word_end": 1.52,
+   "connected_end": 1.74,
+   "cut": 1.75,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Huh, and he's sniffing it again."
+  }
+ },
+ "clicks_removed": 1,
+ "internal_bursts_flagged": 0,
+ "broadband_review": {
+  "note": "Broadband tail scan (5 ms windows) flagged lineH/line04/line09. lineH: word decays to near-silence at 2.165-2.185 s (peaks -47 to -51), then a separate burst rises 2.19-2.23 s (peak -20.6 dBFS) - a lip-smack after a silence gap, trimmed at 2.185 s. line04 and line09: continuous word decays (flutter, no dip, no silence gap), not isolated smacks - no trim.",
+  "lines_reviewed": [
+   "lineH",
+   "line04",
+   "line09"
+  ],
+  "additional_trims": {
+   "lineH": {
+    "cut_s": 2.185,
+    "reason": "separate burst 2.19-2.23 s (peak -20.6 dBFS) after near-silence 2.165-2.185 s; word decay ends ~2.15 s"
+   }
+  }
+ },
+ "restores": {
+  "line02": {
+   "reason": "adeclick/fade pass ate the /s/ of \"fast\" (v3 Whisper heard \"fat\", v2 heard \"fast\"); restored byte-identical from atempo115_v2/, re-verified \"fast\""
+  },
+  "lineF": {
+   "reason": "fix-script trim at 3.23 s clipped the last word \"today\" (Whisper word end 3.27 s; v3 heard no \"today\", v2 heard it); restored v2 3.284 s, re-verified \"today\". The 3.22-3.27 s energy is the word itself, not a click."
+  }
+ }
+}

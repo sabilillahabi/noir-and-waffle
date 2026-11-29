@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Short #3 stop-motion assembly v2: 30 unique drawings -> 1080x1920 30fps, 39.0s.
+"""Short #3 stop-motion assembly v3 (2026-11-29 click fix): 30 unique drawings -> 1080x1920 30fps, 39.0s. Same video as v2; only the narration audio changed (tail trims + 12 ms fades + adeclick, 1 click removed, line02 + lineF restored from the v2 backup after the fix pass damaged them; see metadata.md v3 notes and narration/atempo115/v3-click-fix-report.json).
 
 v2 (2026-11-28, fix pass): script trimmed 99 -> 89 words (SHORTS_FORMAT.md
 80-90 word budget, 5fb6f63); narration rebuilt at a natural pace (atempo

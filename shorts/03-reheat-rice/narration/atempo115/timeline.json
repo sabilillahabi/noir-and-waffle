@@ -8,7 +8,7 @@
   {
    "id": "lineH",
    "start": 0.5,
-   "dur": 2.277
+   "dur": 2.185
   },
   {
    "id": "lineF",
@@ -28,7 +28,7 @@
   {
    "id": "line04",
    "start": 15.719,
-   "dur": 4.001
+   "dur": 3.96
   },
   {
    "id": "line05",
@@ -38,7 +38,7 @@
   {
    "id": "line06",
    "start": 24.273,
-   "dur": 3.639
+   "dur": 3.48
   },
   {
    "id": "line07",
@@ -56,9 +56,10 @@
    "dur": 1.75
   }
  ],
- "speech_total_s": 34.344,
+ "speech_total_s": 34.049,
  "video_total_s": 39.0,
  "pace_wpm": 160.1,
  "words": 89,
- "narration_ends_s": 37.544
+ "narration_ends_s": 37.544,
+ "v3": "v3 (2026-11-29 click fix, Bil's order): re-cut TTS tails trimmed, 12 ms fades at every line edge and splice joint, adeclick on the narration, re-normalized to -14 LUFS. Line starts untouched, so no word moves and captions are unchanged. 1 click removed (lineH tail burst at file 2.19-2.23 s, peak -20.6 dBFS, after a near-silence gap; cut at 2.185 s). Two lines RESTORED from the v2 backup after the fix pass damaged them: line02 (adeclick ate the /s/ of \"fast\", v3 heard \"fat\"; v2 restored, \"fast\" back) and lineF (fix-script trim at 3.23 s clipped the last word \"today\", Whisper word end 3.27 s; v2 3.284 s restored, \"today\" back). Broadband scan flagged line04/line09 tails, but envelopes show both are continuous word decays, not isolated smacks, so no additional trims."
 }
