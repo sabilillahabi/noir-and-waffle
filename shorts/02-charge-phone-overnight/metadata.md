@@ -96,3 +96,34 @@ Where does your phone sleep?
   Target to verify at assembly: -14 LUFS, TP under -1.0 dBTP.
 - audio/music/ still empty: SFX only, missing playful/upbeat bed
   (same as v1).
+
+## v3 notes (click fix, Bil's order 2026-11-29)
+
+- Problem: v2 had audible "tep"/click pops at the end of Noir's lines.
+  Cause (same as Short 04): re-cut TTS lines keep the lip-smack/click
+  after the last word, sitting alone before the inserted silence; some
+  splices cut mid-sound with no fade.
+- Fix (no re-recording, no timing changes beyond a few ms): every
+  narration line trimmed to 30-50 ms after the last word's energy ends;
+  12 ms fade-in/out at every line edge and every internal splice joint;
+  ffmpeg adeclick on the narration before mixing; SFX re-mixed and
+  re-normalized to -14 LUFS. Video unchanged (same video-only.mp4 and
+  30 drawings as v2). Tools: pipeline/click_scan.py (broadband tail
+  scan), pipeline/fix-narration-clicks.py, pipeline/verify_lines_whisper.py,
+  pipeline/final_gap_scan.py, pipeline/rebuild_audio.py.
+- Clicks found and removed: 1 (line05 tail burst at file 4.36 s /
+  mix 24.42 s, peak -36.0 dBFS, after "bin it."). Broadband scan flagged
+  lineH/lineF/line06/line09 tails, but per-5 ms envelopes show all four
+  are continuous word decays, not isolated smacks (lineH shout decay,
+  lineF breathy tail, line06 breath flutter, line09 sigh tail) — no
+  additional trims. Full record:
+  narration/atempo115/v3-click-fix-report.json. v2 line wavs backed up
+  in narration/atempo115_v2/.
+- Word check: all 10 lines Whisper-verified after the fix, 10/10 exact
+  matches.
+- Final v3: 40.0 s, 1080x1920, 30 fps, 18,193,016 B, -14.01 LUFS /
+  TP -1.40 dBTP. Gap scan on the final mp4: no isolated transients left;
+  the only remaining gap energy is word decays and the boing SFX.
+- Drive: v3 MP4 "Noir and Waffle - Short 02 Charge Your Phone Overnight -
+  STOPMOTION v3.mp4", ID 1o6KfFewNJ_JAX3bZKZMhd5O6iGZG-A_v. Upload slot
+  Wed 2 Dec 2026 00:00 WIB (unchanged). v2 file stays in the folder.

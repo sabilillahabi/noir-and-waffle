@@ -7,57 +7,58 @@
   {
    "id": "lineH",
    "start": 0.5,
-   "dur": 2.37
+   "dur": 2.36
   },
   {
    "id": "lineF",
    "start": 3.17,
-   "dur": 3.61
+   "dur": 3.614
   },
   {
    "id": "line02",
    "start": 7.08,
-   "dur": 4.43
+   "dur": 4.32
   },
   {
    "id": "line03",
    "start": 11.81,
-   "dur": 4.82
+   "dur": 4.65
   },
   {
    "id": "line04",
    "start": 16.93,
-   "dur": 2.83
+   "dur": 2.69
   },
   {
    "id": "line05",
    "start": 20.06,
-   "dur": 4.42
+   "dur": 4.29
   },
   {
    "id": "line06",
    "start": 24.78,
-   "dur": 3.35
+   "dur": 3.28
   },
   {
    "id": "line07",
    "start": 28.43,
-   "dur": 3.47
+   "dur": 3.475
   },
   {
    "id": "line08",
    "start": 32.2,
-   "dur": 4.17
+   "dur": 4.06
   },
   {
    "id": "line09",
    "start": 36.67,
-   "dur": 1.81
+   "dur": 1.71
   }
  ],
- "speech_total_s": 35.28,
+ "speech_total_s": 34.45,
  "video_total_s": 40.0,
  "pace_wpm": 164.7,
  "pace_note": "pace measured on explanation lines 2-7 (64 words / 23.32 s); punchline line08 excluded per VOICE.md.",
- "words": 90
+ "words": 90,
+ "v3": "v3 (2026-11-29 click fix, Bil's order): re-cut TTS tails trimmed, 12 ms fades at every line edge and splice joint, adeclick on the narration, re-normalized to -14 LUFS. Line starts untouched, so no word moves and captions are unchanged. 1 click removed by the HF-gap fix (line05 tail burst at file 4.36 s / mix 24.42 s). Broadband scan flagged lineH/lineF/line06/line09 tails, but envelopes show all four are continuous word decays (shout decay, breathy tail, sigh), not isolated smacks, so no additional trims."
 }

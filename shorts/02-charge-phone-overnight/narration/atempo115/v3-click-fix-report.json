@@ -1,0 +1,152 @@
+{
+ "lines": {
+  "lineH": {
+   "v2_dur": 2.366,
+   "v3_dur": 2.36,
+   "last_word": "pillow.",
+   "last_word_end": 2.2,
+   "connected_end": 2.32,
+   "cut": 2.36,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Stop! That phone is cooking under your pillow!"
+  },
+  "lineF": {
+   "v2_dur": 3.614,
+   "v3_dur": 3.614,
+   "last_word": "tonight.",
+   "last_word_end": 3.46,
+   "connected_end": 3.6,
+   "cut": 3.614,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": true,
+   "whisper_match": true,
+   "whisper_text": "Stick around, one charging habit should stop tonight."
+  },
+  "line02": {
+   "v2_dur": 4.428,
+   "v3_dur": 4.32,
+   "last_word": "problem.",
+   "last_word_end": 4.28,
+   "connected_end": 4.28,
+   "cut": 4.32,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Short answer, your phone manages the charge.\nThe heat is the problem."
+  },
+  "line03": {
+   "v2_dur": 4.818,
+   "v3_dur": 4.65,
+   "last_word": "go.",
+   "last_word_end": 4.62,
+   "connected_end": 4.61,
+   "cut": 4.65,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": true,
+   "whisper_match": true,
+   "whisper_text": "A battery warms as it charges.\nUnder a pillow, heat has nowhere to go."
+  },
+  "line04": {
+   "v2_dur": 2.825,
+   "v3_dur": 2.69,
+   "last_word": "bed.",
+   "last_word_end": 2.66,
+   "connected_end": 2.65,
+   "cut": 2.69,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": true,
+   "whisper_match": true,
+   "whisper_text": "Charge it on a hard surface, not the bed."
+  },
+  "line05": {
+   "v2_dur": 4.415,
+   "v3_dur": 4.29,
+   "last_word": "it.",
+   "last_word_end": 4.28,
+   "connected_end": 4.25,
+   "cut": 4.29,
+   "clicks_removed": [
+    {
+     "peak_db": -36.0,
+     "file_t": 4.36,
+     "mix_t": 24.42
+    }
+   ],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "No cheap knockoff charger.\nIf the cable is frayed, bin it."
+  },
+  "line06": {
+   "v2_dur": 3.348,
+   "v3_dur": 3.28,
+   "last_word": "Done.",
+   "last_word_end": 3.18,
+   "connected_end": 3.24,
+   "cut": 3.28,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Out from under the pillow, onto the nightstand, done."
+  },
+  "line07": {
+   "v2_dur": 3.475,
+   "v3_dur": 3.475,
+   "last_word": "life.",
+   "last_word_end": 3.44,
+   "connected_end": 3.44,
+   "cut": 3.475,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Above 95 degrees, heat can permanently cut battery life."
+  },
+  "line08": {
+   "v2_dur": 4.171,
+   "v3_dur": 4.06,
+   "last_word": "Safe.",
+   "last_word_end": 4.02,
+   "connected_end": 4.02,
+   "cut": 4.06,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "nightstand, proper charger, boring, safe."
+  },
+  "line09": {
+   "v2_dur": 1.806,
+   "v3_dur": 1.71,
+   "last_word": "again.",
+   "last_word_end": 1.64,
+   "connected_end": 1.67,
+   "cut": 1.71,
+   "clicks_removed": [],
+   "internal_bursts_flagged": [],
+   "joints_faded": false,
+   "whisper_match": true,
+   "whisper_text": "Ugh, and he's doing it again."
+  }
+ },
+ "clicks_removed": 1,
+ "internal_bursts_flagged": 0,
+ "broadband_review": {
+  "note": "Broadband tail scan (5 ms windows) flagged lineH/lineF/line06/line09. Per-5ms envelopes show all four are continuous word decays, not isolated smacks: lineH shout decay (peak -3.6 dBFS, no dip), lineF breathy tail, line06 breath flutter 3.22-3.27 s after a 3.215 s dip (no silence gap, peaks -15 to -32, decaying), line09 sigh tail. No additional trims. Final gap scan on the v3 mix decides.",
+  "lines_reviewed": [
+   "lineH",
+   "lineF",
+   "line06",
+   "line09"
+  ],
+  "additional_trims": 0
+ }
+}
