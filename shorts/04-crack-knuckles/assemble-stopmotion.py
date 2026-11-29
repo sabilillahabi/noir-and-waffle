@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Short #4 stop-motion assembly v2 (2026-11-28 fix pass A0+A): 30 unique drawings -> 1080x1920 30fps, 37.0s (111 slots).
+"""Short #4 stop-motion assembly v3 (2026-11-29 click fix): 30 unique drawings -> 1080x1920 30fps, 37.0s (111 slots). Same video as v2; only the narration audio changed (tail trims + 12 ms fades + adeclick, 13 clicks removed; see metadata.md v3 notes and narration/atempo115/v3-click-fix-report.json).
 
 Per STOPMOTION.md: 3 drawings per second (10 frames per slot), 1-2 px
 random shift per slot, 2 paper textures alternating per slot, holds and

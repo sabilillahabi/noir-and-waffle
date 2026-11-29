@@ -28,3 +28,4 @@ One line per lesson.
 - Voice: an RMS-refined splice cut must never cross into a neighbouring word; clamp cut starts to [prev word end, word start] and cut ends to [word end, next word start], cutting adjacent words exactly at the shared boundary, or fragments of dropped words survive and Whisper hears them.
 - Voice: when a clean splice junction still mishears ("spark has" heard as "sparkling as" / "as far as" at 0.1 s and 0.25 s gaps), re-record the line instead of widening the gap.
 - Script: count cut words, never eyeball them; "That is the whole fix." is 5 words, not 4, and the Short 05 trim was 98 -> 88 words, not 89.
+- Voice: re-cut TTS lines leave lip-smack clicks before inserted silence; always trim tails, fade every splice 10-15 ms, and de-click.

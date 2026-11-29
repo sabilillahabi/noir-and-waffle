@@ -66,6 +66,46 @@ Pain or swelling? Stop cracking and get it checked by a doctor.
 
 What do your knuckles sound like?
 
+## v3 notes (click fix, Bil's order 2026-11-29)
+
+- Problem: v2 had audible "tep"/click pops at the end of Noir's lines.
+  Bil measured 4 on v2 (~2.4 s, ~10.3 s, ~26.4 s, ~33.3 s). Cause: re-cut
+  TTS lines keep the lip-smack/click after the last word, sitting alone
+  before the inserted silence; some splices cut mid-sound with no fade.
+- Fix (no re-recording, no timing changes beyond a few ms): every
+  narration line trimmed to 30-50 ms after the last word's energy ends;
+  12 ms fade-in/out at every line edge and every internal splice joint;
+  ffmpeg adeclick on the narration before mixing; SFX re-mixed and
+  re-normalized to -14 LUFS. Video unchanged (same video-only.mp4 and
+  30 drawings as v2). Tools: pipeline/click_scan.py (broadband tail
+  scan), pipeline/fix-narration-clicks.py, pipeline/trim_tail.py,
+  pipeline/final_gap_scan.py, pipeline/rebuild_audio.py.
+- Clicks found and removed: 13 total. The 4 Bil named: lineH tail burst
+  at mix 2.32 s + the loud lip-smack 1.69-1.76 s (peak -4.3 dBFS) after
+  "crack."; line02 tail burst at 10.22 s after "hurt."; line06 tail burst
+  at 26.34 s after "checked."; line08 tail burst at 33.35 s after "Safe."
+  Plus 9 more found by scan: line03 (tail burst 14.83 s + a fragment of
+  the dropped sentence "The joint is fine." — Whisper hears "the" in the
+  4.19-4.37 s segment alone, cut at the word end 4.20 s), line05 (21.57 s),
+  line07 (3 bursts 29.07-29.14 s), line04 (isolated burst 1.985-2.035 s
+  after "stop.", peak -25.2 dBFS), line09 (tail bump after "again.").
+  Full record: narration/atempo115/v3-click-fix-report.json. v2 line wavs
+  backed up in narration/atempo115_v2/; pre-trim v3 files in
+  narration/atempo115_v3a/.
+- Word check: all 10 lines Whisper-verified after the fix (6 exact
+  matches; lineH "paw" heard as "puddle's", line07 "Crepitus" as
+  "Crepetus", lineF drops the unstressed article "A" — all Whisper
+  quirks, the audio is intact; line03 "breaking." verified whole after
+  the 4.20 s cut).
+- Final v3: 37.0 s, 1080x1920, 30 fps, 17,350,642 B, -14.03 LUFS /
+  TP -1.85 dBTP. Gap scan on the final mp4: all 4 named clicks gone;
+  the only remaining gap energy is the word-final fricatives (/s/ of
+  "Crepitus.", /f/ of "Safe.") and the boing SFX — no isolated
+  transients left.
+- Drive: v3 MP4 "Noir and Waffle - Short 04 Crack Your Knuckles -
+  STOPMOTION v3.mp4", ID 10xC2Xc9O_KiGMsDEiBqP-dCzKQzqd2Y5. Upload slot
+  Fri 4 Dec 2026 00:00 WIB (unchanged). v2 file stays in the folder.
+
 ## v2 notes (fix pass A0+A, 2026-11-28)
 
 - Script: 86 words (was 97, -11). Cut: line F "There's"; line 3 "The joint
