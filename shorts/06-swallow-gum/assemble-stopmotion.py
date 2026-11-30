@@ -18,9 +18,16 @@ iterating volume correction on the WAV, so the muxed file lands on -14.00.
 NO music bed (audio/music/ has no Bil track) - narration + synthesized
 SFX only.
 Audio: narration (atempo115, Varo) + synthesized SFX (gulp 1.0s +
-13.0s, pop 24.6s, boing 36.2s - lands on line09's "again" at 36.16 s
-in the real v2 timeline). Captions 2-4 words at a time from Whisper word timings.
+13.8s, pop 24.4s, boing 36.75s - lands on line09's "again" at 36.75 s
+in the real v3 timeline). Captions 2-4 words at a time from Whisper word timings.
 Loudness -14 LUFS (two-pass loudnorm, verified on the muxed file).
+V3 CHANGES (review fix, 2026-11-30): script 90 words (line02 "regular",
+line07 Bil's xylitol line, line05/line06 re-cut); narration rebuilt
+(line02/line07 re-recorded, line05/line06 re-cut, 12 ms fades on all
+81 joints, pace 159.6 wpm, narration ends 37.13 s); schedule re-timed
+(114 slots, 38.0 s, shots 3-5 shift +2, K2d holds 4 slots, K5g 5->3
+slots); SFX re-timed to v3 (see SFX list); CAPTION_LIFT key is now
+"xylitol is an". Timeline: REAL v3 (timeline.json rebuilt 2026-11-30).
 V2 CHANGES (fix pass, 2026-11-28): script trimmed 98 to 89 words;
 narration rebuilt from the raw recordings (lines 02-08 re-cut, lineH +
 lineF + line09 reused); pace 161.0 wpm real; duration follows the new
@@ -34,10 +41,10 @@ atempo - use atrim inside the filter chain.
 LESSON (Short 04/05 word-times): the file had MIXED formats (prep
 agent's {"words": [...]} vs bare lists) - normalize the whole file to
 {"lineId": {"words": [{"w","s","e"}]}} before assembly.
-The SFX timings (v2): gulp 13.0s lands on Shot 4's K10 reuse at slots 38-40,
-during line03's "pushes it through" (12.41-13.24 s); pop 24.6s lands on
-line06's "swallow" (24.41-24.83 s) on the K5f top-down shot; boing
-36.2s lands on line09's "again" (34.73 + 1.42 = 36.16 s).
+The SFX timings (v3): gulp 13.8s lands on Shot 4's K10 reuse at slots 40-42,
+during line03's "pushes it through" (13.20-14.03 s); pop 24.4s lands on
+line06's "swallow" (24.25-24.61 s) on the K5e shot; boing
+36.75s lands on line09's "again" (36.75 s).
 """
 import json
 import random
@@ -62,22 +69,28 @@ ASS = OUTDIR / "captions.ass"
 W, H = 1080, 1920
 FPS = 30
 HOLD = 10  # frames per slot -> 3 drawings per second
-TOTAL_SLOTS = 114  # 38.0 s (v2: duration follows the new narration)
+TOTAL_SLOTS = 114  # 38.0 s (v3: re-timed to the v3 narration, 2026-11-30)
 
 # (drawing, first_slot, slot_count) - 114 slots. Same slot pattern as
 # Shorts 02-04 (hook 6 slots). Hook: K10/K10b (gum gulping, GULP
 # starburst) slots 0-3, K9 (Waffle startled) slots 4-5, then cut back to
-# the wide K1. Close-ups: K8 (Noir face) slots 22-23, 60-63; K8b slots
-# 64-67; K8c slots 99-101; K9 slots 4-5, 44-46, 86-88; K10/K10b slots
-# 0-3, 38-43.
+# the wide K1. Close-ups: K8 (Noir face) slots 22-23, 62-65; K8b slots
+# 66-69; K8c slots 99-101; K9 slots 4-5, 46-48, 86-88; K10/K10b slots
+# 0-3, 40-45.
+#
+# v3 re-time (2026-11-30, review fix): line02 grew 0.79 s (3.03 -> 3.82 s),
+# so Shots 3-5 shift +2 slots vs v2; K2d holds 4 slots to cover line02's
+# longer tail (slots 24-27); K5g trimmed 5 -> 3 slots so Shot 6 keeps
+# the v2 xylitol-caption mapping (K9 + K6d, slots 86-89). Tail is 0.87 s
+# after the narration ends (37.13 s) — check the loop at QA.
 SCHEDULE = [
     ("K10", 0, 2), ("K10b", 2, 2), ("K9", 4, 2),
     ("K1", 6, 3), ("K1b", 9, 3), ("K1c", 12, 4),
-    ("K2", 16, 3), ("K2b", 19, 3), ("K8", 22, 2), ("K2d", 24, 2),
-    ("K3", 26, 3), ("K3b", 29, 3), ("K3c", 32, 3),
-    ("K4", 35, 3), ("K10", 38, 3), ("K10b", 41, 3), ("K9", 44, 3), ("K4e", 47, 2),
-    ("K5", 49, 4), ("K5b", 53, 4), ("K5c", 57, 3), ("K8", 60, 4), ("K8b", 64, 4),
-    ("K5e", 68, 4), ("K5f", 72, 3), ("K5g", 75, 5),
+    ("K2", 16, 3), ("K2b", 19, 3), ("K8", 22, 2), ("K2d", 24, 4),
+    ("K3", 28, 3), ("K3b", 31, 3), ("K3c", 34, 3),
+    ("K4", 37, 3), ("K10", 40, 3), ("K10b", 43, 3), ("K9", 46, 3), ("K4e", 49, 2),
+    ("K5", 51, 4), ("K5b", 55, 4), ("K5c", 59, 3), ("K8", 62, 4), ("K8b", 66, 4),
+    ("K5e", 70, 4), ("K5f", 74, 3), ("K5g", 77, 3),
     ("K6", 80, 3), ("K6b", 83, 3), ("K9", 86, 3), ("K6d", 89, 4),
     ("K7", 93, 3), ("K7b", 96, 3), ("K8c", 99, 3), ("K7d", 102, 3),
     ("K1", 105, 3), ("K1d", 108, 6),
@@ -124,28 +137,27 @@ def ass_time(t):
 # Written into the Dialogue line's MarginV field (0 = the style default
 # 420). Same mechanism as Short 03 v2.
 #
-# "And xylitol can" (28.68-29.92 s, slots 86-90: K9 close-up + K6d):
-# the v1 PARTIAL (0.84 s chin brush on K9). A lift to 720 does NOT fix
-# it on this drawing: the K9 close-up fills the whole frame, and a
+# v3: the xylitol caption is now "xylitol is an" (28.85-29.75 s, slots
+# 86-89: K9 close-up + K6d) — the same drawings as the v2 "And xylitol
+# can" event, so the same top lift carries over. A lift to 720 does NOT
+# fix it on this drawing: the K9 close-up fills the whole frame, and a
 # full-size simulation showed MarginV 720 puts the text over Waffle's
 # mouth and nose (worse than the default), while MarginV 420 grazes the
 # bottom edge of his chin fur / sits on the red collar. The only
 # position clear of the face is the TOP of the frame (MarginV 1500:
 # text y324-410, over the trees and the starburst tips, verified at
-# full size). The opening question already uses the top, and this event
-# runs 28.68-29.92 s, far from the question (0-4 s), so there is no
-# collision. Verify at QA at full size.
+# full size in v2). The opening question already uses the top, and this
+# event runs 28.85-29.75 s, far from the question (0-4 s), so there is
+# no collision. Verify at QA at full size.
 #
-# "once can clump" (17.61-19.01 s) needs NO lift in v2: the re-time
-# moved it off the ground-level v1 K5c onto the on-bench K5b (slots
-# 53-56, + 0.06 s of K5 tail and 0.01 s of the new K5c), where the
-# default MarginV 420 sits over the bench seat, below both characters'
-# paws and clear of both faces (verified at full size on K5b). The v1
-# PARTIAL was caused by the ground-level framing, which the Batch C
-# redo (K5c on the bench) removes. The parent re-checks this at QA
-# once the new K5c exists.
+# "clump and block" (18.75-19.97 s) needs NO lift in v3: the v3 line05
+# dropped "at once", and the event sits on K5b (slots 55-58) + K5c
+# (59-61), where the default MarginV 420 sits over the bench seat,
+# below both characters' paws and clear of both faces (the v2
+# equivalent event needed no lift either). The parent re-checks this
+# at QA once the new K5c exists.
 CAPTION_LIFT = {
-    "And xylitol can": 1500,
+    "xylitol is an": 1500,
 }
 
 

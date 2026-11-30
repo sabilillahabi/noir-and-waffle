@@ -130,29 +130,35 @@ Reuses shot 2's keyframe K1.
 | K1 (reused) | Waffle on the bench with the wad of gum again, same as the cut-back. Noir nearby. |
 | K1d (new) | Noir to the camera, sighing, eyes rolled up, deadpan. Waffle behind him on the bench. |
 
-## Schedule (114 slots, 38.0 s) — v2 fix pass
+## Schedule (114 slots, 38.0 s) — v3 review fix
 
 Same slot pattern as Shorts 02-05 (hook 6 slots, the rest shifted +6),
-re-timed to the v2 narration. Narration windows are REAL
-(timeline.json rebuilt 2026-11-28, 89 words, pace 161.0 wpm). The slot
+re-timed to the v3 narration. Narration windows are REAL
+(timeline.json rebuilt 2026-11-30, 90 words, pace 159.6 wpm). The slot
 pattern below is fixed. Real windows (line start - line end): lineH
-0.50-2.26 s, lineF 2.56-5.62 s, line02 5.92-8.95 s, line03 9.25-13.26 s,
-line04 13.56-16.82 s, line05 17.12-22.20 s, line06 22.50-26.12 s, line07
-26.42-30.89 s, line08 31.19-34.44 s, line09 34.73-36.54 s. Every line
+0.50-2.26 s, lineF 2.56-5.62 s, line02 5.92-9.74 s, line03 10.04-14.05 s,
+line04 14.35-17.61 s, line05 17.91-22.27 s, line06 22.57-25.85 s, line07
+26.15-31.48 s, line08 31.78-35.03 s, line09 35.33-37.13 s. Every line
 window is covered by its shot's drawings.
+v3 changes vs v2: line02 grew 0.79 s, so Shots 3-5 shift +2 slots;
+K2d holds 4 slots to cover line02's longer tail; K5g trimmed 5 -> 3
+slots so Shot 6 keeps the v2 xylitol-caption mapping (K9 + K6d,
+slots 86-89). Tail is 0.87 s after the narration ends — check the
+loop at QA.
 
-Framing changes (close-up or angle change) at slots 6, 16, 22, 35, 38,
-47, 60, 68, 72, 75, 86, 89, 99, 102, 105. Longest single-framing
-stretch: slots 47-59 (medium, 13 slots = 4.33 s). No drawing is held
-longer than 2.0 s (longest hold: K1d slots 108-113, exactly 2.0 s).
+Framing changes (close-up or angle change) at slots 6, 16, 22, 28, 37,
+40, 49, 51, 55, 59, 62, 66, 70, 74, 77, 80, 83, 86, 89, 93, 96, 99,
+102, 105, 108. Longest single-framing stretch: slots 49-61 (medium,
+13 slots = 4.33 s). No drawing is held longer than 2.0 s (longest
+hold: K1d slots 108-113, exactly 2.0 s).
 
 | Shot | Slots | Drawings |
 |---|---|---|
 | 1 Hook | 0-5 | K10 0-1, K10b 2-3, K9 4-5 |
-| 2 Cut back + Foreshadow | 6-25 | K1 6-8, K1b 9-11, K1c 12-15, K2 16-18, K2b 19-21, K8 22-23, K2d 24-25 |
-| 3 Short answer | 26-34 | K3 26-28, K3b 29-31, K3c 32-34 |
-| 4 Why | 35-48 | K4 35-37, K10 38-40, K10b 41-43, K9 44-46, K4e 47-48 |
-| 5 Solution | 49-79 | K5 49-52, K5b 53-56, K5c 57-59, K8 60-63, K8b 64-67, K5e 68-71, K5f 72-74, K5g 75-79 |
+| 2 Cut back + Foreshadow | 6-27 | K1 6-8, K1b 9-11, K1c 12-15, K2 16-18, K2b 19-21, K8 22-23, K2d 24-27 |
+| 3 Short answer | 28-36 | K3 28-30, K3b 31-33, K3c 34-36 |
+| 4 Why | 37-50 | K4 37-39, K10 40-42, K10b 43-45, K9 46-48, K4e 49-50 |
+| 5 Solution | 51-79 | K5 51-54, K5b 55-58, K5c 59-61, K8 62-65, K8b 66-69, K5e 70-73, K5f 74-76, K5g 77-79 |
 | 6 Bonus fact | 80-92 | K6 80-82, K6b 83-85, K9 86-88, K6d 89-92 |
 | 7 Rescue | 93-104 | K7 93-95, K7b 96-98, K8c 99-101, K7d 102-104 |
 | 8 Loop | 105-113 | K1 105-107, K1d 108-113 |
