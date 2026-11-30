@@ -61,7 +61,7 @@ camera, deadpan. Waffle behind him by the counter.
 | K2 (keyframe) | Noir facing the camera, mouth closed, deadpan, tail A. Waffle behind him by the counter. |
 | K2b | Noir mouth open, talking to the camera. Waffle behind him by the counter. |
 | K8 (reuse, close-up) | Close-up of Noir's face, half-closed lazy eyes, small smug smile, mouth closed, the promise landing. The kitchen window light behind him, out of focus. |
-| K2d | Waffle glances at Noir sheepishly from the counter, tongue out. Noir facing the camera, tail A. |
+| K2d | Waffle glances at Noir sheepishly from the floor by the counter, tongue out. Noir facing the camera, tail A. |
 
 ## Shot 3 — Short answer (line 2, ~7.0-10.3 s)
 
@@ -69,7 +69,7 @@ Noir holds up one paw toward the camera, the "no metal" answer.
 
 | Drawing | Pose (one line) |
 |---|---|
-| K3 (keyframe) | Noir holds one paw up toward the camera, palm out, deadpan. Waffle watches from the counter. |
+| K3 (keyframe) | Noir holds one paw up toward the camera, palm out, deadpan. Waffle watches from the floor by the counter. |
 | K3b | Noir mouth open, one paw pointing at the fork. |
 | K3c | Close-up of Noir's raised paw, palm out. The same kitchen, just closer. No text. |
 

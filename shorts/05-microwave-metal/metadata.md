@@ -95,6 +95,15 @@ What has Waffle microwaved at your place?
 - Batch C redraws (Flow, parent runs): K6, K6b, K7, K7b, K7d to be redone as edits of Short 05's own K1 (white kitchen) — prompts in flow-prompts.md. K6/K7 are fresh generations (they are the shot keyframes); K6b edits the NEW K6, K7b/K7d edit the NEW K7.
 - No music bed (audio/music/ empty; missing mood: playful, upbeat bed). SFX only.
 
+## v3 notes (2026-11-30, review fix — Bil's order)
+
+- v3: 39.0 s, 1080x1920, 30 fps, 19,298,224 B, measured −14.03 LUFS / TP −1.41 dBTP. Audio identical to v2 (no narration change, no click scan needed). Upload Sat 5 Dec 2026 00:00 WIB.
+- Batch D redraws (Flow, noirandwaffles session, 8 drawings, each verified side by side vs K1 + its pose line before installing): K3, K7 fresh; K2d (edit of K2, Waffle moved to the FLOOR), K5f (edit of K5), K3b/K3c (edits of NEW K3), K7b/K7d (edits of NEW K7). K5f attempt 1 failed as a wide shot, redone tight; only the redo installed. K7 attempt 1 put Noir on a step-stool; the corrected version is K7. v2 files backed up in frames-sm/v2-countertop/.
+- Floor fix: K2d/K3 — Waffle watches from the floor by the counter (was on the countertop in v2). Shotlist pose lines edited to match.
+- Caption lifts (CAPTION_LIFT MarginV 720 in assemble-stopmotion.py): "Metal and microwaves", "do not mix.", "No fork.", "No sparks."; "Boring." split at 34.0 s (default on K8c, 720 on K7d only). All 6 verification frames checked at full size — lifts clear every face; "No sparks." sits on the bag, readable. captions.ass now 41 Dialogue lines (39 events + question + the Boring split).
+- Quirk: in K7d the glass bowl reads empty (was full of kibble in K7b). "No fork." grazed Waffle's chin before the lift (same class as Bil's approved Short 01 quirk).
+- Drive: v3 MP4 ID 1f2yFcCUkAQAx5Zsfmz2q63cTJmCset7d (size-verified 19,298,224 B); contact-sheet-v3.jpg ID 1UUrDMueIE68fFsEgstUOfRT66FMa98TU (1,205,659 B).
+
 ## v1 notes (2026-11-27 ~04:0x WIB, FINAL)
 
 - FINAL: 41.0 s, 1080x1920, 30 fps, 18,675,262 B (17.8 MB), measured −13.99 LUFS / TP −1.51 dBTP / LRA 5.50. QA.md FULL PASS, no PARTIAL. Upload Sat 5 Dec 2026 00:00 WIB.

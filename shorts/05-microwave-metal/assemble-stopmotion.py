@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""Short #5 stop-motion assembly v2 (fix pass, 2026-11-28): 30 unique
-drawings -> 1080x1920 30fps, 39.0s.
+"""Short #5 stop-motion assembly v3 (review fix, 2026-11-30): 30 unique
+drawings -> 1080x1920 30fps, 39.0s. v3 changes vs v2: 8 drawings redone
+as hub-and-spoke edits of own K1 (K3, K7 fresh; K2d, K5f, K3b, K3c,
+K7b, K7d); Waffle stays ON THE FLOOR in K2d/K3/K3b (Bil's choice, no
+countertop jump); K5f is a tight close-up of the fork in the bowl; the
+Rescue (K7/K7b/K7d) is in K1's kitchen layout (fridge right, microwave
+bottom-left). v2 files backed up in frames-sm/v2-countertop/.
+Audio, timeline and slot schedule are unchanged from v2.
 
 Per STOPMOTION.md: 3 drawings per second (10 frames per slot), 1-2 px
 random shift per slot, 2 paper textures alternating per slot, holds and
@@ -133,6 +139,21 @@ def ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
+# v3 caption lifts (2026-11-30, QA): the v3 redraws moved Waffle into the
+# default caption band (style MarginV 420) on K3c/K7/K7b/K7d, so these
+# events are lifted to MarginV 720 (text ~300 px higher, above his face).
+# "Boring." straddles the K8c -> K7d cut at slot 102 (34.0 s): it stays
+# default on K8c (below Noir's chin, correct there) and is lifted only
+# on K7d, so build_ass splits that one event in two.
+CAPTION_LIFT = {
+    "Metal and microwaves": 720,
+    "do not mix.": 720,
+    "No fork.": 720,
+    "No sparks.": 720,
+}
+K7D_START_S = 102 / 3  # first slot of K7d
+
+
 def build_ass():
     timeline = json.loads((NARR / "timeline.json").read_text())
     wt = json.loads((NARR / "word-times.json").read_text())
@@ -168,7 +189,12 @@ def build_ass():
         f.write("[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
         f.write("Dialogue: 0,0:00:00.00,0:00:04.00,Q,,0,0,0,,Is It Safe to Microwave\\NMetal?\n")
         for s, e, text in events:
-            f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,{text}\n")
+            mv = CAPTION_LIFT.get(text, 0)
+            if text == "Boring." and s < K7D_START_S < e:
+                f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(K7D_START_S)},Cap,,0,0,0,,{text}\n")
+                f.write(f"Dialogue: 0,{ass_time(K7D_START_S)},{ass_time(e)},Cap,,0,0,720,,{text}\n")
+            else:
+                f.write(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,{mv},,{text}\n")
     print(f"wrote {ASS} ({len(events)} caption events)")
 
 
