@@ -9,7 +9,7 @@ House rules for working in this repo.
 - One heavy render at a time. Never run two video renders or two large builds in parallel.
 - Free tools only. No paid billing, no paid API tiers, no subscriptions.
 - Do not copy code from any old repo. Write fresh, for this channel.
-- Follow `BRIEF.md` for the channel, `SHORTS_FORMAT.md` for the Short format, `STOPMOTION.md` for how drawings are made, `STYLE.md` for the look, `VOICE.md` for narration, `AUDIO.md` for sound, `LONG_FORMAT.md` for long videos, and `QA.md` before any upload.
+- Follow `BRIEF.md` for the channel, `SHORTS_FORMAT.md` for the Short format, `STOPMOTION.md` for how drawings are made, `STYLE.md` for the look, `VOICE.md` for narration, `AUDIO.md` for sound, `LONG_FORMAT.md` for long videos, `QA.md` before any upload, and `PUBLISH.md` for posting.
 - A video is not done until `QA.md` passes in full.
 
 ## Who edits what
