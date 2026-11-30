@@ -8,7 +8,13 @@ Is It Safe to Reheat Rice? (27 characters)
 
 Waffle sniffs a bowl of rice that sat on the counter overnight. Noir
 explains why reheating can't save it, and how to store and reheat rice
-properly.
+properly. Part of the Is It Actually Safe to...? series. Sources: NHS,
+"Starchy foods and carbohydrates"
+(https://www.nhs.uk/live-well/eat-well/food-types/starchy-foods-and-carbohydrates/);
+UK FSA, SFBB Rice
+(https://webarchive.nationalarchives.gov.uk/ukgwa/20201010091010mp_/http://www.food.gov.uk/sites/default/files/media/document/sfbb-chinese-rice.pdf);
+USDA FSIS, "Leftovers and Food Safety"
+(https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety).
 
 ## Sources
 
@@ -202,6 +208,63 @@ How long does leftover rice last at your place?
 - Final v3: 39.0 s, 1080x1920, 30 fps, 20,062,076 B, -14.02 LUFS /
   TP -1.40 dBTP. Gap scan on the final mp4: the removed lineH burst is
   gone; the only remaining gap energy is word decays and the boing SFX.
+- CORRECTION (2026-11-30, found during the v4 work): the v3 "12 ms fade
+  at every internal splice joint" did NOT happen — the fix script's
+  joint-fading path only handles Shorts 02/04's sequential-segment
+  format and skips Short 03's per-word overlapping segments
+  (v3-click-fix-report.json shows "joints_faded": false for all 10
+  lines). The internal splice joints were never faded in v3, which is
+  why Bil still heard hard cuts at 13.4/14.2/29.5/32.6 s. Fixed in v4.
 - Drive: v3 MP4 "Noir and Waffle - Short 03 Reheat Rice - STOPMOTION
   v3.mp4", ID 1Lv0GFGJVrzpVFRmKObe7D8VWq5PLUJ3X. Upload slot Thu 3 Dec
   2026 00:00 WIB (unchanged). v2 file stays in the folder.
+
+## v4 notes (hard-cut fix, Bil's review order 2026-11-30)
+
+- Problem: Bil heard hard cuts with no fade at ~13.4 s, 14.2 s, 29.5 s,
+  32.6 s in v3. Root cause (measured): the v3 fix never faded the
+  internal splice joints (see the v3 correction above). The 4 cuts map
+  to internal re-cut joints: line03 "they"->"make" (dropped "wake up
+  and", mix 13.36), line03 "toxins,"->"reheating" (0.42 s pause splice,
+  mix 14.15, jump 0.096 in the line wav), line07 "day."->"Leftovers"
+  (sentence junction, mix 29.44, onset jump 0.060), line08
+  "rice,"->"steaming" (gap tightened 0.60->0.20 s, mix 32.57, onset
+  jump 0.286). A full joint measurement found 15 hard joints (>0.05)
+  across all 10 lines, not just the 4 Bil named.
+- Fix (pipeline/fade_joints.py, pipeline/measure_joints.py): a
+  per-sample numpy gain envelope (NOT chained ffmpeg afades, which
+  cannot make a dip): 12 ms fade-out at every word end + 12 ms fade-in
+  at every next word start, for ALL 80 internal joints in all 10 lines,
+  plus the line edges. NO adeclick (v3 lesson: it eats word-final
+  fricatives), no trim, no re-recording. Durations unchanged (timeline,
+  captions, video-only.mp4 untouched).
+- Key refinement (found by A/B against the v3 mix from Drive): a fade
+  ending exactly at the word end leaves the word's own steep slope in
+  the last 2 ms, which the AAC mix scales back up to a 0.1+ jump. So
+  each fade-out ramps over [word end - 15 ms, word end - 3 ms] and ends
+  3 ms BEFORE the word end — the +-2 ms window around the cut is pure
+  silence. The word loses only its last 3 ms of already-decaying tail.
+- Results (mix A/B, same joints, v3 file downloaded from Drive):
+  Bil's 4 joints: they->make 0.021/0.009 -> 0.006/0.0; toxins,->reheating
+  0.198/0.009 -> 0.047/0.0; day.->Leftovers 0.035/0.170 -> 0.003/0.0;
+  rice,->steaming 0.002/0.489 -> 0.001/0.0. Max mix jump across ALL
+  joints: v3 0.489 -> v4 0.122 (line09 he's->sniffing, a 0 ms-gap
+  contiguous-phrase onset, cut 4x from 0.463; not one Bil named).
+  Line-wav joint scan after the fix: 0 hard joints. Inter-line gap
+  scan: clean except the expected boing tail after line09.
+- Whisper v3-vs-v4 (same model): no word lost. line04/06/07 exact
+  MATCH; line05/lineF identical pre-existing mishears; line07 and
+  line09 CLEANER than v3 (phantom "It's" and "Andy's" gone). Two
+  Whisper flips are measurement artifacts, not damage (proven by RMS):
+  line02 hears "fat"/"ends" but the /s/ of "fast" is intact at -15 dB
+  for 40 ms (only its final 6 ms is dipped ~5 dB); line03 hears a
+  phantom "would" in a gap that is byte-identical digital silence
+  (-180 dB) in both versions. line08 "Fridge-dry" is the same
+  pre-existing "rice" mishear class as v3's "Fridge right". v3 line
+  wavs backed up in narration/atempo115_v3/.
+- Final v4: 39.0 s, 1080x1920, 30 fps, 20,004,638 B, -14.04 LUFS /
+  TP -1.49 dBTP. Video unchanged from v3 (same video-only.mp4).
+- Drive: v4 MP4 "Noir and Waffle - Short 03 Reheat Rice - STOPMOTION
+  v4.mp4", ID 1--jgaeEoPfwO2DeE9FB5A8CejsWfuvBp (size verified
+  20,004,638 B = local). Upload slot Thu 3 Dec 2026 00:00 WIB — upload
+  v4, not v3. v2/v3 files stay in the folder.

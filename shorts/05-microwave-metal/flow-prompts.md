@@ -342,3 +342,106 @@ Same shot as the new K7, the same bright daytime kitchen as the wide
 keyframe K1: white/cream cabinets, sunlight through the window. NOT a
 wood kitchen. The black cat beside the counter, smug. The chubby fawn
 pug looking at the glass bowl, no fork in sight. No text.
+
+## Batch D — v3 redraws (2026-11-30, Bil's review order)
+
+Why: K3c (waving close-up) is in a different room; K5f (bowl-by-the-sink
+close-up) shows a different window/room; Rescue K7/K7b/K7d are in a
+different kitchen layout (fridge center, sink left — K1 has the fridge
+on the right, microwave bottom-left, window top-left); K2d/K3/K3b have
+Waffle suddenly ON the countertop while K1/K2 have him on the floor.
+Per STYLE.md "Location lock" and Bil's order, every drawing is redone
+as a hub-and-spoke edit of Short 05's own wide keyframe K1 (same white
+kitchen: white/cream cabinets, hanging plants, microwave on the left,
+window top-left, sink, fridge on the right, sunlight through the
+window). Same poses as shotlist.md, except Waffle stays ON THE FLOOR
+by the counter in K2d/K3/K3b (no countertop jump — Bil's choice: keep
+him on the floor, no in-between drawing). Attach 5 chips to every
+generation: Short 05 K1 + noir_turnaround + waffle_turnaround +
+pose_sheet + noir_expressions. Model: Nano Banana 2.1, 9:16, 1 output.
+Waffle NEVER stands or walks upright: always on four legs, on the floor
+unless a pose line says otherwise. No readable text anywhere except the
+comic word "ZAP" where it matches the zap SFX. Order: K3 and K7 fresh
+first (the shot keyframes), then their edits.
+
+### K3 (shot 3 keyframe, fresh generation, v3 redo)
+
+Same shot as the original K3, the same bright daytime kitchen as the
+wide keyframe K1: white/cream cabinets, hanging plants, microwave on
+the left, window top-left, sink, fridge on the right, sunlight through
+the window. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting.
+Medium shot: a black cat standing upright like a human, medium build
+(slim but not skinny), half-closed lazy yellow-green eyes, small smug
+smile, small white patch on his chest, long curly tail, holding one paw
+up toward the camera, palm out, deadpan. A chubby fawn pug on four legs
+ON THE FLOOR by the counter, watching. Noir is about 1.6x Waffle's
+height. Noir must read clearly against the background, no black cat on
+dark shadows. No text.
+
+### K7 (shot 7 keyframe, fresh generation, v3 redo)
+
+Same shot as the original K7, the same bright daytime kitchen as the
+wide keyframe K1: white/cream cabinets, hanging plants, microwave on
+the left, window top-left, sink, fridge on the right, sunlight through
+the window — the SAME layout as K1, NOT the fridge-center layout of the
+v2 K7. Oil pastel illustration, thick vivid pastel strokes,
+finger-smudged blending, warm toned paper texture, visible thick oil
+pastel strokes and smudged texture, not a smooth digital painting.
+Medium shot: a black cat standing upright like a human, medium build
+(slim but not skinny), half-closed lazy yellow-green eyes, small smug
+smile, small white patch on his chest, long curly tail, holding the fork
+out away from the bowl, a plain glass bowl beside him on the counter,
+the bowl with no text on it. A chubby fawn pug on four legs ON THE
+FLOOR watching. Noir is about 1.6x Waffle's height. Noir must read
+clearly against the background, no black cat on dark shadows. No text.
+
+### K2d (edit of K2, v3 redo)
+
+Same medium shot as K2, the same bright daytime kitchen as the wide
+keyframe K1: white/cream cabinets, hanging plants, microwave on the
+left, window top-left, sink, fridge on the right. The chubby fawn pug
+ON THE FLOOR by the counter, glancing at the black cat sheepishly,
+tongue out — NOT on the countertop. The black cat facing the camera,
+tail swaying left. Noir is about 1.6x Waffle's height. No text.
+
+### K5f (edit of K5, close-up, v3 redo)
+
+Same shot as K5, the same bright daytime kitchen as the wide keyframe
+K1: the SAME window as K1 (top-left, hanging plants, sunlight through
+it), the same sink and counter, just closer — NOT a different window or
+room. Close-up of the fork in the bowl of leftovers, still, no sparks.
+No text.
+
+### K3b (edit of the NEW K3, v3 redo)
+
+Same shot as the new K3, the same bright daytime kitchen as the wide
+keyframe K1. The black cat mouth open, one paw pointing at the fork. The
+chubby fawn pug ON THE FLOOR by the counter, watching — NOT on the
+countertop. Noir is about 1.6x Waffle's height. No text.
+
+### K3c (edit of the NEW K3, close-up, v3 redo)
+
+Same shot as the new K3, the same bright daytime kitchen as the wide
+keyframe K1: white/cream cabinets, window top-left with hanging plants,
+sunlight through the window, just closer — NOT a different room.
+Close-up of the black cat's raised paw, palm out. No text.
+
+### K7b (edit of the NEW K7, v3 redo)
+
+Same shot as the new K7, the same bright daytime kitchen as the wide
+keyframe K1: white/cream cabinets, hanging plants, microwave on the
+left, window top-left, sink, fridge on the right — the SAME layout as
+K1. The black cat putting the food into the glass bowl, smug. The
+chubby fawn pug on four legs ON THE FLOOR watching, reaching toward the
+bowl with one front paw, all four paws on the floor, never standing
+upright on his hind legs. No text.
+
+### K7d (edit of the NEW K7, v3 redo)
+
+Same shot as the new K7, the same bright daytime kitchen as the wide
+keyframe K1: white/cream cabinets, hanging plants, microwave on the
+left, window top-left, sink, fridge on the right — the SAME layout as
+K1. The black cat beside the counter, smug. The chubby fawn pug ON THE
+FLOOR looking at the glass bowl, no fork in sight. No text.

@@ -326,3 +326,176 @@ white patch on his chest, long curly tail, deadpan, small smug smile,
 STANDING ON THE BENCH, not on the ground in front of it. A chubby fawn
 pug sheepish beside him ON THE BENCH. Noir is about 1.6x Waffle's
 height. No text.
+
+## Batch D — v3 review-fix redos (2026-11-30, Bil's review)
+
+Why: Bil's review of v2. Lock EVERYTHING to K1 (the light wooden
+bench, the litter bin beside it, the same path and trees). The v2
+frames drift in three ways, all confirmed by my own side-by-side
+check against K1:
+(a) Dark/heavy bench: K2 (~5 s), K4/K4e (~12 s / ~16 s), K5/K5b
+(~16-18 s) use a dark brown heavy bench, not K1's light wooden bench.
+(b) Far bench / different park: K6 (~27 s), K6d (~30 s), K7/K7b
+(~31-33 s) put the bench far away in the background with different
+trees, and Waffle on the ground.
+(c) Bench/ground jumps: K5/K5b/K5c/K5e/K5g have Noir STANDING ON THE
+BENCH (the v2 Batch C redos standardised on K5's bench staging, which
+was itself the drift). K1 has Noir on the GROUND (the path) and Waffle
+ON the bench. The v3 fix returns Shot 5 to K1's staging: Noir on the
+ground, Waffle on the bench. Same poses throughout, only the bench,
+the park and the staging are corrected.
+(d) Wrapper text (Bil's order, exception to the no-on-image-text
+rule): the wrapper in K5f, K7, K7b says "regular" in small plain
+letters, establishing that Waffle's gum is regular gum, not
+sugar-free. This is the visual half of the xylitol fix (the other
+half is line 2's word "regular"). K7d keeps its blank wrapper (the
+wrapper is too small to read there).
+Attach 5 chips to every generation: Short 06 K1 + noir_turnaround +
+waffle_turnaround + pose_sheet + noir_expressions. Model: Nano Banana
+2.1, 9:16, 1 output. Waffle NEVER stands or walks upright: always on
+four legs. Back up the v2 files before replacing (pattern:
+frames-sm/v2-bench-drift/ for the replaced drawings).
+Order (hub-and-spoke, keyframes first): K2, K4, K5, K6, K7 fresh;
+then K4e (edit of NEW K4), K5b/K5c/K5e/K5f/K5g (edits of NEW K5),
+K6d (edit of NEW K6), K7b (edit of NEW K7). Flow throttle allows
+~4 generations per burst: run 2-3 per run, widely spaced.
+
+### K2 (shot 2 keyframe, v3 redo, fresh generation)
+
+Same sunny park and LIGHT wooden bench as the wide keyframe K1:
+green trees, a path, a litter bin beside the bench, bright daylight.
+Oil pastel illustration, thick vivid pastel strokes, finger-smudged
+blending, warm toned paper texture, visible thick oil pastel strokes
+and smudged texture, not a smooth digital painting. A black cat
+standing upright like a human, medium build (slim but not skinny),
+half-closed lazy yellow-green eyes, small smug smile, small white
+patch on his chest, long curly tail, facing the camera, mouth closed,
+deadpan, tail swaying left, STANDING ON THE PATH (the ground), not on
+the bench. A chubby fawn pug on four legs behind him ON THE BENCH.
+Noir is about 1.6x Waffle's height. No text.
+
+### K4 (shot 4 keyframe, v3 redo, fresh generation)
+
+Same sunny park and LIGHT wooden bench as the wide keyframe K1:
+green trees, a path, a litter bin beside the bench, bright daylight.
+Oil pastel illustration, thick vivid pastel strokes, finger-smudged
+blending, warm toned paper texture, visible thick oil pastel strokes
+and smudged texture, not a smooth digital painting. A wad of gum on
+the bench, a faint GULP starburst. A chubby fawn pug on four legs ON
+THE BENCH watching the gum wad from the side. A black cat standing
+upright like a human, medium build (slim but not skinny), half-closed
+lazy yellow-green eyes, small smug smile, small white patch on his
+chest, long curly tail, standing on the path watching. Noir is about
+1.6x Waffle's height. Only text is the comic word "GULP".
+
+### K5 (shot 5 keyframe, v3 redo, fresh generation)
+
+Same sunny park and LIGHT wooden bench as the wide keyframe K1:
+green trees, a path, a litter bin beside the bench, bright daylight.
+Oil pastel illustration, thick vivid pastel strokes, finger-smudged
+blending, warm toned paper texture, visible thick oil pastel strokes
+and smudged texture, not a smooth digital painting. A black cat
+standing upright like a human, medium build (slim but not skinny),
+half-closed lazy yellow-green eyes, small smug smile, small white
+patch on his chest, long curly tail, holding up one paw, the "stop"
+gesture, STANDING ON THE PATH (the ground), not on the bench. A
+chubby fawn pug on four legs beside him ON THE BENCH. Noir is about
+1.6x Waffle's height. No text.
+
+### K6 (shot 6 keyframe, v3 redo, fresh generation)
+
+Same sunny park and LIGHT wooden bench as the wide keyframe K1, the
+bench CLOSE beside the characters (not far away): green trees, a
+path, a litter bin beside the bench, bright daylight. Oil pastel
+illustration, thick vivid pastel strokes, finger-smudged blending,
+warm toned paper texture, visible thick oil pastel strokes and
+smudged texture, not a smooth digital painting. A black cat standing
+upright like a human, medium build (slim but not skinny),
+half-closed lazy yellow-green eyes, small smug smile, small white
+patch on his chest, long curly tail, holding up one finger,
+STANDING ON THE PATH (the ground). A chubby fawn pug on four legs
+ON THE BENCH nearby, listening. Noir is about 1.6x Waffle's height.
+No text.
+
+### K7 (shot 7 keyframe, v3 redo, fresh generation)
+
+Same sunny park and LIGHT wooden bench as the wide keyframe K1, the
+bench CLOSE beside the characters (not far away): green trees, a
+path, a litter bin beside the bench, bright daylight. Oil pastel
+illustration, thick vivid pastel strokes, finger-smudged blending,
+warm toned paper texture, visible thick oil pastel strokes and
+smudged texture, not a smooth digital painting. A black cat standing
+upright like a human, medium build (slim but not skinny),
+half-closed lazy yellow-green eyes, small smug smile, small white
+patch on his chest, long curly tail, holding out a plain paper
+wrapper toward the pug, STANDING ON THE PATH (the ground). The
+wrapper says "regular" in small plain letters. A chubby fawn pug on
+four legs ON THE BENCH watching. Noir is about 1.6x Waffle's height.
+Only text is the small word "regular" on the wrapper.
+
+### K4e (edit of NEW K4)
+
+Same shot as NEW K4, the same sunny park and LIGHT wooden bench as
+the wide keyframe K1. The GULP starburst bigger, the chubby fawn
+pug's fur standing up, ON THE BENCH, the black cat standing upright
+on the path watching, tail swaying right. Same park, same bench, same
+framing as NEW K4. No text.
+
+### K5b (edit of NEW K5)
+
+Same shot as NEW K5, the same sunny park and LIGHT wooden bench as
+the wide keyframe K1. The black cat standing upright like a human,
+mouth open, one paw up, STANDING ON THE PATH (the ground), not on the
+bench. The chubby fawn pug on four legs ON THE BENCH. Noir is about
+1.6x Waffle's height. No text.
+
+### K5c (edit of NEW K5)
+
+Same shot as NEW K5, the same sunny park and LIGHT wooden bench as
+the wide keyframe K1. The black cat standing upright like a human,
+smug, arms crossed, STANDING ON THE PATH (the ground), not on the
+bench. The chubby fawn pug on four legs ON THE BENCH beside him,
+paws still. Noir is about 1.6x Waffle's height. No text.
+
+### K5e (edit of NEW K5)
+
+Same shot as NEW K5, the same sunny park and LIGHT wooden bench as
+the wide keyframe K1. The black cat standing upright like a human,
+pointing at the litter bin beside the bench, STANDING ON THE PATH
+(the ground), not on the bench. The chubby fawn pug on four legs ON
+THE BENCH beside him, listening. Noir is about 1.6x Waffle's height.
+No text.
+
+### K5f (edit of NEW K5, close-up)
+
+Same park as NEW K5, just closer: close-up of the litter bin beside
+the bench, the plain paper wrapper in the black cat's paw. The
+wrapper says "regular" in small plain letters. The bench behind,
+sunlight through the trees, the same sunny park as the wide keyframe
+K1. Only text is the small word "regular" on the wrapper.
+
+### K5g (edit of NEW K5)
+
+Same shot as NEW K5, the same sunny park and LIGHT wooden bench as
+the wide keyframe K1. The black cat standing upright like a human,
+deadpan, small smug smile, STANDING ON THE PATH (the ground), not on
+the bench. The chubby fawn pug sheepish ON THE BENCH beside him.
+Noir is about 1.6x Waffle's height. No text.
+
+### K6d (edit of NEW K6)
+
+Same shot as NEW K6, the same sunny park and LIGHT wooden bench as
+the wide keyframe K1, the bench CLOSE beside the characters. The
+black cat's paw raised, one finger up, STANDING ON THE PATH (the
+ground). The chubby fawn pug sitting up ON THE BENCH, listening.
+Noir is about 1.6x Waffle's height. No text.
+
+### K7b (edit of NEW K7)
+
+Same shot as NEW K7, the same sunny park and LIGHT wooden bench as
+the wide keyframe K1, the bench CLOSE beside the characters. The
+chubby fawn pug on four legs ON THE BENCH, head down, spitting a wad
+of gum into the plain paper wrapper the black cat holds. The wrapper
+says "regular" in small plain letters. The black cat smug, STANDING
+ON THE PATH (the ground). Noir is about 1.6x Waffle's height. Only
+text is the small word "regular" on the wrapper.

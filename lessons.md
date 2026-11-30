@@ -29,3 +29,6 @@ One line per lesson.
 - Voice: when a clean splice junction still mishears ("spark has" heard as "sparkling as" / "as far as" at 0.1 s and 0.25 s gaps), re-record the line instead of widening the gap.
 - Script: count cut words, never eyeball them; "That is the whole fix." is 5 words, not 4, and the Short 05 trim was 98 -> 88 words, not 89.
 - Voice: re-cut TTS lines leave lip-smack clicks before inserted silence; always trim tails, fade every splice 10-15 ms, and de-click.
+- Audio: every narration splice, line edge and SFX end gets a fade (10-20 ms); scan all silence boundaries before QA.
+- Script: if a fact applies to dogs, check it against Waffle's own situation in the story; never leave a contradiction viewers will comment on.
+- Script: never say "that has a name" without saying the name.

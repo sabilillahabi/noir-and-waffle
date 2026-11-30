@@ -8,7 +8,14 @@ Is It Safe to Swallow Gum? (26 characters)
 
 Waffle gulps a wad of gum on a park bench. Noir explains why one piece
 usually passes through, why the seven-year story is a myth,
-and what to do instead.
+and what to do instead. Part of the Is It Actually Safe to...? series.
+Sources: Hull University Teaching Hospitals NHS Trust, "Swallowed
+Objects" (https://www.hey.nhs.uk/patient-leaflet/swallowed-objects/);
+MedlinePlus, "Bezoar" (https://medlineplus.gov/ency/article/001582.htm);
+NHS North West London ICB, "Recurrent Abdominal Pain in Children"
+(https://www.nwlondonicb.nhs.uk/download_file/view/3162/889); FDA,
+"Paws Off Xylitol; It's Dangerous for Dogs"
+(https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs).
 
 ## Sources
 
@@ -70,9 +77,9 @@ What should Waffle chew next? Tell us in the comments.
 
 Waffle swallowed his gum.
 
-No, it does not stay in there for seven years. Your gut just pushes it through. But a lot at once can clump up and block it.
+No, it does not stay in there for seven years. Your gut just pushes it through. But a lot can clump and block it.
 
-Keep it from little kids. And sugar-free gum can hide xylitol, which can poison a real dog.
+Keep it from kids. Real dogs are different. Sugar-free gum with xylitol is an emergency. Call a vet.
 
 Wrapper for the next piece. Boring. Safe.
 

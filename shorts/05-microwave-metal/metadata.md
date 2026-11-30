@@ -7,7 +7,12 @@ Is It Safe to Microwave Metal? (29 characters)
 ## Description
 
 Waffle puts a fork in the microwave. Noir explains why metal sparks,
-what to take out, and how to reheat the food safely instead.
+what to take out, and how to reheat the food safely instead. Part of
+the Is It Actually Safe to...? series. Sources: USDA FSIS, "Microwave
+Ovens and Food Safety"
+(https://permanent.fdlp.gov/websites/fsisusdagov/www.fsis.usda.gov/wps/wcm/connect/b1539e27-362d-4a32-84f4-334aa0870b7a/Microwave_Ovens_and_Food_Safety.pdf-MOD=AJPERES.pdf);
+FDA, "Microwave Ovens"
+(https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens).
 
 ## Sources
 

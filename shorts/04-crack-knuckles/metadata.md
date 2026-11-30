@@ -8,6 +8,12 @@ Is It Safe to Crack Your Knuckles? (32 characters)
 
 Waffle cracks his paw knuckles on the couch. Noir explains what that
 pop really is, when to stop, and how to keep those paws busy instead.
+Part of the Is It Actually Safe to...? series. Sources: MPFT NHS,
+"Supported Self Management"
+(https://www.mpft.nhs.uk/services/musculoskeletal/supported-self-management);
+Norfolk and Waveney Community Health NHS, "Osteoarthritis of the Knee"
+(https://norfolkandwaveneycommunityhealth.nhs.uk/msk/self-help/knee/osteoarthritis-of-the-knee/);
+NHS, "Joint pain" (https://www.nhs.uk/conditions/joint-pain/).
 
 ## Sources
 

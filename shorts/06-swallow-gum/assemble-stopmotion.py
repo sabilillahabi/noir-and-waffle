@@ -84,12 +84,23 @@ SCHEDULE = [
 ]
 # SFX: (file, time_s, gain_db). -12 dB, not -6: at -6 dB an SFX landing
 # on top of a narration peak clips the sum at 0 dBFS.
+# v3 (review fix, 2026-11-30): re-timed to the v3 timeline (line03
+# "pushes" 13.20 s, line06 "swallow" 24.25 s, line09 "again" 36.75 s).
+# Every SFX gets a 20 ms fade-out (Bil: boing cut off at 36.9 s in v2;
+# the boing file ends abruptly at 0.70 s). Fade-outs are applied in
+# build_audio via afade (see SFX_DUR).
 SFX = [
     (AUDIO / "sfx" / "sfx_gulp_synth.wav", 1.0, -12),
-    (AUDIO / "sfx" / "sfx_gulp_synth.wav", 13.0, -12),
-    (AUDIO / "sfx" / "sfx_pop_synth.wav", 24.6, -12),
-    (AUDIO / "sfx" / "sfx_boing_synth.wav", 36.2, -12),
+    (AUDIO / "sfx" / "sfx_gulp_synth.wav", 13.8, -12),
+    (AUDIO / "sfx" / "sfx_pop_synth.wav", 24.4, -12),
+    (AUDIO / "sfx" / "sfx_boing_synth.wav", 36.75, -12),
 ]
+# SFX file durations (s), for the fade-out start (dur - 0.02).
+SFX_DUR = {
+    "sfx_gulp_synth.wav": 0.45,
+    "sfx_pop_synth.wav": 0.15,
+    "sfx_boing_synth.wav": 0.70,
+}
 
 random.seed(7)
 
@@ -244,7 +255,13 @@ def build_audio():
         idx = n_in + j
         inputs += ["-i", str(path)]
         ms = int(round(t * 1000))
-        filters.append(f"[{idx}:a]volume={gain}dB,adelay={ms}:all=1[s{j}]")
+        # 20 ms fade-out at the end of every SFX (Bil's v3 fix: the boing
+        # file ends abruptly). afade t=out starts at (dur - 0.02).
+        dur = SFX_DUR[path.name]
+        fo_start = max(0.0, dur - 0.02)
+        filters.append(f"[{idx}:a]volume={gain}dB,"
+                       f"afade=t=out:st={fo_start:.2f}:d=0.02,"
+                       f"adelay={ms}:all=1[s{j}]")
         labels.append(f"[s{j}]")
     filters.append("".join(labels) +
                    f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0,"

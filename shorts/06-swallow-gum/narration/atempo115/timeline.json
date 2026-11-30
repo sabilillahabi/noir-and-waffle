@@ -1,5 +1,5 @@
 {
- "words": 89,
+ "words": 90,
  "lines": [
   {
    "id": "lineH",
@@ -14,46 +14,46 @@
   {
    "id": "line02",
    "start": 5.919,
-   "dur": 3.033
+   "dur": 3.819
   },
   {
    "id": "line03",
-   "start": 9.252,
+   "start": 10.038,
    "dur": 4.01
   },
   {
    "id": "line04",
-   "start": 13.562,
+   "start": 14.348,
    "dur": 3.262
   },
   {
    "id": "line05",
-   "start": 17.124,
-   "dur": 5.074
+   "start": 17.91,
+   "dur": 4.361
   },
   {
    "id": "line06",
-   "start": 22.498,
-   "dur": 3.626
+   "start": 22.57,
+   "dur": 3.281
   },
   {
    "id": "line07",
-   "start": 26.424,
-   "dur": 4.466
+   "start": 26.151,
+   "dur": 5.332
   },
   {
    "id": "line08",
-   "start": 31.19,
+   "start": 31.783,
    "dur": 3.245
   },
   {
    "id": "line09",
-   "start": 34.735,
+   "start": 35.328,
    "dur": 1.806
   }
  ],
- "speech_total_s": 33.341,
- "pace_wpm": 161.0,
- "narration_ends_s": 36.541,
- "note": "REAL timeline v2 (fix pass, 2026-11-28). 7 lines re-cut from the raw recordings (line02-08, Whisper-verified word for word, no re-recording, no TTS 429s); lineH + lineF reused from v1 (unchanged); line09 reused from Short 01 v4 (identical line). atempo never above 1.15x (line02 + line07 clamped at 1.15x); line08 at 1.0x, never gap-compressed, pauses 0.56 s before 'Boring.' and 0.38 s between 'Boring.' and 'Safe.' (from the raw read). Gap compression only on long explanation lines. Pace 161.0 wpm measured on explanation lines 2-7 (63 words / 23.47 s); punchline excluded. Whisper hallucinated the dropped words in the 0.15 s splice silences ('for'/'whole'/'up'/'first'/'real') \u2014 RMS in those gaps is -26 to -45 dB (pad tails only, no speech), so the words are NOT in the audio; same class as the v1 'Just' hallucination. line03 got the same +1 dB flat gain as v1 (splice mean -26.1 dB -> -25.1 dB). Video 38.0 s (114 slots), tail 1.46 s."
+ "speech_total_s": 33.935,
+ "pace_wpm": 159.6,
+ "narration_ends_s": 37.134,
+ "note": "REAL timeline v3 (review fix, 2026-11-30). line02 + line07 re-recorded (new TTS, Varo, deadpan); line05 + line06 re-cut from raw (dropped 'at once' / 'little'). 0.30 s inter-line gaps. Pace 159.6 wpm on explanation lines 2-7 (64 words / 24.06 s); punchline excluded. Video length follows the narration (re-time slots from this timeline)."
 }

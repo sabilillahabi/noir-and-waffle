@@ -7,7 +7,16 @@ Is It Safe to Charge Your Phone Overnight? (42 characters)
 ## Description
 
 Waffle charges his phone under his pillow. Noir explains why the heat
-is the problem, and where the phone should go instead.
+is the problem (Apple warns against charging above 95°F / 35°C), and
+where the phone should go instead. Part of the Is It Actually Safe
+to...? series. Sources: Apple Support, "Charge and maintain your iPhone
+battery" (https://support.apple.com/en-us/105105); US Fire
+Administration, "Lithium-Ion Batteries: Everyday Convenience, Hidden
+Fire Risks" (https://www.usfa.fema.gov/blog/lithium-ion-batteries/);
+UK Electrical Safety First
+(https://tancgc.gov.uk/eng/your-safety/in-your-home/electrical-safety/);
+County Durham and Darlington Fire and Rescue Service
+(https://www.ddfire.gov.uk/news/charging-habits-and-household-routines-could-be-putting-you-risk).
 
 ## Sources
 
