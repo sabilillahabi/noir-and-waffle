@@ -166,3 +166,67 @@ Wrapper for the next piece. Boring. Safe.
 - Narration 10/10 REAL: 166.3 wpm, speech 35.354 s, narration ends 38.554 s. LineH mean −12.6 dB HOT (a shout) but did NOT dominate the mix. Boing at 38.2 s (lands on line09's "again" at 38.17 s).
 - Drawings 30/30, 0 pose redos. Total generation ≈ 11 h 07 min (mostly Flow throttle waits; 12 consecutive blocks Fri, then the throttle cleared overnight and allowed ~4 per burst: 4 Sat morning + 2 late morning). STAGING QUIRK: K5c/K5e both characters on the ground in front of the bench, K5g Noir on the ground / Waffle on the bench, vs K5/K5b both ON the bench — visible jumps at slots 61, 73, 81; pose lines met; Bil's keep-or-regenerate call needed.
 - Drive folder "NW Short 06 - Swallow Gum" ID 1pkyluTUOn-gxxWAwxNn64RmMQlsNcVEn. Upload Sun 6 Dec 2026 00:00 WIB.
+
+## v3 notes (Bil's review fix, 2026-11-30)
+
+- Script: 90 words (v2 89). Line 2 now "Short answer? Yes. One
+  regular piece usually passes through." ("regular" establishes
+  Waffle's gum is NOT sugar-free); line 5 dropped "at once"; line 6
+  dropped "little"; line 7 is Bil's exact wording: "Real dogs are
+  different. Sugar-free gum with xylitol is an emergency. Call a
+  vet." (FDA "Paws Off Xylitol"). Threads post updated to match
+  (FDA line kept).
+- Narration: line02 + line07 re-recorded (Varo, deadpan, Whisper
+  word-exact); line05/line06 re-cut from raw dropping the cut words;
+  word-times.json rebuilt with SCRIPT words (Whisper hallucinated
+  the dropped words in splice silences — RMS proves them absent).
+  timeline.json rebuilt (0.30 s gaps, hook 0.5 s; narration ends
+  37.134 s; pace 159.6 wpm on lines 2-7). Fades: 12 ms on all 10
+  lines, 81 joints; only remaining hard joint is lineH "is->going"
+  (0.070, unchanged v1 hook line, natural contiguous onset).
+  Bil's three named hard cuts (14.8/23.6/30.9 s) all fixed. SFX
+  re-timed with 20 ms fade-outs: gulp 1.0 + 13.8 s, pop 24.4 s,
+  boing 36.75 s (ends 37.45 s, inside the 38.0 s video).
+- Slot re-time: total stays 114 slots / 38.0 s; Shots 3-5 shift +2
+  slots (line02 grew +0.786 s); K2d holds 4 slots (24-27); K5g
+  trimmed 5->3 (77-79) so Shot 6 keeps the v2 xylitol-caption
+  mapping (K9 86-88 + K6d 89-92). CAPTION_LIFT key now
+  "xylitol is an": 1500. Tail is 0.87 s (v2: 1.46 s).
+- Drawings: Batch D, 13 redos (5 fresh keyframes K2, K4, K5, K6, K7
+  + 8 edits K4e, K5b, K5c, K5e, K5f, K5g, K6d, K7b), all locked to
+  K1: LIGHT wooden bench, bin beside it, same path/trees, Noir on
+  the PATH (ground), Waffle ON the bench. Fixes the v1/v2 bench
+  drift (dark heavy bench in K2/K4/K4e/K5/K5b; far bench + Waffle
+  on ground in K6/K6d/K7/K7b; Noir ON the bench in K5/K5b/K5c/
+  K5e/K5g). Wrapper in K5f/K7/K7b says "regular" in small plain
+  letters (Bil's explicit exception to the no-on-image-text rule);
+  K7d's wrapper stays blank. All 13 verified by me side by side
+  vs K1 + pose lines before installing; 1 redo (K5f attempt 1 was
+  a wide shot, not a close-up). Flow note: verbatim "Same shot as
+  NEW K4/K5..." prompts land as in-place edits of the base asset
+  (History entry 2) — frame prompts as "Generate a new image in
+  the same shot as..." for separate tiles. v2 frames backed up in
+  frames-sm/v2-bench-drift/.
+- Upload: Sun 6 Dec 2026 00:00 WIB (upload the v3).
+
+## v3 FINAL (2026-11-30 ~15:00 WIB)
+
+- FINAL: 38.0 s, 1080x1920, 30 fps, 22,332,649 B (21.3 MB),
+  measured -14.03 LUFS / TP -1.38 dBTP / LRA 5.20. QA full PASS:
+  technical, drawings (13/13 Batch D in place), captions (all
+  checked at full size — "xylitol is an" lifted to 1500, clear of
+  the K9 face; "clump and block" on K5b, "Sugar-free gum with" on
+  K6b, "Call a vet." on K7, "Boring."/"Safe." on K7d, all clear
+  of faces at default MarginV), loop (hook K10 -> tail K1d, 0.87 s).
+- Quirks (all accepted, no redo): K7/K7b have a blank warm-paper
+  band across the bottom ~25% of the frame (captions sit above it
+  on the path, fine); K5g keeps the raised paw from K5 (held pose
+  across the shot, fine); K4e's starburst is empty (prompt said
+  no text — K4 carries the GULP word); K6b's raised paw reads
+  slightly claw-like (v2 drawing, unchanged).
+- Drive: v3 MP4 ID 1sGHWP4pO56xwpd6iG3Cp9IH1_cF6NElA (22,332,649 B
+  verified); contact-sheet-v3.jpg ID
+  1mt0-yw8z19olPdDUK3hTjTlqDQsL2Osg (1,346,556 B verified).
+  Folder "NW Short 06 - Swallow Gum" ID
+  1pkyluTUOn-gxxWAwxNn64RmMQlsNcVEn. Upload Sun 6 Dec 2026
+  00:00 WIB.
