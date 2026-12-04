@@ -32,3 +32,6 @@ One line per lesson.
 - Audio: every narration splice, line edge and SFX end gets a fade (10-20 ms); scan all silence boundaries before QA.
 - Script: if a fact applies to dogs, check it against Waffle's own situation in the story; never leave a contradiction viewers will comment on.
 - Script: never say "that has a name" without saying the name.
+- Flow: Google Flow image generation is free (no credits) — generate freely, don't be frugal. Generate whatever the shot plan needs. (Bil, 5 Dec 2026.)
+- Flow: every image generated in Flow MUST be used in the video — each needs a planned place (clip/shot/pose); never leave generated images orphaned in the collection. The fix for unused images is to use them all, not to generate fewer. (Bil, 5 Dec 2026.)
+- Initiative: think ahead and act on what is already known instead of waiting to be told — use the facts, rules, and context already in hand, anticipate the next step, and only ask when genuinely blocked. (Bil, 5 Dec 2026.)
